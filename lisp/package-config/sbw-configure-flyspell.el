@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package flyspell
   :diminish flyspell-mode
   :defer t
