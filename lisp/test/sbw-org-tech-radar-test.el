@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-org-tech-radar)
 
 (lexical-let* ((test-file (lambda (x) (format "%s/test/org-tech-radar-test/%s" sbw/lisp-path x)))
