@@ -19,7 +19,7 @@ Branch: `refactor/phase-0-snapshot` (not yet merged to `main`).
 
 ## Gotchas
 
-- `make snapshot-check` currently fails on `exec-path` only, on a clean tree too. It depends on the PATH of the shell that runs make (duplicate `~/.local/bin` entries move). Fix before relying on `make verify` (e.g. exclude `exec-path` from the snapshot or pin PATH in the runner).
+- The snapshot skips `exec-path` (listed in `sbw/snapshot-runner--volatile-variables`) because it follows the PATH of the invoking shell, so config-owned PATH edits (org, projectile) are not covered.
 
 - Several files use CRLF line endings (`init.el`, `lisp/sbw-menu.el`, `lisp/sbw-bindings.el`). Edit them byte-safely and check `git diff --stat` before committing; a whole-file diff means line endings were converted.
 - In the author's zsh, `make`, `diff` and `sed` are broken or aliased. Use `command make`, `command diff`, and avoid BSD-style `sed -i ''`.

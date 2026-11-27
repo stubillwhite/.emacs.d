@@ -56,7 +56,7 @@
                               (boundp sym)
                               (symbol-value sym))))))
 
-(defconst sbw/snapshot-runner--volatile-variables '(archive-tmpdir))
+(defconst sbw/snapshot-runner--volatile-variables '(archive-tmpdir exec-path))
 
 (defun sbw/snapshot-runner--customised-p (sym)
   (and (custom-variable-p sym)
