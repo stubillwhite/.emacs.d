@@ -1,0 +1,362 @@
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: Argument ‘mode’ should appear (as MODE) in the doc string
+sbw-bindings.el: First line should be capitalized
+sbw-bindings.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-bindings.el: The first line should be of the form: ";;; package --- Summary"
+sbw-bindings.el: The footer should be: (provide 'sbw-bindings)\n;;; sbw-bindings.el ends here
+sbw-bindings.el: Use keywords rather than deprecated positional arguments to `define-minor-mode'
+sbw-bindings.el: White space found at end of line
+sbw-bindings.el: You should have a section marked ";;; Code:"
+sbw-bindings.el: You should have a section marked ";;; Commentary:"
+sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
+sbw-bindings.el: reference to free variable ‘amaranth’
+sbw-bindings.el: reference to free variable ‘blue’
+sbw-bindings.el: reference to free variable ‘flyspell-buffer’
+sbw-bindings.el: reference to free variable ‘flyspell-goto-next-error’
+sbw-bindings.el: reference to free variable ‘flyspell-region’
+sbw-bindings.el: reference to free variable ‘helm-dash-activate-docset’
+sbw-bindings.el: reference to free variable ‘helm-dash-deactivate-docset’
+sbw-bindings.el: reference to free variable ‘helm-flyspell-correct’
+sbw-bindings.el: reference to free variable ‘hydra-configure-dash’
+sbw-bindings.el: reference to free variable ‘hydra-menu-dashboard/body’
+sbw-bindings.el: reference to free variable ‘hydra-menu-dashboard’
+sbw-bindings.el: reference to free variable ‘hydra-menu-root’
+sbw-bindings.el: reference to free variable ‘hydra-org’
+sbw-bindings.el: reference to free variable ‘hydra-spelling’
+sbw-bindings.el: reference to free variable ‘hydra-transparency’
+sbw-bindings.el: reference to free variable ‘hydra-zoom’
+sbw-bindings.el: reference to free variable ‘mc/mark-all-in-region-regexp’
+sbw-bindings.el: reference to free variable ‘mc/mark-all-like-this’
+sbw-bindings.el: reference to free variable ‘mc/mark-next-like-this’
+sbw-bindings.el: reference to free variable ‘mc/mark-previous-like-this’
+sbw-bindings.el: reference to free variable ‘mc/skip-to-next-like-this’
+sbw-bindings.el: reference to free variable ‘mc/skip-to-previous-like-this’
+sbw-bindings.el: reference to free variable ‘mc/unmark-next-like-this’
+sbw-bindings.el: reference to free variable ‘mc/unmark-previous-like-this’
+sbw-bindings.el: reference to free variable ‘org-backward-heading-same-level’
+sbw-bindings.el: reference to free variable ‘org-forward-heading-same-level’
+sbw-bindings.el: reference to free variable ‘org-goto’
+sbw-bindings.el: reference to free variable ‘outline-next-visible-heading’
+sbw-bindings.el: reference to free variable ‘outline-previous-visible-heading’
+sbw-bindings.el: reference to free variable ‘outline-up-heading’
+sbw-bindings.el: reference to free variable ‘red’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-dec’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-inc’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-reset’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-in’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-out’
+sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-reset’
+sbw-bindings.el: reference to free variable ‘sbw/flyspell-goto-previous-error’
+sbw-bindings.el: reference to free variable ‘sbw/hydra-multiple-cursors’
+sbw-bindings.el: reference to free variable ‘sbw/mc-mark-next-like-this-then-cycle-forward’
+sbw-bindings.el: reference to free variable ‘sbw/mc-mark-previous-like-this-then-cycle-backward’
+sbw-bindings.el: reference to free variable ‘sbw/mc-skip-to-next-like-this-then-cycle-forward’
+sbw-bindings.el: reference to free variable ‘sbw/mc-skip-to-previous-like-this-then-cycle-backward’
+sbw-bindings.el: reference to free variable ‘sbw/menu-common-commands’
+sbw-bindings.el: the function ‘:color’ is not known to be defined.
+sbw-bindings.el: the function ‘defhydra’ is not known to be defined.
+sbw-bindings.el: the function ‘flyspell-goto-next-error’ is not known to be defined.
+sbw-bindings.el: the function ‘key-chord-define-global’ is not known to be defined.
+sbw-bindings.el: the function ‘powerline-reset’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/cider-refresh-repl’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/cider-reset-repl’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/menu-display’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
+sbw-bindings.el: ‘-’ is a malformed function
+sbw-bindings.el: ‘-’ is a malformed function
+sbw-bindings.el: ‘0’ is a malformed function
+sbw-bindings.el: ‘0’ is a malformed function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘:color’ called as a function
+sbw-bindings.el: ‘=’ is a malformed function
+sbw-bindings.el: ‘=’ is a malformed function
+sbw-bindings.el: ‘M-n’ is a malformed function
+sbw-bindings.el: ‘M-p’ is a malformed function
+sbw-bindings.el: ‘M’ is a malformed function
+sbw-bindings.el: ‘N’ is a malformed function
+sbw-bindings.el: ‘N’ is a malformed function
+sbw-bindings.el: ‘O’ is a malformed function
+sbw-bindings.el: ‘P’ is a malformed function
+sbw-bindings.el: ‘P’ is a malformed function
+sbw-bindings.el: ‘a’ is a malformed function
+sbw-bindings.el: ‘a’ is a malformed function
+sbw-bindings.el: ‘b’ is a malformed function
+sbw-bindings.el: ‘c’ is a malformed function
+sbw-bindings.el: ‘c’ is a malformed function
+sbw-bindings.el: ‘d’ is a malformed function
+sbw-bindings.el: ‘d’ is a malformed function
+sbw-bindings.el: ‘f’ is a malformed function
+sbw-bindings.el: ‘g’ is a malformed function
+sbw-bindings.el: ‘m’ is a malformed function
+sbw-bindings.el: ‘n’ is a malformed function
+sbw-bindings.el: ‘n’ is a malformed function
+sbw-bindings.el: ‘n’ is a malformed function
+sbw-bindings.el: ‘o’ is a malformed function
+sbw-bindings.el: ‘p’ is a malformed function
+sbw-bindings.el: ‘p’ is a malformed function
+sbw-bindings.el: ‘p’ is a malformed function
+sbw-bindings.el: ‘p’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘q’ is a malformed function
+sbw-bindings.el: ‘r’ is a malformed function
+sbw-bindings.el: ‘r’ is a malformed function
+sbw-bindings.el: ‘r’ is a malformed function
+sbw-bindings.el: ‘s’ is a malformed function
+sbw-bindings.el: ‘s’ is a malformed function
+sbw-bindings.el: ‘t’ is a malformed function
+sbw-bindings.el: ‘t’ is a malformed function
+sbw-bindings.el: ‘u’ is a malformed function
+sbw-bindings.el: ‘w’ is a malformed function
+sbw-bootstrap.el: The footer should be: (provide 'sbw-bootstrap)\n;;; sbw-bootstrap.el ends here
+sbw-bootstrap.el: You should have a section marked ";;; Code:"
+sbw-bootstrap.el: You should have a section marked ";;; Commentary:"
+sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
+sbw-common-config.el: Probably "Returns" should be imperative "Return"
+sbw-common-config.el: Probably "Returns" should be imperative "Return"
+sbw-common-config.el: Probably "Returns" should be imperative "Return"
+sbw-common-config.el: The first line should be of the form: ";;; package --- Summary"
+sbw-common-config.el: The footer should be: (provide 'sbw-common-config)\n;;; sbw-common-config.el ends here
+sbw-common-config.el: You should have a section marked ";;; Code:"
+sbw-common-config.el: You should have a section marked ";;; Commentary:"
+sbw-cosmetics-code-style.el: First line should be capitalized
+sbw-cosmetics-code-style.el: First sentence should end with punctuation
+sbw-cosmetics-code-style.el: First sentence should end with punctuation
+sbw-cosmetics-code-style.el: The first line should be of the form: ";;; package --- Summary"
+sbw-cosmetics-code-style.el: The footer should be: (provide 'sbw-cosmetics-code-style)\n;;; sbw-cosmetics-code-style.el ends here
+sbw-cosmetics-code-style.el: You should have a section marked ";;; Code:"
+sbw-cosmetics-code-style.el: You should have a section marked ";;; Commentary:"
+sbw-cosmetics-code-style.el: the function ‘smartparens-strict-mode’ is not known to be defined.
+sbw-cosmetics.el: Argument ‘orig-fun’ should appear (as ORIG-FUN) in the doc string
+sbw-cosmetics.el: The first line should be of the form: ";;; package --- Summary"
+sbw-cosmetics.el: The footer should be: (provide 'sbw-cosmetics)\n;;; sbw-cosmetics.el ends here
+sbw-cosmetics.el: White space found at end of line
+sbw-cosmetics.el: You should have a section marked ";;; Code:"
+sbw-cosmetics.el: You should have a section marked ";;; Commentary:"
+sbw-cosmetics.el: assignment to free variable ‘bookmark-set-fringe-mark’
+sbw-cosmetics.el: assignment to free variable ‘cua-auto-tabify-rectangles’
+sbw-cosmetics.el: assignment to free variable ‘cua-keep-region-after-copy’
+sbw-cosmetics.el: assignment to free variable ‘ediff-highlight-all-diffs’
+sbw-cosmetics.el: assignment to free variable ‘ediff-split-window-function’
+sbw-cosmetics.el: assignment to free variable ‘ediff-temp-file-prefix’
+sbw-cosmetics.el: assignment to free variable ‘ediff-window-setup-function’
+sbw-cosmetics.el: assignment to free variable ‘sbw/cosmetics--saved-window-config’
+sbw-countdown.el: Probably "Returns" should be imperative "Return"
+sbw-countdown.el: Probably "Returns" should be imperative "Return"
+sbw-countdown.el: Probably "Returns" should be imperative "Return"
+sbw-countdown.el: Probably "Starts" should be imperative "Start"
+sbw-countdown.el: Probably "Toggles" should be imperative "Toggle"
+sbw-countdown.el: Probably "Toggles" should be imperative "Toggle"
+sbw-countdown.el: The footer should be: (provide 'sbw-countdown)\n;;; sbw-countdown.el ends here
+sbw-countdown.el: Unused lexical variable `display'
+sbw-countdown.el: Unused lexical variable `display'
+sbw-countdown.el: Unused lexical variable `display'
+sbw-countdown.el: Unused lexical variable `display'
+sbw-countdown.el: Unused lexical variable `end-time'
+sbw-countdown.el: Unused lexical variable `end-time'
+sbw-countdown.el: Unused lexical variable `timer'
+sbw-countdown.el: Unused lexical variable `timer'
+sbw-countdown.el: You should have a section marked ";;; Code:"
+sbw-countdown.el: You should have a section marked ";;; Commentary:"
+sbw-countdown.el: docstring wider than 120 characters
+sbw-hash-tables.el: Argument ‘f’ should appear (as F) in the doc string
+sbw-hash-tables.el: Argument ‘f’ should appear (as F) in the doc string
+sbw-hash-tables.el: Argument ‘hash-tables’ should appear (as HASH-TABLES) in the doc string
+sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
+sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
+sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
+sbw-hash-tables.el: Argument ‘ks’ should appear (as KS) in the doc string
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: First line is not a complete sentence
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
+sbw-hash-tables.el: The first line should be of the form: ";;; package --- Summary"
+sbw-hash-tables.el: The footer should be: (provide 'sbw-hash-tables)\n;;; sbw-hash-tables.el ends here
+sbw-hash-tables.el: You should have a section marked ";;; Code:"
+sbw-hash-tables.el: You should have a section marked ";;; Commentary:"
+sbw-lint.el: The footer should be: (provide 'sbw-lint)\n;;; sbw-lint.el ends here
+sbw-lint.el: You should have a section marked ";;; Code:"
+sbw-lint.el: You should have a section marked ";;; Commentary:"
+sbw-menu.el: Argument ‘b’ should appear (as B) in the doc string
+sbw-menu.el: Probably "Adds" should be imperative "Add"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: Probably "Returns" should be imperative "Return"
+sbw-menu.el: The footer should be: (provide 'sbw-menu)\n;;; sbw-menu.el ends here
+sbw-menu.el: You should have a section marked ";;; Code:"
+sbw-menu.el: You should have a section marked ";;; Commentary:"
+sbw-misc.el: All interactive functions should have documentation
+sbw-misc.el: Argument ‘file’ should appear (as FILE) in the doc string
+sbw-misc.el: Argument ‘start’ should appear (as START) in the doc string
+sbw-misc.el: First sentence should end with punctuation
+sbw-misc.el: First sentence should end with punctuation
+sbw-misc.el: Lisp symbol ‘read-only-mode’ should appear in quotes
+sbw-misc.el: Probably "Returns" should be imperative "Return"
+sbw-misc.el: The first line should be of the form: ";;; package --- Summary"
+sbw-misc.el: The footer should be: (provide 'sbw-misc)\n;;; sbw-misc.el ends here
+sbw-misc.el: White space found at end of line
+sbw-misc.el: You should have a section marked ";;; Code:"
+sbw-misc.el: You should have a section marked ";;; Commentary:"
+sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
+sbw-multimethods.el: First line is not a complete sentence
+sbw-multimethods.el: The first line should be of the form: ";;; package --- Summary"
+sbw-multimethods.el: The footer should be: (provide 'sbw-multimethods)\n;;; sbw-multimethods.el ends here
+sbw-multimethods.el: You should have a section marked ";;; Code:"
+sbw-multimethods.el: You should have a section marked ";;; Commentary:"
+sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
+sbw-org-config.el: All interactive functions should have documentation
+sbw-org-config.el: Argument ‘workflows’ should appear (as WORKFLOWS) in the doc string
+sbw-org-config.el: First line is not a complete sentence
+sbw-org-config.el: First line is not a complete sentence
+sbw-org-config.el: First sentence should end with punctuation
+sbw-org-config.el: First sentence should end with punctuation
+sbw-org-config.el: First sentence should end with punctuation
+sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: Probably "Returns" should be imperative "Return"
+sbw-org-config.el: The footer should be: (provide 'sbw-org-config)\n;;; sbw-org-config.el ends here
+sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
+sbw-org-config.el: White space found at end of line
+sbw-org-config.el: You should have a section marked ";;; Code:"
+sbw-org-config.el: You should have a section marked ";;; Commentary:"
+sbw-org-config.el: the function ‘helm-build-sync-source’ is not known to be defined.
+sbw-org-config.el: the function ‘helm-marked-candidates’ is not known to be defined.
+sbw-org-config.el: the function ‘helm’ is not known to be defined.
+sbw-org-config.el: the function ‘org-agenda-skip-entry-if’ is not known to be defined.
+sbw-org-config.el: the function ‘sbw/org-get-property’ is not known to be defined.
+sbw-org-config.el: ‘seq-contains’ is an obsolete function (as of 27.1); use ‘seq-contains-p’ instead.
+sbw-org-review.el: Argument ‘config’ should appear (as CONFIG) in the doc string
+sbw-org-review.el: Argument ‘config’ should appear (as CONFIG) in the doc string
+sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
+sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
+sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
+sbw-org-review.el: Argument ‘title’ should appear (as TITLE) in the doc string
+sbw-org-review.el: First sentence should end with punctuation
+sbw-org-review.el: Probably "Generates" should be imperative "Generate"
+sbw-org-review.el: Probably "Generates" should be imperative "Generate"
+sbw-org-review.el: Probably "Generates" should be imperative "Generate"
+sbw-org-review.el: Probably "Returns" should be imperative "Return"
+sbw-org-review.el: Probably "Returns" should be imperative "Return"
+sbw-org-review.el: Probably "Returns" should be imperative "Return"
+sbw-org-review.el: Probably "Returns" should be imperative "Return"
+sbw-org-review.el: Probably "Returns" should be imperative "Return"
+sbw-org-review.el: The first line should be of the form: ";;; package --- Summary"
+sbw-org-review.el: The footer should be: (provide 'sbw-org-review)\n;;; sbw-org-review.el ends here
+sbw-org-review.el: White space found at end of line
+sbw-org-review.el: You should have a section marked ";;; Code:"
+sbw-org-review.el: You should have a section marked ";;; Commentary:"
+sbw-org-review.el: ‘next-line’ is for interactive use only; use ‘forward-line’ instead.
+sbw-org-tech-radar.el: All interactive functions should have documentation
+sbw-org-tech-radar.el: All interactive functions should have documentation
+sbw-org-tech-radar.el: All interactive functions should have documentation
+sbw-org-tech-radar.el: All interactive functions should have documentation
+sbw-org-tech-radar.el: The footer should be: (provide 'sbw-org-tech-radar)\n;;; sbw-org-tech-radar.el ends here
+sbw-org-tech-radar.el: White space found at end of line
+sbw-org-tech-radar.el: You should have a section marked ";;; Code:"
+sbw-org-tech-radar.el: You should have a section marked ";;; Commentary:"
+sbw-org-utils.el: Argument ‘archived-tags-string’ should appear (as ARCHIVED-TAGS-STRING) in the doc string
+sbw-org-utils.el: Argument ‘fnam’ should appear (as FNAM) in the doc string
+sbw-org-utils.el: Argument ‘s’ should appear (as S) in the doc string
+sbw-org-utils.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-utils.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-utils.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-org-utils.el: The footer should be: (provide 'sbw-org-utils)\n;;; sbw-org-utils.el ends here
+sbw-org-utils.el: You should have a section marked ";;; Code:"
+sbw-org-utils.el: You should have a section marked ";;; Commentary:"
+sbw-org-utils.el: docstring has wrong usage of unescaped single quotes (use \= or different quoting)
+sbw-org-utils.el: ‘end-of-buffer’ is for interactive use only; use ‘(goto-char (point-max))’ instead.
+sbw-org-utils.el: ‘org-bracket-link-regexp’ is an obsolete variable (as of 9.3); use ‘org-link-bracket-re’ instead.
+sbw-org-utils.el: ‘show-all’ is an obsolete function (as of 25.1); use ‘outline-show-all’ instead.
+sbw-package-list.el: The first line should be of the form: ";;; package --- Summary"
+sbw-package-list.el: The footer should be: (provide 'sbw-package-list)\n;;; sbw-package-list.el ends here
+sbw-package-list.el: White space found at end of line
+sbw-package-list.el: You should have a section marked ";;; Code:"
+sbw-package-list.el: You should have a section marked ";;; Commentary:"
+sbw-time.el: First line is not a complete sentence
+sbw-time.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Probably "Returns" should be imperative "Return"
+sbw-time.el: Second line should not have indentation
+sbw-time.el: The first line should be of the form: ";;; package --- Summary"
+sbw-time.el: The footer should be: (provide 'sbw-time)\n;;; sbw-time.el ends here
+sbw-time.el: White space found at end of line
+sbw-time.el: You should have a section marked ";;; Code:"
+sbw-time.el: You should have a section marked ";;; Commentary:"
+sbw-time.el: the function ‘-retain-fields’ is not known to be defined.
+sbw-time.el: the function ‘compose’ is not known to be defined.
+sbw-time.el: the function ‘decompose’ is not known to be defined.
+sbw-utils.el: Argument ‘buf’ should appear (as BUF) in the doc string
+sbw-utils.el: Argument ‘f’ should appear (as F) in the doc string
+sbw-utils.el: Argument ‘start’ should appear (as START) in the doc string
+sbw-utils.el: Argument ‘x’ should appear (as X) in the doc string
+sbw-utils.el: Probably "Returns" should be imperative "Return"
+sbw-utils.el: Probably "Returns" should be imperative "Return"
+sbw-utils.el: Probably "Returns" should be imperative "Return"
+sbw-utils.el: The first line should be of the form: ";;; package --- Summary"
+sbw-utils.el: The footer should be: (provide 'sbw-utils)\n;;; sbw-utils.el ends here
+sbw-utils.el: White space found at end of line
+sbw-utils.el: You should have a section marked ";;; Code:"
+sbw-utils.el: You should have a section marked ";;; Commentary:"
+sbw-utils.el: reference to free variable ‘json-mode-map’
+sbw-utils.el: the function ‘json-mode’ is not known to be defined.
+sbw-value-eq.el: The first line should be of the form: ";;; package --- Summary"
+sbw-value-eq.el: The footer should be: (provide 'sbw-value-eq)\n;;; sbw-value-eq.el ends here
+sbw-value-eq.el: White space found at end of line
+sbw-value-eq.el: You should have a section marked ";;; Code:"
+sbw-value-eq.el: You should have a section marked ";;; Commentary:"

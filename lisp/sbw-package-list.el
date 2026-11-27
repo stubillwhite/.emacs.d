@@ -120,6 +120,9 @@
         sbw-countdown
 
         sbw-time
-        sbw-time-test))
+        sbw-time-test
+
+        sbw-lint
+        sbw-lint-test))
 
 (provide 'sbw-package-list)
