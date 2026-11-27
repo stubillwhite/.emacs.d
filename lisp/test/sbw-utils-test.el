@@ -33,4 +33,19 @@
   (let* ( (s "This is a test") )
     (should (equal (sbw/truncate-string s 13) (concat "This is a te" "\u2026")))))
 
+;; sbw/unfill-paragraph, sbw/unfill-region
+
+(ert-deftest sbw/unfill-paragraph-joins-wrapped-lines-so-prose-can-be-pasted-elsewhere ()
+  (with-temp-buffer
+    (insert "one two\nthree four\n")
+    (goto-char (point-min))
+    (sbw/unfill-paragraph)
+    (should (equal (buffer-string) "one two three four\n"))))
+
+(ert-deftest sbw/unfill-region-joins-wrapped-lines-only-within-region ()
+  (with-temp-buffer
+    (insert "one two\nthree four\n\nfive\nsix\n")
+    (sbw/unfill-region (point-min) (+ (point-min) (length "one two\nthree four\n")))
+    (should (equal (buffer-string) "one two three four\n\nfive\nsix\n"))))
+
 (provide 'sbw-utils-test)

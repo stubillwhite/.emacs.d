@@ -86,18 +86,6 @@
 ;; Other file types
 (add-to-list 'auto-mode-alist '("\\.db2\\'" . sql-mode))
 
-(defun sbw/unfill-paragraph ()
-  "Convert a multi-line paragraph into a single line."
-  (interactive)
-  (let* ( (fill-column (point-max)) )
-    (fill-paragraph nil)))
-
-(defun sbw/unfill-region (start end)
-  "Convert a multi-line region into a single line."
-  (interactive "r")
-  (let* ( (fill-column (point-max)) )
-    (fill-region start end nil)))
-
 (defun sbw/fix-smart-punctuation ()
   "Replace fancy punctuation characters in the current buffer with standard characters."
   (interactive)

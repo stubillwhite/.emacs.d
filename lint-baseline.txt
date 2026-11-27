@@ -228,7 +228,6 @@ sbw-menu.el: You should have a section marked ";;; Code:"
 sbw-menu.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: All interactive functions should have documentation
 sbw-misc.el: Argument ‘file’ should appear (as FILE) in the doc string
-sbw-misc.el: Argument ‘start’ should appear (as START) in the doc string
 sbw-misc.el: First sentence should end with punctuation
 sbw-misc.el: First sentence should end with punctuation
 sbw-misc.el: Lisp symbol ‘read-only-mode’ should appear in quotes
