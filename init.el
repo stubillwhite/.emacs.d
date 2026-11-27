@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; Hack to override local loading
 
 (setq user-init-file (or load-file-name (buffer-file-name)))
