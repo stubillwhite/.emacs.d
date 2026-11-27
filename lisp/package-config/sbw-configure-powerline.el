@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; TODO: Check powerline config when all packages are installed
 (use-package powerline
   :init
