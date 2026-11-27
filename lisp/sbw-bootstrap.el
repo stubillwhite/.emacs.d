@@ -1,6 +1,5 @@
 ;;; sbw/bootstrap.el --- Functions for managing bootstrapping the system  -*- lexical-binding: t; -*-
 
-(require 'cl)
 (require 'cl-lib)
 
 (defvar sbw/lisp-path)

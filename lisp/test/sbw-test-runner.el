@@ -1,5 +1,4 @@
 ;; -*- lexical-binding: t; -*-
-(require 'cl)
 
 (defconst sbw/test-runner--root
   (file-name-as-directory
