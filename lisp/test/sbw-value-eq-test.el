@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (setq sbw/value-eq--test--ht
   (let* ( (ht (make-hash-table :test 'sbw/value-eq-test)) )
     (puthash :foo 23 ht)
