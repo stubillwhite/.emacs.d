@@ -8939,7 +8939,7 @@ which-key-side-window-location = right
 whitespace-display-mappings = ((space-mark 32 [32]) (newline-mark 10 [182 10]) (tab-mark 9 [9658 9]))
 whitespace-style = (face tabs spaces trailing space-before-tab newline indentation empty space-after-tab space-mark tab-mark newline-mark missing-newline-at-eof)
 x-select-request-type = (UTF8_STRING COMPOUND_TEXT TEXT STRING)
-yaml-mode-hook = ((lambda nil (define-key yaml-mode-map "" 'newline-and-indent)) yaml-set-imenu-generic-expression (closure (t) nil (flycheck-mode)))
+yaml-mode-hook = ((closure (t) nil (define-key yaml-mode-map "" 'newline-and-indent)) yaml-set-imenu-generic-expression (closure (t) nil (flycheck-mode)))
 yas-global-mode = t
 yas-global-mode-hook = (yas--global-mode-reload-with-jit-maybe)
 yas-minor-mode-hook = (yas-minor-mode-set-explicitly)
