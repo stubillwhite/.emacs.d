@@ -123,6 +123,9 @@
         sbw-time-test
 
         sbw-lint
-        sbw-lint-test))
+        sbw-lint-test
+
+        sbw-snapshot
+        sbw-snapshot-test))
 
 (provide 'sbw-package-list)
