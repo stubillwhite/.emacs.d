@@ -19,6 +19,8 @@ Branch: `refactor/phase-0-snapshot` (not yet merged to `main`).
 
 ## Gotchas
 
+- A fresh `straight/` without the lockfile clones unpinned latest packages and fails on bootstrap (Org 10.0-pre renamed `org-format-latex-options`; which-key conflicts with `helm-descbinds-mode`). To test a bootstrap, restore `straight/versions/default.el` and run `M-x straight-thaw-versions` first. The pinned setup starts without those errors. Phase 5 should decide whether to fix both for unpinned installs.
+
 - The snapshot skips `exec-path` (listed in `sbw/snapshot-runner--volatile-variables`) because it follows the PATH of the invoking shell, so config-owned PATH edits (org, projectile) are not covered.
 
 - Several files use CRLF line endings (`init.el`, `lisp/sbw-menu.el`, `lisp/sbw-bindings.el`). Edit them byte-safely and check `git diff --stat` before committing; a whole-file diff means line endings were converted.
