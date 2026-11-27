@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-hash-tables)
 
 (defun sbw/time-decompose (time)
