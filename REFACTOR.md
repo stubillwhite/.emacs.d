@@ -69,7 +69,7 @@ Pinned bugs and oddities, NOT fixed (each needs a decision; the pinning test mus
 - `sbw/org-config-with-selection` returns the config, not the body's value.
 - `sbw/org-config-white-prioritised-tasks` is unused and ignores its files argument (emits a literal `(\, files)`); `black-prioritised-tasks` is also unused.
 - The "All" agenda commands (`cat`, `caa`) reference `sbw/org-config-all-projects`, which is never defined; no key opens them.
-- The "Personal tasks" command (`cpt`) uses the same projects as "KD tasks" (`["current"] ["kd"]`); possibly a copy-paste slip.
+- FIXED: the "Personal tasks" command (`cpt`) used the KD projects (`["current"] ["kd"]`); it now uses `["current"] ["personal"]`. Deliberate behaviour change, agenda commands are not in the snapshot. Note `current/` also has a `personal-old` category that no command uses.
 
 Test gotchas: org variables set by code under test (`org-agenda-files`, `org-default-notes-file`, `org-refile-targets`) must be declared special with `(defvar x)` in the test file before being `let`-bound, otherwise the binding is lexical and the global is modified instead. `sbw/ht-create` applies pairs in order, so later duplicates win.
 

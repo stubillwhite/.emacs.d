@@ -285,7 +285,7 @@
                    ("cm" . "Management")
                    ("cmt" "Management tasks" 16 (sbw/org-config-projects-with-flag "management"))
                    ("cp" . "Personal")
-                   ("cpt" "Personal tasks" 16 (sbw/org-config-projects ["current"] ["kd"]))
+                   ("cpt" "Personal tasks" 16 (sbw/org-config-projects ["current"] ["personal"]))
                    ("cs" . "Selection")
                    ("csa" "selection agenda" 1 (sbw/ht-get sbw/org-config :selected-projects))
                    ("cst" "Selection tasks" 16 (sbw/ht-get sbw/org-config :selected-projects))
