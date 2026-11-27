@@ -1,14 +1,15 @@
+;; -*- lexical-binding: t; -*-
 (defun sbw/assq-ensure-is-first (key alist)
   "Mutates associative ALIST so that the value for KEY is first."
   (let ((entry (assq key alist)))
     (setq alist (assq-delete-all key alist))
-    (add-to-list 'alist entry)))
+    (cons entry alist)))
 
 (defun sbw/assq-ensure-is-last (key alist)
   "Mutates associative ALIST so that the value for KEY is last."
   (let ((entry (assq key alist)))
     (setq alist (assq-delete-all key alist))
-    (add-to-list 'alist entry :append)))
+    (append alist (list entry))))
 
 (defun sbw/truncate-string (s n)
   "Returns S truncated to N characters with ellipsis if truncation occurred."
