@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defun sbw/mm--create-hash-table ()
   (make-hash-table :test 'equal)  )
 
