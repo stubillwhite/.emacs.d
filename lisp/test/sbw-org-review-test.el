@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-org-review)
 
 (lexical-let* ( (start     (days-to-time 0))
