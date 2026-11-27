@@ -277,7 +277,6 @@ sbw-org-review.el: Argument ‘config’ should appear (as CONFIG) in the doc st
 sbw-org-review.el: Argument ‘config’ should appear (as CONFIG) in the doc string
 sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
 sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
-sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
 sbw-org-review.el: Argument ‘title’ should appear (as TITLE) in the doc string
 sbw-org-review.el: First sentence should end with punctuation
 sbw-org-review.el: Probably "Generates" should be imperative "Generate"

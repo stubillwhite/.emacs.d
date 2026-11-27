@@ -1,4 +1,4 @@
-(require 'cl)
+;; -*- lexical-binding: t; -*-
 (require 'sbw-org-utils)
 (require 'sbw-org-config)
 (require 'sbw-time)
@@ -124,7 +124,7 @@
    (lambda (x) (sbw/ht-assoc x :clocked-in-period (sbw/org-review-clocked-time--total-time-clocked-in-period config x)))
    summaries))
 
-(defun sbw/org-review-clocked-time--some-time-clocked-in-period? (config summary)
+(defun sbw/org-review-clocked-time--some-time-clocked-in-period? (_config summary)
   (time-less-p sbw/org-review-clocked-time--time-zero (sbw/ht-get summary :clocked-in-period)))
 
 (defun sbw/org-review-clocked-time--collect-by (f l)
@@ -142,7 +142,7 @@
    summaries))
 
 (defun sbw/org-review-clocked-time--map-over-vals (f summary-map)
-  (lexical-let* ( (f f) )
+  (let* ( (f f) )
     (sbw/ht-map-vals
      (lambda (x) (-map f x))
      summary-map)))
@@ -314,7 +314,7 @@
 
 ;; TODO: Should add a focus report
 ;; TODO: Should use time or else remove parameter
-(defun sbw/org-review-config-for-weekly-report (time)
+(defun sbw/org-review-config-for-weekly-report (_time)
   "Returns the configuration to generate a weekly report."
   (let* ( (end-date (sbw/time-from-org-string "Mon"))
           (start    (sbw/time-adjust-by end-date -7))
