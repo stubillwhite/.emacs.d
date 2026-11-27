@@ -1,4 +1,4 @@
-;;; sbw/menu.el --- Functions for a simple menu of common actions
+;;; sbw/menu.el --- Functions for a simple menu of common actions  -*- lexical-binding: t; -*-
 
 ;; TODO: This needs refactoring or replacing with a hydra
 
