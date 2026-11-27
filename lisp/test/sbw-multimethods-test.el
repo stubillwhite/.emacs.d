@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-multimethods)
 
 (defmacro sbw/mm--test--with-test-registry (&rest body)
