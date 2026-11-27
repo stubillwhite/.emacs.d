@@ -52,5 +52,13 @@
 (defun sbw/snapshot-render-section (title lines)
   (format "== %s ==\n%s" title (mapconcat (lambda (line) (concat line "\n")) lines "")))
 
+(defun sbw/snapshot-render-variable (name value)
+  (format "%s = %s" name (if (and (functionp value) (not (symbolp value)))
+                              "<anonymous>"
+                            (format "%S" value))))
+
+(defun sbw/snapshot-normalise-paths (text root)
+  (string-replace (directory-file-name root) "<ROOT>" text))
+
 (provide 'sbw-snapshot)
 ;;; sbw-snapshot.el ends here

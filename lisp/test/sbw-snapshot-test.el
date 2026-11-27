@@ -65,4 +65,23 @@
   (should (equal (sbw/snapshot-render-section "keys" '("a" "b"))
                  "== keys ==\na\nb\n")))
 
+;; sbw/snapshot-render-variable
+
+(ert-deftest sbw/snapshot-render-variable-given-simple-values-then-renders-name-and-printed-value ()
+  (should (equal (sbw/snapshot-render-variable 'sample-var 1) "sample-var = 1"))
+  (should (equal (sbw/snapshot-render-variable 'sample-var "text") "sample-var = \"text\""))
+  (should (equal (sbw/snapshot-render-variable 'sample-var '(a b)) "sample-var = (a b)")))
+
+(ert-deftest sbw/snapshot-render-variable-given-anonymous-function-then-masks-it-because-printed-form-is-unstable ()
+  (should (equal (sbw/snapshot-render-variable 'sample-var (lambda () 1)) "sample-var = <anonymous>")))
+
+;; sbw/snapshot-normalise-paths
+
+(ert-deftest sbw/snapshot-normalise-paths-given-root-then-replaces-it-so-snapshots-match-across-checkout-locations ()
+  (should (equal (sbw/snapshot-normalise-paths "(/tmp/x/lisp/a.el /tmp/x)" "/tmp/x/")
+                 "(<ROOT>/lisp/a.el <ROOT>)")))
+
+(ert-deftest sbw/snapshot-normalise-paths-given-text-without-root-then-unchanged ()
+  (should (equal (sbw/snapshot-normalise-paths "/other/place" "/tmp/x/") "/other/place")))
+
 (provide 'sbw-snapshot-test)
