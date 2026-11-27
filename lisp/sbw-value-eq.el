@@ -1,4 +1,5 @@
-(defun sbw/value-eq--data-type (x &rest args)
+;; -*- lexical-binding: t; -*-
+(defun sbw/value-eq--data-type (x &rest _args)
   (cond
     ((eq nil x)       :nil)
     ((stringp x)      :string)
