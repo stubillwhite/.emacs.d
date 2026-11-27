@@ -19,7 +19,6 @@
     (define-key helm-swoop-map (kbd "M-i") 'helm-multi-swoop-all-from-helm-swoop)
 
     ;; When doing evil-search, hand the word over to helm-swoop
-    ;; (define-key evil-motion-state-map (kbd "M-i") 'helm-swoop-from-evil-search)
 
     (setq
      helm-swoop-split-direction             'split-window-horizontally ;; Vertical window

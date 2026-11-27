@@ -77,7 +77,6 @@
     (make-local-variable 'ispell-skip-region-alist)
     (add-to-list 'ispell-skip-region-alist '(org-property-drawer-re))
     (add-to-list 'ispell-skip-region-alist '("^#\\+begin_src" . "^#\\+end_src")))
-  ;; (add-hook 'org-mode-hook 'sbw/ispell-configure-org-mode-ignored-regions)
     )
 
 

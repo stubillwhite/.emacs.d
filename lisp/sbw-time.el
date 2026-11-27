@@ -1,6 +1,4 @@
 (require 'sbw-hash-tables)
-;(require 'dash)
-;(require 'names)
 
 (defun sbw/time-decompose (time)
   "Returns TIME in the form of a hash-table of fields, the keys of which are 

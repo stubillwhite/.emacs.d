@@ -183,10 +183,6 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
            ,title
            (,(sbw/org-config--agenda-section "New priorities for today" "PRIORITY=\"A\"" ,files)))))
 
-;; (macroexp--expand-all '(sbw/org-config--agenda-section "New priorities for today" "PRIORITY=\"A\"" ,files))
-;; (macroexpand-all (sbw/org-config-white-prioritised-tasks "binding" "title" "my-files"))
-;; (macroexpand-all (sbw/org-config-black-prioritised-tasks "binding" "title" "my-files"))
-
 (defun sbw/org-config--heading-tags ()
   (org-no-properties (org-entry-get (point) "TAGS")))
 
@@ -205,16 +201,6 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
                     ((org-agenda-overriding-header (sbw/org-config--title "Schedule for the day"))
                      (org-agenda-span 1)
                      (org-agenda-files ,files)))
-            ;; (tags-todo "MATRIX=\"\""
-            ;;            ((org-agenda-overriding-header (sbw/org-config--title "WHITE"))
-            ;;             (org-agenda-files ,files)
-            ;;             (org-agenda-todo-ignore-scheduled t)
-            ;;             (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))
-            ;;             ;; (org-agenda-skip-function (lambda ()
-            ;;             ;;                             (or (org-agenda-skip-entry-if 'scheduled 'deadline)
-            ;;             ;;                                 (sbw/skip-if-has-tags))))
-            ;;             (org-agenda-skip-function 'sbw/skip-if-categorised)
-            ;;             ))
             
             (tags-todo "TAGS={:focus:}"
                        ((org-agenda-overriding-header (sbw/org-config--title "Tags - focus"))

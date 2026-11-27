@@ -11,7 +11,6 @@
 
     (defun sbw/beacon-mode-debug ()
       (interactive)
-      ;; (message (format (string-join (list "beacon-mode %s" "becon--timer %s") "\n") beacon-mode (timerp beacon--timer)))
       (trace-function 'beacon--shine)
       (trace-function 'beacon--dec)
       (trace-function 'beacon--vanish)

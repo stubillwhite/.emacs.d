@@ -96,8 +96,6 @@
     (advice-add 'org-src--construct-edit-buffer-name :around #'sbw/org--construct-edit-buffer-name-advice)
     
     ;; Capture standard error when executing shell blocks
-    ;; (setq org-babel-default-header-args:sh '((:prologue . "exec 2>&1")
-    ;;                                          (:epilogue . ":")))
     
     ;; Display elapsed time as hours and minutes only
     (setq org-time-clocksum-format '(:hours "%d" :require-hours t :minutes ":%02d" :require-minutes t))
@@ -221,11 +219,6 @@
     ;; TODO: Adding created timestamp
     ;; https://emacs.stackexchange.com/questions/45270/in-org-mode-how-can-i-make-a-post-capture-hook-run-only-for-certain-capture-tem
     ;; 
-    ;; (add-hook 'org-capture-before-finalize-hook
-    ;;       (lambda ()
-    ;;         (if org-note-abort
-    ;;             (message "WHITE aborted")
-    ;;           (org-todo "TODO"))))
 
     ;; Bookmarklet
     ;; javascript:location.href='org-protocol://store-markdown-link?url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title)

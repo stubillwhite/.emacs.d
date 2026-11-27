@@ -50,8 +50,6 @@
     ;; Prose checker
    
     
-    ;;(add-to-list 'flycheck-checkers 'proselint)
-
     ;; HTML checker
     (setq flycheck-html-tidy-executable "tidy5")))
 

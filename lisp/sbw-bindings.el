@@ -36,8 +36,6 @@
    mac-right-command-modifier  'meta
    mac-right-option-modifier   'meta)
   
-  ;; (global-set-key (kbd "M-3") '(lambda () (interactive) (insert "#")))
-  ;; (define-key isearch-mode-map (kbd "M-3") '(lambda () (interactive) (isearch-process-search-char ?\#)))
   (global-set-key (kbd "M-3") #'(lambda () (interactive) (insert "£")))
   )
 
@@ -337,8 +335,6 @@ _q_   Quit
 
   ("q" nil))
    
-
-;; (hydra-spelling/body)
 
 
 
