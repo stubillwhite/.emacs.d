@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-utils)
 
 ;; TODO: This all needs reviewing and tweaking
