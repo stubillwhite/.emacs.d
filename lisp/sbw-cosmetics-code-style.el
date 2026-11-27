@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; C-style languages
 
 ;; Also check out http://www.emacswiki.org/emacs/IndentingC
