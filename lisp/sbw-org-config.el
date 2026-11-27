@@ -439,7 +439,6 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
         (sbw/org-config-browse-url--personal url NEW-WINDOW)
       (sbw/org-config-browse-url--default url NEW-WINDOW))))
 
-(setq browse-url-browser-function 'sbw/org-config-browse-url)
 (setq browse-url-browser-function 'browse-url-default-browser)
 
 ;; Default configuration initially
