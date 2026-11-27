@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-common-config)
 
 ;; Color theme, don't warn about executing code
