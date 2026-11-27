@@ -19,6 +19,8 @@ Branch: `refactor/phase-0-snapshot` (not yet merged to `main`).
 
 ## Gotchas
 
+- `make snapshot-check` currently fails on `exec-path` only, on a clean tree too. It depends on the PATH of the shell that runs make (duplicate `~/.local/bin` entries move). Fix before relying on `make verify` (e.g. exclude `exec-path` from the snapshot or pin PATH in the runner).
+
 - Several files use CRLF line endings (`init.el`, `lisp/sbw-menu.el`, `lisp/sbw-bindings.el`). Edit them byte-safely and check `git diff --stat` before committing; a whole-file diff means line endings were converted.
 - In the author's zsh, `make`, `diff` and `sed` are broken or aliased. Use `command make`, `command diff`, and avoid BSD-style `sed -i ''`.
 - `sbw-misc.el` calls `(server-start)` at load, so `make test` hits a running Emacs server (harmless, failed start).
@@ -30,16 +32,16 @@ Phase 0, safety net: done
 - [x] Pure snapshot renderer `lisp/sbw-snapshot.el` with tests
 - [x] Sandboxed runner `lisp/test/sbw-snapshot-runner.el`, `snapshot/golden.txt`, make targets
 
-Phase 1, hygiene: partly done
+Phase 1, hygiene: done apart from the optional straight prune
 - [x] Remove dead dante and scala-mode package configs
 - [x] Remove flymake-vale and org-ai remnants
 - [x] Remove `undo-tree-visualize` binding
 - [x] Remove stray `(print sbw/lisp-path)` in `init.el`
 - [x] Remove `haskell-mode` smartparens ignore entry and Scala theme faces
-- [ ] Redundant package entries: `flyspell`, `seq`, `use-package`, `dash-functional`. Read each package's config first: removing it from `sbw/package-list` also stops its `sbw-configure-*.el` from loading.
-- [ ] Dead first `browse-url-browser-function` setq (`lisp/sbw-org-config.el` around line 442)
-- [ ] Duplicate `sbw/unfill-paragraph` / `sbw/unfill-region` in `sbw-misc.el` and `sbw-utils.el`: establish which definition wins today, add a test, then dedupe
-- [ ] About 100 lines of commented-out code
+- [x] Redundant package entries: removed `seq` and `dash-functional`. Kept `flyspell` (has a real config) and `use-package` (used by every config file; revisit in Phase 5)
+- [x] Dead first `browse-url-browser-function` setq (`lisp/sbw-org-config.el` around line 442)
+- [x] Duplicate `sbw/unfill-paragraph` / `sbw/unfill-region` in `sbw-misc.el` and `sbw-utils.el`: establish which definition wins today, add a test, then dedupe
+- [x] About 100 lines of commented-out code (108 removed; prose comments left alone)
 - [ ] Optional: prune local `straight/build/flymake-vale`, `straight/repos/flymake-vale` (gitignored; `straight-remove-unused-repos` is the supported way)
 
 Phase 2, API modernisation (mechanical, file by file, characterization test first)
