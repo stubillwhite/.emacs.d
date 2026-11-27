@@ -4,11 +4,9 @@
 
                          ;; Elisp
                          (:name dash)            ;; Modern list API
-                         (:name dash-functional) ;; Additional functions for dash
                          (:name f)               ;; Modern file API
                          (:name ht)              ;; The missing hash table library for Emacs
                          (:name s)               ;; Modern string API
-                         (:name seq)             ;; Unified abstractions for sequences
                          (:name nameless)        ;; Less is more. Hide package namespace in your emacs-lisp code
 
                          ;; Completion
