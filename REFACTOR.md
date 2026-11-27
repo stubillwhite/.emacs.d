@@ -44,8 +44,11 @@ Phase 1, hygiene: done apart from the optional straight prune
 - [x] About 100 lines of commented-out code (108 removed; prose comments left alone)
 - [ ] Optional: prune local `straight/build/flymake-vale`, `straight/repos/flymake-vale` (gitignored; `straight-remove-unused-repos` is the supported way)
 
-Phase 2, API modernisation (mechanical, file by file, characterization test first)
-- [ ] `lexical-binding: t` cookies; `lexical-let` to `let`; drop `(require 'cl)`; `defadvice` to `advice-add` (`sbw-bindings.el`); `eval-after-load` to `with-eval-after-load`; `(first ...)` to `car`
+Phase 2, API modernisation: done
+- [x] `defadvice` to `advice-add`, `eval-after-load` to `with-eval-after-load`, `(first ...)` to `car`
+- [x] `lexical-binding: t` cookies on every file (init.el, lisp, package-config, tests)
+- [x] `lexical-let` to `let*`; `(require 'cl)` dropped
+- Cookie gotchas found: `add-to-list` on a lexical variable (`sbw-utils.el`); variables read dynamically by other code need `(defvar x)` (`bootstrap-version`, `org-refile-history`, `*sbw/mm--registry*` in the multimethod test); hook lambdas print as `(closure (t) ...)` in the snapshot.
 
 Phase 3, characterization tests for untested logic
 - [ ] utils/misc text functions, org-config pure helpers, org-tech-radar transforms, countdown formatting, org-review predicates; register new test files in `sbw/personal-package-list`
