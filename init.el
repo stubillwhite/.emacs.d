@@ -11,8 +11,6 @@
 (add-to-list 'load-path (concat sbw/lisp-path "/test"))
 (add-to-list 'custom-theme-load-path (concat sbw/lisp-path "/themes"))
 
-(print sbw/lisp-path)
-
 ;; Bootstrap packges
 (require 'sbw-common-config)
 (require 'sbw-bootstrap)
