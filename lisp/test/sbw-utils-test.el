@@ -42,6 +42,37 @@
     (sbw/assq-ensure-is-first 'a original)
     (should (equal original (list (cons 'a 1) (cons 'b 2) (cons 'c 3))))))
 
+;; sbw/ensure-mode-has-precedence
+
+(defun sbw/utils-test--map-alist ()
+  (list (cons 'a "a-map") (cons 'b "b-map") (cons 'c "c-map")))
+
+(ert-deftest sbw/ensure-mode-has-precedence-given-mode-already-first-then-minor-mode-map-alist-is-unchanged ()
+  (let* ( (minor-mode-map-alist (sbw/utils-test--map-alist)) )
+    (sbw/ensure-mode-has-precedence 'a)
+    (should (equal minor-mode-map-alist (sbw/utils-test--map-alist)))))
+
+(ert-deftest sbw/ensure-mode-has-precedence-given-mode-not-first-then-returns-the-reordered-list-but-never-installs-it ()
+  (let* ( (minor-mode-map-alist (sbw/utils-test--map-alist)) )
+    (should (equal (sbw/ensure-mode-has-precedence 'c)
+                   (list (cons 'c "c-map") (cons 'a "a-map") (cons 'b "b-map"))))
+    (should-not (eq 'c (car (car minor-mode-map-alist))))))
+
+(ert-deftest sbw/ensure-mode-has-precedence-given-mode-in-the-middle-then-removes-its-keymap-from-minor-mode-map-alist ()
+  (let* ( (minor-mode-map-alist (sbw/utils-test--map-alist)) )
+    (sbw/ensure-mode-has-precedence 'b)
+    (should (equal minor-mode-map-alist (list (cons 'a "a-map") (cons 'c "c-map"))))))
+
+(ert-deftest sbw/ensure-mode-has-precedence-given-mode-last-then-removes-its-keymap-from-minor-mode-map-alist ()
+  (let* ( (minor-mode-map-alist (sbw/utils-test--map-alist)) )
+    (sbw/ensure-mode-has-precedence 'c)
+    (should (equal minor-mode-map-alist (list (cons 'a "a-map") (cons 'b "b-map"))))))
+
+(ert-deftest sbw/ensure-mode-has-precedence-given-symbol-that-is-not-a-mode-then-minor-mode-map-alist-is-unchanged ()
+  (let* ( (minor-mode-map-alist (sbw/utils-test--map-alist)) )
+    (sbw/ensure-mode-has-precedence 'sbw/cider-minor-mode-keymap)
+    (should (equal minor-mode-map-alist (sbw/utils-test--map-alist)))))
+
 ;; sbw/truncate-string
 
 (ert-deftest sbw/truncate-string-given-zero-width-then-drops-only-last-char-and-adds-ellipsis ()
