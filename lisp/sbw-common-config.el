@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; Common configration
 
 (defun sbw/is-windows? ()
