@@ -8907,7 +8907,6 @@ smartparens-global-mode = t
 smartparens-mode-hook = (smartparens-mode-set-explicitly)
 smartparens-strict-mode-hook = (smartparens-strict-mode-set-explicitly)
 sp-cancel-autoskip-on-backward-movement = nil
-sp-ignore-modes-list = (haskell-mode minibuffer-mode minibuffer-inactive-mode)
 sp-navigate-consider-sgml-tags = (rjsx-mode js2-jsx-mode js-jsx-mode html-erb-mode jinja2-mode web-mode nxml-mode nxhtml-mode rhtml-mode sgml-mode html-mode)
 sp-sexp-prefix = ((cider-repl-mode regexp "\\(?:[@`'#~,_?^]+\\)") (clojurec-mode regexp "\\(?:[@`'#~,_?^]+\\)") (clojurescript-mode regexp "\\(?:[@`'#~,_?^]+\\)") (clojure-mode regexp "\\(?:[@`'#~,_?^]+\\)"))
 sp-sexp-suffix = ((web-mode regexp "") (inferior-python-mode regexp "") (python-mode regexp ""))
