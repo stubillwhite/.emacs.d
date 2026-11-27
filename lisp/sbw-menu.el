@@ -111,7 +111,7 @@
          (reverse))))
 
 (defun sbw/menu--open-current-status-update ()
-  (let* ((most-recent-date (first (sbw/menu--dates-of-existing-status-reports)))
+  (let* ((most-recent-date (car (sbw/menu--dates-of-existing-status-reports)))
        (current-date     (s-trim-right (shell-command-to-string "gdate '+%Y-%m-%d'")))
        (next-date        (s-trim-right (shell-command-to-string (s-lex-format "gdate --date='${most-recent-date} + 14 days' '+%Y-%m-%d'"))))
        (target-date      (if (or (s-equals? current-date most-recent-date) (s-less? current-date most-recent-date)) most-recent-date next-date))
