@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-time)
 (require 'sbw-hash-tables)
 (require 'sbw-value-eq)
