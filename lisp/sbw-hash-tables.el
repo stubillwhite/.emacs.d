@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; Functions for hash-table manipulation, heavily stolen from Clojure's API
 
 ;; TODO: This should be replaced by ht
@@ -126,7 +127,7 @@ new hash-tables will be created."
 at the point specified by KS, where KS is a sequence of keys to
 the structure. If any levels do not exist then new hash-tables
 will be created."
-  (sbw/ht-update-in hash-table ks (lambda (x) v)))
+  (sbw/ht-update-in hash-table ks (lambda (_x) v)))
 
 
 (provide 'sbw-hash-tables)
