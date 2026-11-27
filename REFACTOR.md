@@ -23,7 +23,7 @@ Branch: `refactor/phase-0-snapshot` (not yet merged to `main`).
 
 - The snapshot skips `exec-path` (listed in `sbw/snapshot-runner--volatile-variables`) because it follows the PATH of the invoking shell, so config-owned PATH edits (org, projectile) are not covered.
 
-- Several files use CRLF line endings (`init.el`, `lisp/sbw-menu.el`, `lisp/sbw-bindings.el`). Edit them byte-safely and check `git diff --stat` before committing; a whole-file diff means line endings were converted.
+- All files are LF (13 legacy CRLF files converted in 5ba1703; Windows/Cygwin no longer supported). `.gitattributes` pins `eol=lf`. A whole-file diff now means something converted line endings by accident.
 - In the author's zsh, `make`, `diff` and `sed` are broken or aliased. Use `command make`, `command diff`, and avoid BSD-style `sed -i ''`.
 - `sbw-misc.el` calls `(server-start)` at load, so `make test` hits a running Emacs server (harmless, failed start).
 - New modules and test files must be added to `sbw/personal-package-list`, or they are never loaded.
