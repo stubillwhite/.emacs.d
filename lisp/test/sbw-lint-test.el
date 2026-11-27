@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-lint)
 
 (ert-deftest sbw/lint-parse-bytecomp-log-given-warning-lines-then-findings-without-positions ()
