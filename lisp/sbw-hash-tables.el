@@ -52,7 +52,7 @@ structure."
 
 (defun sbw/ht-contains? (hash-table k)
   "Returns t if HASH-TABLE contains key K, nil otherwise."
-  (-contains? (sbw/ht-keys hash-table) k))
+  (and (-contains? (sbw/ht-keys hash-table) k) t))
 
 (defun sbw/ht-copy (hash-table)
   "Returns a copy of HASH-TABLE."

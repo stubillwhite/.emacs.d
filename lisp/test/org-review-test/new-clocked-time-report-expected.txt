@@ -1,8 +1,7 @@
-- category-one *[67%, 06:00]*
-    - category-one-task-one *[33%, 04:00]*
-    - category-one-task-two *[33%, 02:00]*
-- category-two *[33%, 04:00]*
-    - category-two-task-one *[33%, 04:00]*
-
+- category-one *[60%, 06:00]*
+    - category-one-task-two *[67%, 04:00]*
+    - category-one-task-one *[33%, 02:00]*
+- category-two *[40%, 04:00]*
+    - category-two-task-one *[100%, 04:00]*
 
 
