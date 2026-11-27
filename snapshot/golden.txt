@@ -8150,7 +8150,6 @@ rectangle-mark-mode-map: <remap> <previous-line> -> rectangle-previous-line
 rectangle-mark-mode-map: <remap> <right-char> -> rectangle-right-char
 rectangle-mark-mode-map: C-o -> open-rectangle
 rectangle-mark-mode-map: C-t -> string-rectangle
-sbw-global-mode-map: C-j u -> undo-tree-visualize
 sesman-browser-mode-map: <backtab> -> sesman-browser-backward
 sesman-browser-mode-map: <menu-bar> <sesmanbrowser> -> <anonymous>
 sesman-browser-mode-map: <remap> <backward-paragraph> -> sesman-browser-session-prev

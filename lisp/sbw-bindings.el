@@ -171,9 +171,6 @@ _q_   Quit
 
 (ad-activate 'load)
 
-;; Undo
-(define-key sbw-global-mode-map (kbd "C-j u") 'undo-tree-visualize)
-
 ;; -----------------------------------------------------------------------------
 ;; Cider mode bindings
 ;; -----------------------------------------------------------------------------
