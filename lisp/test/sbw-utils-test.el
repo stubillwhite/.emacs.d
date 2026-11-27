@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-utils)
 (require 'sbw-hash-tables)
 
