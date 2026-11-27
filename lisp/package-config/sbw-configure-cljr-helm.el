@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package cljr-helm
   :defer t
   
