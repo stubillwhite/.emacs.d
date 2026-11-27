@@ -8652,7 +8652,7 @@ magit-status-headers-hook: magit-insert-error-header magit-insert-diff-filter-he
 magit-status-sections-hook: magit-insert-status-headers magit-insert-merge-log magit-insert-rebase-sequence magit-insert-am-sequence magit-insert-sequencer-sequence magit-insert-bisect-output magit-insert-bisect-rest magit-insert-bisect-log magit-insert-untracked-files magit-insert-unstaged-changes magit-insert-staged-changes magit-insert-stashes magit-insert-unpushed-to-pushremote magit-insert-unpushed-to-upstream-or-recent magit-insert-unpulled-from-pushremote magit-insert-unpulled-from-upstream
 magit-submodule-list-mode-hook: hl-line-mode
 magit-wip-after-save-local-mode-hook: magit-wip-after-save-local-mode-set-explicitly
-markdown-mode-hook: flymake-vale-load <anonymous> auto-fill-mode turn-on-orgtbl <anonymous>
+markdown-mode-hook: <anonymous> auto-fill-mode turn-on-orgtbl <anonymous>
 menu-bar-update-hook: menu-bar-update-buffers
 minibuffer-exit-hook: pl/minibuffer-exit minibuffer-restore-windows
 minibuffer-setup-hook: pl/minibuffer-setup rfn-eshadow-setup-minibuffer minibuffer-error-initialize minibuffer-history-isearch-setup minibuffer-history-initialize

@@ -119,13 +119,6 @@
        (filename         (s-lex-format "${folder}/biweekly-status-update-${target-date}.md")))
   (find-file filename)))
 
-;; (defun sbw/menu--toggle-prose-checker ()
-;;   (interactive)
-;;   (do
-;;       (flymake-mode)
-;;       ;; (flymake-vale-maybe-load)
-;;     ))
-
 (defconst sbw/menu-common-commands
   (sbw/menu "Shortcut menu"
             (sbw/menu-submenu ?a "Analysis"
