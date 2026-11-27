@@ -75,6 +75,7 @@ Test gotchas: org variables set by code under test (`org-agenda-files`, `org-def
 
 Phase 4, structure
 - [ ] Lazy load-time effects (`sbw-org-config.el:66` filesystem scan, `sbw-org-review.el:9` setq)
+- [ ] COME BACK TO: `sbw-global-mode` / `sbw-global-mode-map` ("Old system" in `sbw-bindings.el`). The keymap is empty and the mode is dead weight, and its `load` advice `sbw/keys-mode-has-precedence-after-load` splices it out of `minor-mode-map-alist` (see pinned bugs). Decide: delete the mode, its map and the advice; then decide whether the three `sbw/ensure-mode-has-precedence` callers that pass keymap names (cider, flyspell, org-mode minor modes) should be deleted or fixed to pass real modes (that one is a keybinding behaviour change). Needs a deliberate snapshot update (enabled-minor-modes line) and the pinning tests in `sbw-utils-test.el` changed in the same commit.
 - [ ] Split I/O from logic (tech-radar, org-config agenda macros, bindings/misc UI)
 - [ ] Architecture test with a layer map
 - [ ] Ratchet lint baseline down
