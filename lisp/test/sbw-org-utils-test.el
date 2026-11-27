@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-org-utils)
 
 (lexical-let* ( (start    (days-to-time 0))
