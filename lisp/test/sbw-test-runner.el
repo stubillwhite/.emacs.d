@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'cl)
 
 (defconst sbw/test-runner--root
