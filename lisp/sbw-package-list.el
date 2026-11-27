@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (setq sbw/package-list '(
                          ;; Package management
                          (:name use-package) ;; Easy package use
