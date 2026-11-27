@@ -228,4 +228,102 @@
     (should (equal (sbw-org-config-test--browse-from "current/work/alpha.org")
                    (list (list :default "http://example.com" t))))))
 
+;; agenda macros (golden expansions)
+
+(defun sbw-org-config-test--expected-expansions ()
+  (with-temp-buffer
+    (insert-file-contents (concat sbw/lisp-path "/test/org-config-test/agenda-macros-expected.eld"))
+    (read (current-buffer))))
+
+(defun sbw-org-config-test--expected-expansion (name)
+  (cadr (assq name (sbw-org-config-test--expected-expansions))))
+
+(ert-deftest sbw/org-config-black-prioritised-tasks-then-expands-to-expected-agenda-command ()
+  (should (equal (macroexpand '(sbw/org-config-black-prioritised-tasks "binding" "Title" (my-files)))
+                 (sbw-org-config-test--expected-expansion 'black-prioritised-tasks))))
+
+(ert-deftest sbw/org-config-white-prioritised-tasks-then-ignores-its-files-argument-and-emits-an-unevaluated-comma-form ()
+  (should (equal (macroexpand '(sbw/org-config-white-prioritised-tasks "binding" "Title" (my-files)))
+                 (sbw-org-config-test--expected-expansion 'white-prioritised-tasks))))
+
+(ert-deftest sbw/org-config-agenda-then-expands-to-expected-agenda-command ()
+  (should (equal (macroexpand '(sbw/org-config-agenda "binding" "Title" 7 (my-files)))
+                 (sbw-org-config-test--expected-expansion 'agenda))))
+
+(ert-deftest sbw/org-config-agenda-section-then-expands-to-expected-tags-todo-section ()
+  (should (equal (macroexpand '(sbw/org-config--agenda-section "Section title" "PATTERN" (my-files)))
+                 (sbw-org-config-test--expected-expansion 'agenda-section))))
+
+(ert-deftest sbw/org-config-prioritised-tasks-then-expands-to-expected-sixteen-section-agenda-command ()
+  (should (equal (macroexpand '(sbw/org-config-prioritised-tasks "binding" "Title" (my-files)))
+                 (sbw-org-config-test--expected-expansion 'prioritised-tasks))))
+
+;; registered agenda commands
+
+(defun sbw-org-config-test--summarise-command (entry)
+  (if (stringp (cdr entry))
+      entry
+    (let* ( (sections (nth 2 entry)) )
+      (list (car entry)
+            (nth 1 entry)
+            (length sections)
+            (cadr (assq 'org-agenda-files (nth 2 (car sections))))))))
+
+(ert-deftest sbw/org-config-agenda-custom-commands-then-exactly-the-expected-menu-of-keys-titles-section-counts-and-file-sources ()
+  (should (equal (sort (-map #'sbw-org-config-test--summarise-command org-agenda-custom-commands)
+                       (lambda (a b) (string< (car a) (car b))))
+                 '(("c" . "Custom agenda")
+                   ("ca" . "All")
+                   ("caa" "All agenda" 1 sbw/org-config-all-projects)
+                   ("cat" "All tasks" 16 sbw/org-config-all-projects)
+                   ("cd" . "Domain")
+                   ("cdt" "Domain tasks" 16 (sbw/org-config-projects-with-flag "domain"))
+                   ("cf" . "Focus area")
+                   ("cft" "Focus area tasks" 16 (sbw/org-config-projects-with-flag "focus-area"))
+                   ("ck" . "KD")
+                   ("ckt" "KD tasks" 16 (sbw/org-config-projects ["current"] ["kd"]))
+                   ("cm" . "Management")
+                   ("cmt" "Management tasks" 16 (sbw/org-config-projects-with-flag "management"))
+                   ("cp" . "Personal")
+                   ("cpt" "Personal tasks" 16 (sbw/org-config-projects ["current"] ["kd"]))
+                   ("cs" . "Selection")
+                   ("csa" "selection agenda" 1 (sbw/ht-get sbw/org-config :selected-projects))
+                   ("cst" "Selection tasks" 16 (sbw/ht-get sbw/org-config :selected-projects))
+                   ("cw" . "Work")
+                   ("cwt" "Work tasks" 16 (sbw/org-config-projects ["current"] ["work"]))
+                   ("iw" . "Incubating")
+                   ("iwt" "Work tasks" 16 (sbw/org-config-projects ["incubating"] ["work"]))))))
+
+(ert-deftest sbw/org-config-agenda-custom-commands-then-all-projects-commands-reference-a-variable-that-is-never-defined ()
+  (should-not (boundp 'sbw/org-config-all-projects)))
+
+(ert-deftest sbw/org-config-agenda-custom-commands-then-every-section-of-a-tasks-command-uses-the-same-files-source ()
+  (dolist (entry org-agenda-custom-commands)
+    (when (and (consp (cdr entry)) (= 16 (length (nth 2 entry))))
+      (let* ( (sources (-map (lambda (section) (cadr (assq 'org-agenda-files (nth 2 section)))) (nth 2 entry))) )
+        (should (= 1 (length (-uniq sources))))))))
+
+;; agenda command functions
+
+(ert-deftest sbw/org-config-agenda-commands-then-each-opens-its-registered-agenda-key-and-clears-other-windows ()
+  (let* ( (opened  nil)
+          (cleared 0)
+          (keys    '((sbw/org-config-agenda-selected-agenda        . "csa")
+                     (sbw/org-config-agenda-selected-tasks         . "cst")
+                     (sbw/org-config-agenda-work-tasks             . "cwt")
+                     (sbw/org-config-agenda-kd-tasks               . "ckt")
+                     (sbw/org-config-agenda-personal-tasks         . "cpt")
+                     (sbw/org-config-agenda-focus-area-tasks       . "cft")
+                     (sbw/org-config-agenda-domain-tasks           . "cdt")
+                     (sbw/org-config-agenda-management-tasks       . "cmt")
+                     (sbw/org-config-agenda-incubating-work-tasks  . "iwt"))) )
+    (cl-letf ( ((symbol-function 'org-agenda) (lambda (&rest args) (push args opened)))
+               ((symbol-function 'delete-other-windows) (lambda (&rest _) (setq cleared (1+ cleared)))) )
+      (dolist (key keys)
+        (funcall (car key))))
+    (should (equal (reverse opened) (-map (lambda (key) (list nil (cdr key))) keys)))
+    (should (= cleared (length keys)))
+    (dolist (key keys)
+      (should (consp (cdr (assoc (cdr key) org-agenda-custom-commands)))))))
+
 (provide 'sbw-org-config-test)
