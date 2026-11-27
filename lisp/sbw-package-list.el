@@ -116,6 +116,7 @@
 
         sbw-menu
         sbw-countdown
+        sbw-countdown-test
 
         sbw-time
         sbw-time-test
