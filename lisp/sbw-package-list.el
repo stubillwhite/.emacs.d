@@ -107,6 +107,7 @@
         sbw-misc
         sbw-misc-test
         sbw-org-config
+        sbw-org-config-test
 
         sbw-org-review
         sbw-org-review-test
