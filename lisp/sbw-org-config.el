@@ -1,4 +1,4 @@
-;;; sbw/org-config.el --- Functions for managing my org-mode configuration
+;;; sbw/org-config.el --- Functions for managing my org-mode configuration  -*- lexical-binding: t; -*-
 
 (require 's)
 (require 'f)
@@ -92,10 +92,10 @@ names, or nil to indicate that all should be included."
 (defun sbw/org-config--select-workflows-and-categories ()
   (let* ( (workflows-source  (helm-build-sync-source "Workflows"
                                :candidates (sbw/org-config-workflows)
-                               :action     (lambda (candidate) (helm-marked-candidates))))
+                               :action     (lambda (_candidate) (helm-marked-candidates))))
           (categories-source (helm-build-sync-source "Categories"
                                :candidates (sbw/org-config-categories)
-                               :action     (lambda (candidate) (helm-marked-candidates)))) )
+                               :action     (lambda (_candidate) (helm-marked-candidates)))) )
     (list
      (helm :buffer "*helm org-config*" :sources workflows-source)
      (helm :buffer "*helm org-config*" :sources categories-source))))
@@ -178,7 +178,7 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
                       (org-agenda-todo-ignore-scheduled t)
                       (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))))))
 
-(defmacro sbw/org-config-white-prioritised-tasks (binding title files)
+(defmacro sbw/org-config-white-prioritised-tasks (binding title _files)
   `(quote (,binding
            ,title
            (,(sbw/org-config--agenda-section "New priorities for today" "PRIORITY=\"A\"" ,files)))))
@@ -374,6 +374,8 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
 
 ;; Archiving
 
+(defvar org-refile-history)
+
 (defun sbw/org-config--refile-immediate ()
   (let* ( (command            (vconcat [?\M-x] (string-to-vector "org-refile") [return] [return]))
           (org-refile-history '()) )
@@ -387,7 +389,7 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
 (defun sbw/org-config-archive-task ()
   "Archive the task at point."
   (interactive)
-  (let* ( (summary          (sbw/org-utils-heading-summary-at-point (point)))
+  (let* ( (_summary         (sbw/org-utils-heading-summary-at-point (point)))
           (attributes       (sbw/org-config-project-attributes buffer-file-name))
           (category         (sbw/ht-get attributes :category))
           (project          (sbw/ht-get attributes :project))
