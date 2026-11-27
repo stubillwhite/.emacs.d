@@ -48,3 +48,6 @@ Org files live in a 3-tier tree under `org-directory`: `workflow/category/projec
 ## Gotchas
 - `straight/repos`, `straight/build`, `elpa/`, caches and `recentf` are gitignored; `.codegraph/`, `projects`, `transient/`, `games/` are untracked local state.
 - `README.md` holds macOS install notes (Emacs for Mac OSX build, rebinding Ctrl-Cmd-Q) and a TODO list (e.g. migrate to elpaca).
+
+## Refactor in progress
+- See `REFACTOR.md` for the plan, progress and gotchas. Run `command make verify` (tests, lint, behaviour snapshot) before every commit; one small green step per commit.
