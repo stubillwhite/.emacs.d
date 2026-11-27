@@ -1,4 +1,4 @@
-;;; sbw/bootstrap.el --- Functions for managing bootstrapping the system
+;;; sbw/bootstrap.el --- Functions for managing bootstrapping the system  -*- lexical-binding: t; -*-
 
 (require 'cl)
 (require 'cl-lib)
@@ -12,6 +12,8 @@
 ;; Prevent the built-in package manager from customising my files
 (setq custom-file (concat user-emacs-directory "emacs-customisations.el"))
 (load custom-file)
+
+(defvar bootstrap-version)
 
 (defun sbw/bootstrap--install-straight-if-required ()
   (let ((bootstrap-file    (expand-file-name "straight/repos/straight.el/bootstrap.el" user-emacs-directory))
