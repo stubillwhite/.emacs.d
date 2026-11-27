@@ -52,8 +52,26 @@ Phase 2, API modernisation: done
 - [x] `lexical-let` to `let*`; `(require 'cl)` dropped
 - Cookie gotchas found: `add-to-list` on a lexical variable (`sbw-utils.el`); variables read dynamically by other code need `(defvar x)` (`bootstrap-version`, `org-refile-history`, `*sbw/mm--registry*` in the multimethod test); hook lambdas print as `(closure (t) ...)` in the snapshot.
 
-Phase 3, characterization tests for untested logic
-- [ ] utils/misc text functions, org-config pure helpers, org-tech-radar transforms, countdown formatting, org-review predicates; register new test files in `sbw/personal-package-list`
+Phase 3, characterization tests for untested logic: done (99 to 230 tests)
+- [x] CRLF to LF conversion first (13 files), `.gitattributes` pins `eol=lf`
+- [x] utils (collect-by, inc/dec, script-dir, edge cases), misc (read-only patterns, text clean-up), org-review (predicates, time maths, naming), tech-radar (transforms, comparator), countdown (fake clock), org-config (helpers against a temp org tree)
+- [x] Agenda macros: golden expansions in `lisp/test/org-config-test/agenda-macros-expected.eld` plus a table of every registered `org-agenda-custom-commands` entry (the snapshot does not cover them)
+- [x] `sbw/ensure-mode-has-precedence` moved to `sbw-utils.el` (mechanical) so it can be tested headlessly; behaviour pinned
+- New test files `sbw-misc-test`, `sbw-countdown-test`, `sbw-org-config-test` are registered in `sbw/personal-package-list`
+- Not covered on purpose: `projects-with-flag` (opens real buffers), Windows-only browser branch, I/O in tech-radar and org-review (Phase 4)
+
+Pinned bugs and oddities, NOT fixed (each needs a decision; the pinning test must change with the fix)
+- `sbw/ensure-mode-has-precedence` discards the reordered list and, because `assq-delete-all` is destructive, removes a non-head mode's keymap from `minor-mode-map-alist`. Three of four callers pass keymap variable names, not modes, so they do nothing. Check live: `(cl-position 'sbw-global-mode minor-mode-map-alist :key #'car)` should be 0.
+- Sprint report is broken: `sbw/org-review--next-sprint-end-date` only looks 20 sprints past the hardcoded 2023-01-13 base and returns nil after that.
+- `sbw/org-tech-radar--summary-comparator` signals an error for a state not in `org-todo-keywords-1`.
+- `should-be-read-only-p`: the `"*?\log$"` pattern collapses to `*?log$`, so any path ending in `log` (e.g. `catalog`) is read-only.
+- `sbw/truncate-string` with width 0 returns a string longer than the width.
+- `sbw/org-config-with-selection` returns the config, not the body's value.
+- `sbw/org-config-white-prioritised-tasks` is unused and ignores its files argument (emits a literal `(\, files)`); `black-prioritised-tasks` is also unused.
+- The "All" agenda commands (`cat`, `caa`) reference `sbw/org-config-all-projects`, which is never defined; no key opens them.
+- The "Personal tasks" command (`cpt`) uses the same projects as "KD tasks" (`["current"] ["kd"]`); possibly a copy-paste slip.
+
+Test gotchas: org variables set by code under test (`org-agenda-files`, `org-default-notes-file`, `org-refile-targets`) must be declared special with `(defvar x)` in the test file before being `let`-bound, otherwise the binding is lexical and the global is modified instead. `sbw/ht-create` applies pairs in order, so later duplicates win.
 
 Phase 4, structure
 - [ ] Lazy load-time effects (`sbw-org-config.el:66` filesystem scan, `sbw-org-review.el:9` setq)
