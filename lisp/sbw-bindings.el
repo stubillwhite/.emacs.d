@@ -163,11 +163,11 @@ _q_   Quit
 (sbw-global-mode 1)
 
 ;; Ensure that bindings are done last
-(defadvice load (after sbw-keys-mode-has-precedence)
+(defun sbw/keys-mode-has-precedence-after-load (&rest _)
   "Ensure that my keybindings have precedence."
   (sbw/ensure-mode-has-precedence 'sbw-global-mode))
 
-(ad-activate 'load)
+(advice-add 'load :after #'sbw/keys-mode-has-precedence-after-load)
 
 ;; -----------------------------------------------------------------------------
 ;; Cider mode bindings
