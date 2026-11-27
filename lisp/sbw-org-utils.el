@@ -1,4 +1,4 @@
-;;; sbw/org-utils.el --- Navigating and interrogating org-mode headings programatically
+;;; sbw/org-utils.el --- Navigating and interrogating org-mode headings programatically  -*- lexical-binding: t; -*-
 
 (require 'org)
 
