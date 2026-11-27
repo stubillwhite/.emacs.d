@@ -1,8 +1,10 @@
 ;; -*- lexical-binding: t; -*-
 (require 'sbw-multimethods)
 
+(defvar *sbw/mm--registry*)
+
 (defmacro sbw/mm--test--with-test-registry (&rest body)
-  `(lexical-let* ( (*sbw/mm--registry* (sbw/mm--create-hash-table)) )
+  `(let* ( (*sbw/mm--registry* (sbw/mm--create-hash-table)) )
      ,@body))
 
 (ert-deftest sbw/mm-invocation-given-match-then-dispatches ()
