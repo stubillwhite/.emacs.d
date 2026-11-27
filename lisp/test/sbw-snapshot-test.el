@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'sbw-snapshot)
 
 ;; sbw/snapshot-render-binding
