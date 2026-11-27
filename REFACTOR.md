@@ -61,7 +61,7 @@ Phase 3, characterization tests for untested logic: done (99 to 230 tests)
 - Not covered on purpose: `projects-with-flag` (opens real buffers), Windows-only browser branch, I/O in tech-radar and org-review (Phase 4)
 
 Pinned bugs and oddities, NOT fixed (each needs a decision; the pinning test must change with the fix)
-- `sbw/ensure-mode-has-precedence` discards the reordered list and, because `assq-delete-all` is destructive, removes a non-head mode's keymap from `minor-mode-map-alist`. Three of four callers pass keymap variable names, not modes, so they do nothing. Check live: `(cl-position 'sbw-global-mode minor-mode-map-alist :key #'car)` should be 0.
+- `sbw/ensure-mode-has-precedence` discards the reordered list and, because `assq-delete-all` is destructive, removes a non-head mode's keymap from `minor-mode-map-alist`. Three of four callers pass keymap variable names, not modes, so they do nothing. Confirmed live (live check returned nil; reproduced in the sandbox: the advice splices `sbw-global-mode` out after `diary-lib` loads). Harmless in practice: `sbw-global-mode-map` is created empty and nothing binds keys in it, and the real bindings use `bind-key*`. The whole "Old system" `sbw-global-mode` plus its `load` advice is dead weight; removing it changes the enabled-minor-modes snapshot line, so do it deliberately (Phase 4/5), not as a bug fix.
 - Sprint report is broken: `sbw/org-review--next-sprint-end-date` only looks 20 sprints past the hardcoded 2023-01-13 base and returns nil after that.
 - `sbw/org-tech-radar--summary-comparator` signals an error for a state not in `org-todo-keywords-1`.
 - `should-be-read-only-p`: the `"*?\log$"` pattern collapses to `*?log$`, so any path ending in `log` (e.g. `catalog`) is read-only.
