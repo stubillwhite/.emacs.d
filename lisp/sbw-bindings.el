@@ -144,10 +144,6 @@ _q_   Quit
 ;; Common
 ;; -----------------------------------------------------------------------------
 
-(defun sbw/ensure-mode-has-precedence (mode)
-  "Ensure that mode has precedence over other modes."
-  (sbw/assq-ensure-is-first mode minor-mode-map-alist))
-
 (defgroup sbw-modes nil
   "My custom modes.")
 

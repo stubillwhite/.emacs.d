@@ -11,6 +11,10 @@
     (setq alist (assq-delete-all key alist))
     (append alist (list entry))))
 
+(defun sbw/ensure-mode-has-precedence (mode)
+  "Ensure that mode has precedence over other modes."
+  (sbw/assq-ensure-is-first mode minor-mode-map-alist))
+
 (defun sbw/truncate-string (s n)
   "Returns S truncated to N characters with ellipsis if truncation occurred."
   (if (> (length s) n)

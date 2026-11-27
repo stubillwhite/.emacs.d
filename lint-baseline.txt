@@ -4,7 +4,6 @@ sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: Argument ‘mode’ should appear (as MODE) in the doc string
 sbw-bindings.el: First line should be capitalized
 sbw-bindings.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-bindings.el: The first line should be of the form: ";;; package --- Summary"
@@ -341,6 +340,7 @@ sbw-time.el: the function ‘compose’ is not known to be defined.
 sbw-time.el: the function ‘decompose’ is not known to be defined.
 sbw-utils.el: Argument ‘buf’ should appear (as BUF) in the doc string
 sbw-utils.el: Argument ‘f’ should appear (as F) in the doc string
+sbw-utils.el: Argument ‘mode’ should appear (as MODE) in the doc string
 sbw-utils.el: Argument ‘start’ should appear (as START) in the doc string
 sbw-utils.el: Argument ‘x’ should appear (as X) in the doc string
 sbw-utils.el: Probably "Returns" should be imperative "Return"
