@@ -29,7 +29,6 @@
       (should (string= actual expected))))
 
   (ert-deftest sbw/org-review-new-clocked-time-generate-report-then-expected-report ()
-    :expected-result :failed
     "sbw/org-review-new-clocked-time-generate-report then expected report"
     (lexical-let* ( (summaries (sbw/org-utils-heading-summaries-for-file (funcall test-file "new-clocked-time-report-input.org")))
                     (expected  (funcall file-text "new-clocked-time-report-expected.txt"))

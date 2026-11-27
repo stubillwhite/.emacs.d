@@ -203,6 +203,28 @@
      (lambda (summaries) (-map add-total summaries))
      summary-map)))
 
+(defun sbw/org-review-new-clocked-time--format-category (category category-total grand-total)
+  (format "- %s *[%.0f%%, %s]*\n"
+          category
+          (* 100 (/ (time-to-seconds category-total) (time-to-seconds grand-total)))
+          (sbw/org-review-clocked-time--format-elapsed-time category-total)))
+
+(defun sbw/org-review-new-clocked-time--construct-report (summary-map)
+  (-let* ( (category-totals (sbw/ht-map-vals (lambda (x) (sbw/ht-get (car x) :category-total)) summary-map))
+           (grand-total     (sbw/org-review-clocked-time--sum-times (sbw/ht-vals category-totals)))
+           (task-lines      (sbw/org-review-utils--concat-summaries
+                             summary-map
+                             (lambda (x)   (format "    - %s\n" (sbw/org-review-clocked-time--format-summary x)))
+                             (lambda (x y) (not (time-less-p (sbw/ht-get x :clocked-in-period) (sbw/ht-get y :clocked-in-period)))))) )
+    (concat
+     (->> (sbw/ht-keys summary-map)
+          (-sort 'string<)
+          (-map (lambda (category)
+                  (concat (sbw/org-review-new-clocked-time--format-category category (sbw/ht-get category-totals category) grand-total)
+                          (sbw/ht-get task-lines category))))
+          (apply 'concat))
+     "\n\n")))
+
 (defun sbw/org-review-new-clocked-time-generate-report (config summaries)
   (-let* ( (-add-total-time-clocked-in-period (lambda (x) (sbw/org-review-clocked-time--add-total-time-clocked-in-period config x)))
            (-some-time-clocked-in-period?     (lambda (x) (sbw/org-review-clocked-time--some-time-clocked-in-period? config x))) )
@@ -211,8 +233,7 @@
          (-filter -some-time-clocked-in-period?)
          (sbw/org-review-clocked-time--collect-by-category)
          (sbw/org-review-new-clocked-time--add-category-totals)
-         (sbw/org-review-clocked-time--construct-report)
-         )))
+         (sbw/org-review-new-clocked-time--construct-report))))
 
 ;;
 ;; Master report

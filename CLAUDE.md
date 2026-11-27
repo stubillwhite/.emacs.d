@@ -22,7 +22,7 @@ Interactively: `M-x ert RET t RET`. Loading the whole config (`emacs --batch -l 
 
 - `make test` uses `lisp/test/sbw-test-runner.el`, a lean loader that adds `straight/build/*` to `load-path` and requires everything in `sbw/personal-package-list` except `sbw-bindings` and `sbw-menu` (UI only). It sets `org-directory` to a temp dir and copies the few org settings the report tests depend on (`org-todo-keywords`, `org-use-property-inheritance`, `org-startup-folded`). If a test passes under `init.el` but not under `make test`, a missing org setting in the runner is the likely cause.
 - `make check` is a ratchet: `lint-baseline.txt` holds the existing findings (`file: message`, no line numbers). New findings fail, and so do baseline entries that are no longer found, so fix warnings and then run `make check-baseline`. checkdoc runs with `checkdoc-force-docstrings-flag` nil, so missing docstrings are not flagged.
-- Some tests are `:expected-result :failed` (`sbw/time-*-needs-implementing`, `project-status` and `new-clocked-time` report tests). They count as passing; the `new-clocked-time` one reflects unfinished work in `sbw-org-review.el`.
+- Some tests are `:expected-result :failed` (`sbw/time-*-needs-implementing` and the `project-status` report test). They count as passing.
 
 ## Architecture
 
