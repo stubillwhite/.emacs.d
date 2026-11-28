@@ -280,13 +280,13 @@
      )))
 
 (defun sbw/org-review-generate (config)
-  "Generates the report from the configuration."
+  "Generate the report from the configuration."
   (message "Generating report...")
   (let* ( (inhibit-message t) )
     (sbw/org-review--write-report config (sbw/org-review--build-report config))))
 
 (defun sbw/org-review-generate-tagged (config)
-  "Generates the report from the configuration."
+  "Generate the report from the configuration."
   (message "Generating report...")
   (let* ( (inhibit-message t) )
     (sbw/org-review--write-report config (sbw/org-review--build-tagged-report config))))
@@ -305,7 +305,7 @@
   (format "%s for %s to %s" descr (sbw/org-review--format-date start) (sbw/org-review--format-date end)))
 
 (defun sbw/org-review-config (title org-files start end filename)
-  "Returns the configuration to generate a report wth the specified attributes."
+  "Return the configuration to generate a report wth the specified attributes."
   (sbw/ht-create
    :title     title
    :org-files org-files
@@ -316,7 +316,7 @@
 ;; TODO: Should add a focus report
 ;; TODO: Should use time or else remove parameter
 (defun sbw/org-review-config-for-weekly-report (_time)
-  "Returns the configuration to generate a weekly report."
+  "Return the configuration to generate a weekly report."
   (let* ( (end-date (sbw/time-from-org-string "Mon"))
           (start    (sbw/time-adjust-by end-date -7))
           (end      (sbw/time-adjust-by end-date 0)) )
@@ -341,7 +341,7 @@
     (sbw/time-adjust-by sbw/org-review-sprint-end-date (* sprints-elapsed sbw/org-review-sprint-duration-in-days))))
 
 (defun sbw/org-review-config-for-sprint-report (time)
-  "Returns the configuration to generate a sprint report."
+  "Return the configuration to generate a sprint report."
   (let* ( (end   (sbw/org-review--next-sprint-end-date time))
           (start (sbw/time-adjust-by end (* -1 sbw/org-review-sprint-duration-in-days))) )
     (sbw/org-review-config
@@ -352,7 +352,7 @@
      (sbw/org-review--build-filename "sprint-report" start end))))
 
 (defun sbw/org-review-config-for-monthly-report (time)
-  "Returns the configuration to generate a monthly report."
+  "Return the configuration to generate a monthly report."
   (let* ( (curr-month (sbw/time-decompose time))
           (last-day   (calendar-last-day-of-month (sbw/ht-get curr-month :month) (sbw/ht-get curr-month :year)))
           (start      (sbw/time-compose (sbw/ht-merge curr-month (sbw/ht-create :day 1))))
@@ -365,7 +365,7 @@
      (sbw/org-review--build-filename "monthly-report" start end))))
 
 (defun sbw/org-review-config-for-period ()
-  "Returns the configuration for a period specified interactively by the user."
+  "Return the configuration for a period specified interactively by the user."
   (interactive)
   (let* ( (prompt-for-date (lambda (prompt) (org-read-date nil :to-time nil prompt)))
           (start           (funcall prompt-for-date "Enter start"))
@@ -413,7 +413,7 @@
     nil))
 
 (defun sbw/org-review-tasks-per-file ()
-  "Generates a report of tasks per Org file"
+  "Generate a report of tasks per Org file"
   (interactive)
   (sbw/org-review--write-tasks-per-file (sbw/org-review--get-tasks-per-file))
   (goto-char 0)

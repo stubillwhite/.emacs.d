@@ -28,7 +28,7 @@
   "File paths matching any pattern in list will be started in read-only-mode")
 
 (defun should-be-read-only-p (file) 
-  "Returns t if file should be read-only"
+  "Return t if file should be read-only"
   (-any? 'identity (mapcar (lambda (x) (string-match-p x file)) auto-read-only-patterns)))
 
 (defun auto-read-only-maybe () 

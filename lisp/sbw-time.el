@@ -2,7 +2,7 @@
 (require 'sbw-hash-tables)
 
 (defun sbw/time-decompose (time)
-  "Returns TIME in the form of a hash-table of fields, the keys of which are 
+  "Return TIME in the form of a hash-table of fields, the keys of which are 
   :second :minute :hour :day :month :year :weekday :daylight-saving :timezone"
   (apply 'sbw/ht-create
     (apply '-concat
@@ -12,7 +12,7 @@
         (decode-time time)))))
 
 (defun sbw/time-compose (decomposed)
-  "Returns the time represented by DECOMPOSED."
+  "Return the time represented by DECOMPOSED."
   (apply 'encode-time
     (-reduce-from
       (lambda (acc x) (cons (gethash x decomposed) acc))
@@ -27,31 +27,31 @@
         (sbw/ht-select-keys (decompose time) fields-to-retain)))))
 
 (defun sbw/time-as-date-only (time)
-  "Returns TIME with just the date set and the time zeroed out."
+  "Return TIME with just the date set and the time zeroed out."
   (-retain-fields time (list :day :month :year :weekday :daylight-saving :timezone)))
 
 (defun sbw/time-as-time-only (time)
-  "Returns TIME with just the time set and the date zeroed out."
+  "Return TIME with just the time set and the date zeroed out."
   (-retain-fields time (list :second :minute :hour :timezone)))
 
 (defun sbw/time-adjust-by (time days)
-  "Returns TIME adjusted by DAYS."
+  "Return TIME adjusted by DAYS."
   (days-to-time (+ (time-to-number-of-days time) days)))
 
 (defun sbw/time-max (t1 t2)
-  "Returns the maximum of T1 and T2."
+  "Return the maximum of T1 and T2."
   (if (time-less-p t1 t2) t2 t1))
 
 (defun sbw/time-min (t1 t2)
-  "Returns the minimum of T1 and T2."
+  "Return the minimum of T1 and T2."
   (if (time-less-p t1 t2) t1 t2))
 
 (defun sbw/time-sum (t1 t2)
-  "Returns the sum of T1 and T2."
+  "Return the sum of T1 and T2."
   (seconds-to-time (+ (time-to-seconds t1) (time-to-seconds t2))))
 
 (defun sbw/time-from-org-string (s)
-  "Returns the time parse from the org-mode string S."
+  "Return the time parse from the org-mode string S."
   (->> s
        (org-read-date nil nil)
        (parse-time-string)

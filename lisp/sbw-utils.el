@@ -16,7 +16,7 @@
   (sbw/assq-ensure-is-first mode minor-mode-map-alist))
 
 (defun sbw/truncate-string (s n)
-  "Returns S truncated to N characters with ellipsis if truncation occurred."
+  "Return S truncated to N characters with ellipsis if truncation occurred."
   (if (> (length s) n)
     (concat (substring s 0 (- n 1)) "\u2026")
     s))
@@ -49,13 +49,13 @@
     (message "Press 'q' to quit")))
 
 (defun sbw/current-script-dir ()
-  "Returns the directory containing the script invoking this function."
+  "Return the directory containing the script invoking this function."
   (if load-file-name (file-name-directory load-file-name) default-directory))
 
 ;; TODO Test this
 ;; TODO Might be replaced with s.el now?
 (defun sbw/collect-by (f l)
-  "Returns a hash-table of lists of items, keyed by the result of (f item) for each item in list l."
+  "Return a hash-table of lists of items, keyed by the result of (f item) for each item in list l."
   (-reduce-from    
     (lambda (acc val)
       (let* ( (category (funcall f val))

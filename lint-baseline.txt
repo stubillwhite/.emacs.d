@@ -126,9 +126,6 @@ sbw-bootstrap.el: The footer should be: (provide 'sbw-bootstrap)\n;;; sbw-bootst
 sbw-bootstrap.el: You should have a section marked ";;; Code:"
 sbw-bootstrap.el: You should have a section marked ";;; Commentary:"
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
-sbw-common-config.el: Probably "Returns" should be imperative "Return"
-sbw-common-config.el: Probably "Returns" should be imperative "Return"
-sbw-common-config.el: Probably "Returns" should be imperative "Return"
 sbw-common-config.el: The first line should be of the form: ";;; package --- Summary"
 sbw-common-config.el: The footer should be: (provide 'sbw-common-config)\n;;; sbw-common-config.el ends here
 sbw-common-config.el: You should have a section marked ";;; Code:"
@@ -155,12 +152,7 @@ sbw-cosmetics.el: assignment to free variable ‘ediff-split-window-function’
 sbw-cosmetics.el: assignment to free variable ‘ediff-temp-file-prefix’
 sbw-cosmetics.el: assignment to free variable ‘ediff-window-setup-function’
 sbw-cosmetics.el: assignment to free variable ‘sbw/cosmetics--saved-window-config’
-sbw-countdown.el: Probably "Returns" should be imperative "Return"
-sbw-countdown.el: Probably "Returns" should be imperative "Return"
-sbw-countdown.el: Probably "Returns" should be imperative "Return"
 sbw-countdown.el: Probably "Starts" should be imperative "Start"
-sbw-countdown.el: Probably "Toggles" should be imperative "Toggle"
-sbw-countdown.el: Probably "Toggles" should be imperative "Toggle"
 sbw-countdown.el: The footer should be: (provide 'sbw-countdown)\n;;; sbw-countdown.el ends here
 sbw-countdown.el: Unused lexical variable `display'
 sbw-countdown.el: Unused lexical variable `display'
@@ -188,23 +180,6 @@ sbw-hash-tables.el: First line is not a complete sentence
 sbw-hash-tables.el: First line is not a complete sentence
 sbw-hash-tables.el: First line is not a complete sentence
 sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
-sbw-hash-tables.el: Probably "Returns" should be imperative "Return"
 sbw-hash-tables.el: The first line should be of the form: ";;; package --- Summary"
 sbw-hash-tables.el: The footer should be: (provide 'sbw-hash-tables)\n;;; sbw-hash-tables.el ends here
 sbw-hash-tables.el: You should have a section marked ";;; Code:"
@@ -214,14 +189,6 @@ sbw-lint.el: You should have a section marked ";;; Code:"
 sbw-lint.el: You should have a section marked ";;; Commentary:"
 sbw-menu.el: Argument ‘b’ should appear (as B) in the doc string
 sbw-menu.el: Probably "Adds" should be imperative "Add"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
-sbw-menu.el: Probably "Returns" should be imperative "Return"
 sbw-menu.el: The footer should be: (provide 'sbw-menu)\n;;; sbw-menu.el ends here
 sbw-menu.el: You should have a section marked ";;; Code:"
 sbw-menu.el: You should have a section marked ";;; Commentary:"
@@ -230,7 +197,6 @@ sbw-misc.el: Argument ‘file’ should appear (as FILE) in the doc string
 sbw-misc.el: First sentence should end with punctuation
 sbw-misc.el: First sentence should end with punctuation
 sbw-misc.el: Lisp symbol ‘read-only-mode’ should appear in quotes
-sbw-misc.el: Probably "Returns" should be imperative "Return"
 sbw-misc.el: The first line should be of the form: ";;; package --- Summary"
 sbw-misc.el: The footer should be: (provide 'sbw-misc)\n;;; sbw-misc.el ends here
 sbw-misc.el: White space found at end of line
@@ -255,12 +221,6 @@ sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
-sbw-org-config.el: Probably "Returns" should be imperative "Return"
 sbw-org-config.el: The footer should be: (provide 'sbw-org-config)\n;;; sbw-org-config.el ends here
 sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
 sbw-org-config.el: White space found at end of line
@@ -278,14 +238,6 @@ sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
 sbw-org-review.el: Argument ‘time’ should appear (as TIME) in the doc string
 sbw-org-review.el: Argument ‘title’ should appear (as TITLE) in the doc string
 sbw-org-review.el: First sentence should end with punctuation
-sbw-org-review.el: Probably "Generates" should be imperative "Generate"
-sbw-org-review.el: Probably "Generates" should be imperative "Generate"
-sbw-org-review.el: Probably "Generates" should be imperative "Generate"
-sbw-org-review.el: Probably "Returns" should be imperative "Return"
-sbw-org-review.el: Probably "Returns" should be imperative "Return"
-sbw-org-review.el: Probably "Returns" should be imperative "Return"
-sbw-org-review.el: Probably "Returns" should be imperative "Return"
-sbw-org-review.el: Probably "Returns" should be imperative "Return"
 sbw-org-review.el: The first line should be of the form: ";;; package --- Summary"
 sbw-org-review.el: The footer should be: (provide 'sbw-org-review)\n;;; sbw-org-review.el ends here
 sbw-org-review.el: White space found at end of line
@@ -320,15 +272,6 @@ sbw-package-list.el: You should have a section marked ";;; Code:"
 sbw-package-list.el: You should have a section marked ";;; Commentary:"
 sbw-time.el: First line is not a complete sentence
 sbw-time.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
-sbw-time.el: Probably "Returns" should be imperative "Return"
 sbw-time.el: Second line should not have indentation
 sbw-time.el: The first line should be of the form: ";;; package --- Summary"
 sbw-time.el: The footer should be: (provide 'sbw-time)\n;;; sbw-time.el ends here
@@ -343,9 +286,6 @@ sbw-utils.el: Argument ‘f’ should appear (as F) in the doc string
 sbw-utils.el: Argument ‘mode’ should appear (as MODE) in the doc string
 sbw-utils.el: Argument ‘start’ should appear (as START) in the doc string
 sbw-utils.el: Argument ‘x’ should appear (as X) in the doc string
-sbw-utils.el: Probably "Returns" should be imperative "Return"
-sbw-utils.el: Probably "Returns" should be imperative "Return"
-sbw-utils.el: Probably "Returns" should be imperative "Return"
 sbw-utils.el: The first line should be of the form: ";;; package --- Summary"
 sbw-utils.el: The footer should be: (provide 'sbw-utils)\n;;; sbw-utils.el ends here
 sbw-utils.el: White space found at end of line

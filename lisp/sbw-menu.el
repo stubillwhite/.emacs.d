@@ -9,7 +9,7 @@
 (require 'sbw-org-tech-radar)
 
 (defun sbw/menu-action (key description function)
-  "Returns a menu action with the specified KEY binding, DESCRIPTION, and FUNCTION to execute."
+  "Return a menu action with the specified KEY binding, DESCRIPTION, and FUNCTION to execute."
   (sbw/ht-create
     :key         key
     :description description
@@ -25,13 +25,13 @@
     action-table))
 
 (defun sbw/menu (title &rest menu-actions)
-  "Returns a menu with TITLE and the specified MENU-ACTIONS."
+  "Return a menu with TITLE and the specified MENU-ACTIONS."
   (-> (sbw/ht-create
         :title   title
         :actions (-reduce-from 'sbw/-menu-add-action (copy-hash-table sbw/-menu-default-actions) menu-actions))))
 
 (defun sbw/-menu-key-to-string (key)
-  "Returns the string representation of KEY."
+  "Return the string representation of KEY."
   (if (symbolp key)
     (symbol-name key)
     (string key)))
@@ -46,23 +46,23 @@
       (t                             (funcall cmp a b)))))
 
 (defun sbw/-menu-format-action (action)
-  "Returns the string to display for ACTION."
+  "Return the string to display for ACTION."
   (let* ( (key         (sbw/ht-get action :key))
           (description (sbw/ht-get action :description)) )
     (format "%5s  %s\n" (format "[%s]" (sbw/-menu-key-to-string key)) description )))
 
 (defun sbw/-menu-format-actions (actions)
-  "Returns the string to display for ACTIONS."
+  "Return the string to display for ACTIONS."
   (let* ( (keys (-sort 'sbw/-menu-compare-keys (sbw/ht-keys actions))) )
     (apply
       'concat (-map (lambda (x) (sbw/-menu-format-action (sbw/ht-get actions x))) keys))))
 
 (defun sbw/-menu-format-heading (s)
-  "Returns string S formatted to be a sub-heading."
+  "Return string S formatted to be a sub-heading."
   (concat s "\n" (make-string (length s) ?-) "\n"))
 
 (defun sbw/-menu-format-menu (menu)
-  "Returns a string to display for MENU."
+  "Return a string to display for MENU."
   (concat
     (sbw/-menu-format-heading (sbw/ht-get menu :title))
     "\n"
@@ -98,7 +98,7 @@
   (sbw/-menu-execute-action menu (sbw/-menu-select-action menu)))
 
 (defmacro sbw/menu-submenu (key description submenu)
-  "Returns a menu action to display a submenu, with the specified KEY binding, DESCRIPTION, and SUBMENU to display."
+  "Return a menu action to display a submenu, with the specified KEY binding, DESCRIPTION, and SUBMENU to display."
   `(sbw/menu-action ,key ,description (lambda () (sbw/menu-display ,submenu))))
 
 (defun sbw/menu--dates-of-existing-status-reports ()

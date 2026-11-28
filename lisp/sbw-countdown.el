@@ -18,7 +18,7 @@
      ,@body))
 
 (defun sbw/countdown-running? ()
-  "Returns t when a countdown is running, nil otherwise."
+  "Return t when a countdown is running, nil otherwise."
   (sbw/countdown--with-state sbw/countdown--state
     (when timer t)))
 
@@ -27,11 +27,11 @@
     (time-subtract end-time (current-time))))
 
 (defun sbw/countdown-remaining-as-time ()
-  "Returns the time remaining in the countdown timer as a time."
+  "Return the time remaining in the countdown timer as a time."
   (sbw/countdown--remaining))
 
 (defun sbw/countdown-remaining-as-string ()
-  "Returns the time remaining in the countdown timer as a string."
+  "Return the time remaining in the countdown timer as a string."
   (format-time-string "%H:%M:%S" (sbw/countdown-remaining-as-time) "utc"))
 
 (defun sbw/countdown--update-timer ()
@@ -93,14 +93,14 @@
   nil)
 
 (defun sbw/summarise-timer-toggle ()
-  "Toggles a thirty second summary timer."
+  "Toggle a thirty second summary timer."
   (interactive)
   (if (sbw/countdown-running?)
       (sbw/countdown-stop)
     (sbw/countdown-start 30)))
 
 (defun sbw/pomodoro-timer-toggle ()
-  "Toggles a twenty-five minute pomodoro timer."
+  "Toggle a twenty-five minute pomodoro timer."
   (interactive)
   (if (sbw/countdown-running?)
       (sbw/countdown-stop)

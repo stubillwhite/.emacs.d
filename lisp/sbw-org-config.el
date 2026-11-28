@@ -24,7 +24,7 @@
 ;; Project tasks are archived to a hardcoded "archive" workflow to move them out of the way.
 
 (defun sbw/org-config-project-attributes (path)
-  "Returns a hash-map of the attributes of the project file at PATH."
+  "Return a hash-map of the attributes of the project file at PATH."
   (let* ( (split-path (s-split "/" (f-relative path org-directory)))
           (workflow   (car split-path))
           (category   (cadr split-path))
@@ -69,18 +69,18 @@
    "The org-mode configuration, populated by `sbw/org-config-initialise'.")
 
 (defun sbw/org-config-workflows ()
-  "Returns a list of org-mode workflows."
+  "Return a list of org-mode workflows."
   (sbw/ht-keys (sbw/ht-get sbw/org-config :index)))
 
 (defun sbw/org-config-categories ()
-  "Returns a list of org-mode categories."
+  "Return a list of org-mode categories."
   (seq-uniq
     (seq-mapcat
       'sbw/ht-keys
       (sbw/ht-vals (sbw/ht-get sbw/org-config :index)))))
 
 (defun sbw/org-config-projects (workflows categories)
-  "Returns the projects filtered by the specified WORKFLOWS and
+  "Return the projects filtered by the specified WORKFLOWS and
 CATEGORIES, where WORKFLOWS and CATEGORIES are lists of string
 names, or nil to indicate that all should be included."
   (let* ( (workflows   (or workflows  (sbw/org-config-workflows)))
@@ -103,12 +103,12 @@ names, or nil to indicate that all should be included."
      (helm :buffer "*helm org-config*" :sources categories-source))))
 
 (defun sbw/org-config-projects-by-name (names)
-  "Returns a list of projects whose name is present in NAMES"
+  "Return a list of projects whose name is present in NAMES"
   (->> (sbw/org-config-projects nil nil)
        (-filter (lambda (x) (seq-position names (sbw/ht-get (sbw/org-config-project-attributes x) :project))))))
 
 (defun sbw/org-config-projects-with-flag (flag)
-  "Returns a list of projects which have the property flag FLAG"
+  "Return a list of projects which have the property flag FLAG"
   (let* ((get-flags (lambda (x) (save-excursion
                              (set-buffer (find-file-noselect x))
                              (goto-char 0)
