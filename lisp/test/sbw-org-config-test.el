@@ -5,6 +5,10 @@
 (defvar org-agenda-files)
 (defvar org-default-notes-file)
 (defvar org-refile-targets)
+(defvar org-agenda-custom-commands)
+(defvar org-agenda-remove-tags)
+(defvar org-agenda-prefix-format)
+(defvar browse-url-browser-function)
 
 (defconst sbw-org-config-test--files
   (list "current/work/alpha.org"
@@ -144,6 +148,31 @@
    (should (equal (sbw/org-config-projects-by-name (list "alpha.org"))
                   (sbw-org-config-test--paths "current/work/alpha.org")))
    (should (null (sbw/org-config-projects-by-name (list "alpha"))))))
+
+;; initialise and load-time behaviour
+
+(ert-deftest sbw/org-config-initialise-then-scans-the-tree-and-applies-the-default-selection ()
+  (sbw-org-config-test--with-tree
+   (setq sbw/org-config nil)
+   (sbw/org-config-initialise)
+   (should (equal (sbw-org-config-test--sorted (sbw/ht-get sbw/org-config :all-projects))
+                  (sbw-org-config-test--paths "archive/work/old.org" "current/non-project/misc.org"
+                                              "current/personal/gamma.org" "current/work/alpha.org" "current/work/beta.org")))
+   (should (equal (sbw/ht-get sbw/org-config :selected-workflows) ["current"]))
+   (should (equal (sbw-org-config-test--sorted org-agenda-files)
+                  (sbw-org-config-test--paths "current/personal/gamma.org" "current/work/alpha.org" "current/work/beta.org")))
+   (should (equal org-default-notes-file (concat org-directory "/incoming.org")))))
+
+(ert-deftest sbw/org-config-loading-the-module-then-does-not-scan-the-filesystem-so-importing-it-has-no-side-effects ()
+  (sbw-org-config-test--with-tree
+   (let* ( (scans 0)
+           (org-agenda-custom-commands org-agenda-custom-commands)
+           (org-agenda-remove-tags     org-agenda-remove-tags)
+           (org-agenda-prefix-format   org-agenda-prefix-format)
+           (browse-url-browser-function browse-url-browser-function) )
+     (cl-letf ( ((symbol-function 'f-entries) (lambda (&rest _) (setq scans (1+ scans)) nil)) )
+       (load (concat sbw/lisp-path "/sbw-org-config.el") nil t))
+     (should (= scans 0)))))
 
 ;; select, default, with-selection
 

@@ -23,4 +23,6 @@
 
 (sbw/bootstrap-require sbw/personal-package-list)
 
+(sbw/org-config-initialise)
+
 (put 'upcase-region 'disabled nil)

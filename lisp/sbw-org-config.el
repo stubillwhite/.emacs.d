@@ -4,6 +4,8 @@
 (require 'f)
 (require 'dash)
 
+(defvar org-refile-targets)
+
 ;; Functions for managing files within my org-mode file structure, which is of the form:
 ;; 
 ;;     org-directory
@@ -63,8 +65,8 @@
   (setq sbw/org-config (sbw/org-config--find-and-index-projects))
   (sbw/org-config--set-org-variables))
 
-(defvar sbw/org-config (sbw/org-config-refresh)
-   "The org-mode configuration.")
+(defvar sbw/org-config nil
+   "The org-mode configuration, populated by `sbw/org-config-initialise'.")
 
 (defun sbw/org-config-workflows ()
   "Returns a list of org-mode workflows."
@@ -429,10 +431,10 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
 
 (setq browse-url-browser-function 'browse-url-default-browser)
 
-;; Default configuration initially
-
-(sbw/org-config-refresh)
-(sbw/org-config-default)
+(defun sbw/org-config-initialise ()
+  "Scan the org files and select the default configuration."
+  (sbw/org-config-refresh)
+  (sbw/org-config-default))
 
 (provide 'sbw-org-config)
 

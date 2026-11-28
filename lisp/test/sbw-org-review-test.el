@@ -187,7 +187,8 @@
       (should (< (+ end 1 (- sbw/org-review-sprint-duration-in-days)) days)))))
 
 (ert-deftest sbw/org-review-config-for-sprint-report-given-time-long-after-the-base-date-then-a-fortnight-ending-on-the-sprint-end ()
-  (let* ( (time   (days-to-time 25000))
+  (let* ( (sbw/org-config (sbw/ht-create :all-projects (list "a.org")))
+          (time   (days-to-time 25000))
           (config (sbw/org-review-config-for-sprint-report time))
           (start  (sbw/ht-get config :start))
           (end    (sbw/ht-get config :end)) )
