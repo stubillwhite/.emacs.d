@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-bindings.el --- Key bindings and hydras  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (require 'sbw-utils)
 (require 'hydra)
 
@@ -332,7 +337,4 @@ _q_   Quit
   ("t" (lambda () (message "Not implemented")) nil)
 
   ("q" nil))
-
-
-
-
+;;; sbw-bindings.el ends here

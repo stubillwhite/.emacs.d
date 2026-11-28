@@ -1,4 +1,9 @@
-;;; sbw-countdown.el --- Countdown timers -*- lexical-binding: t; -*-
+;;; sbw-countdown.el --- Countdown timers  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 (defvar sbw/countdown--state
   (list
@@ -137,3 +142,4 @@ When it expires, call ON-EXPIRE (if given) instead of just beeping."
     (sbw/stretch--run 1 :stretch)))
 
 (provide 'sbw-countdown)
+;;; sbw-countdown.el ends here

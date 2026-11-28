@@ -1,5 +1,10 @@
 ;;; sbw-lint.el --- Compare lint findings with a baseline so only new problems fail  -*- lexical-binding: t; -*-
 
+;;; Commentary:
+
+;;; Code:
+
+
 (require 'dash)
 (require 's)
 (require 'sbw-hash-tables)
@@ -42,3 +47,4 @@
        (null (sbw/ht-get ratchet-result :stale))))
 
 (provide 'sbw-lint)
+;;; sbw-lint.el ends here

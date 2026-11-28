@@ -15,12 +15,8 @@ sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
-sbw-bindings.el: The first line should be of the form: ";;; package --- Summary"
-sbw-bindings.el: The footer should be: (provide 'sbw-bindings)\n;;; sbw-bindings.el ends here
 sbw-bindings.el: Use keywords rather than deprecated positional arguments to `define-minor-mode'
 sbw-bindings.el: White space found at end of line
-sbw-bindings.el: You should have a section marked ";;; Code:"
-sbw-bindings.el: You should have a section marked ";;; Commentary:"
 sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
 sbw-bindings.el: reference to free variable ‘sbw/menu-common-commands’
 sbw-bindings.el: the function ‘flyspell-goto-next-error’ is not known to be defined.
@@ -48,9 +44,6 @@ sbw-bindings.el: the function ‘sbw/menu-display’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
-sbw-bootstrap.el: The footer should be: (provide 'sbw-bootstrap)\n;;; sbw-bootstrap.el ends here
-sbw-bootstrap.el: You should have a section marked ";;; Code:"
-sbw-bootstrap.el: You should have a section marked ";;; Commentary:"
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
 sbw-cosmetics-code-style.el: the function ‘smartparens-strict-mode’ is not known to be defined.
 sbw-cosmetics.el: assignment to free variable ‘bookmark-set-fringe-mark’
@@ -61,7 +54,6 @@ sbw-cosmetics.el: assignment to free variable ‘ediff-split-window-function’
 sbw-cosmetics.el: assignment to free variable ‘ediff-temp-file-prefix’
 sbw-cosmetics.el: assignment to free variable ‘ediff-window-setup-function’
 sbw-cosmetics.el: assignment to free variable ‘sbw/cosmetics--saved-window-config’
-sbw-countdown.el: The footer should be: (provide 'sbw-countdown)\n;;; sbw-countdown.el ends here
 sbw-countdown.el: Unused lexical variable `display'
 sbw-countdown.el: Unused lexical variable `display'
 sbw-countdown.el: Unused lexical variable `display'
@@ -70,14 +62,6 @@ sbw-countdown.el: Unused lexical variable `end-time'
 sbw-countdown.el: Unused lexical variable `end-time'
 sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: Unused lexical variable `timer'
-sbw-countdown.el: You should have a section marked ";;; Code:"
-sbw-countdown.el: You should have a section marked ";;; Commentary:"
-sbw-lint.el: The footer should be: (provide 'sbw-lint)\n;;; sbw-lint.el ends here
-sbw-lint.el: You should have a section marked ";;; Code:"
-sbw-lint.el: You should have a section marked ";;; Commentary:"
-sbw-menu.el: The footer should be: (provide 'sbw-menu)\n;;; sbw-menu.el ends here
-sbw-menu.el: You should have a section marked ";;; Code:"
-sbw-menu.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: All interactive functions should have documentation
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’

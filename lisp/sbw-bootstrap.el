@@ -1,4 +1,9 @@
-;;; sbw/bootstrap.el --- Functions for managing bootstrapping the system  -*- lexical-binding: t; -*-
+;;; sbw-bootstrap.el --- Functions for managing bootstrapping the system  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 (require 'cl-lib)
 
@@ -121,3 +126,4 @@
              (eval `(require (quote, pkg))))))
 
 (provide 'sbw-bootstrap)
+;;; sbw-bootstrap.el ends here

@@ -1,4 +1,9 @@
-;;; sbw/menu.el --- Functions for a simple menu of common actions  -*- lexical-binding: t; -*-
+;;; sbw-menu.el --- Functions for a simple menu of common actions  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 ;; TODO: This needs refactoring or replacing with a hydra
 
@@ -173,3 +178,4 @@
             (sbw/menu-action ?z "Zsh" '(lambda () (interactive) (ansi-term "zsh")))))
 
 (provide 'sbw-menu)
+;;; sbw-menu.el ends here
