@@ -126,6 +126,9 @@
         sbw-lint-test
 
         sbw-snapshot
-        sbw-snapshot-test))
+        sbw-snapshot-test
+
+        sbw-architecture
+        sbw-architecture-test))
 
 (provide 'sbw-package-list)

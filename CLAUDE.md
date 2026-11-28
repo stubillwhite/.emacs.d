@@ -32,6 +32,7 @@ Interactively: `M-x ert RET t RET`. Loading the whole config (`emacs --batch -l 
 ### Two package lists in `lisp/sbw-package-list.el`
 - `sbw/package-list` — third-party packages as `(:name pkg)` plists, installed by straight.el. `:action :config-only` skips installation.
 - `sbw/personal-package-list` — this repo's own `lisp/sbw-*.el` features (and their `-test` files), simply `require`d in order. **A new custom module or test file must be added here or it is never loaded**; order matters because modules `require` each other.
+- **A new `lisp/sbw-*.el` module must also be placed in a layer in `sbw/architecture-layers` (`lisp/sbw-architecture.el`)**, or `make test` fails. A module may depend only on modules in lower layers, whether by `require` or by calling their functions.
 
 ### Per-package configuration convention
 For each package in `sbw/package-list`, the bootstrap loads `lisp/package-config/sbw-configure-<name>.el` if it exists, otherwise just `require`s the package. `cider` is special-cased in `sbw/bootstrap-packages` (installed and configured via an alternate flow). Packages not on MELPA are added directly with `straight-use-package` at the bottom of `init.el`.
