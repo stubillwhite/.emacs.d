@@ -8,12 +8,10 @@ sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: First line should be capitalized
-sbw-bindings.el: First line should be capitalized
 sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: First sentence should end with punctuation
-sbw-bindings.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
@@ -58,15 +56,11 @@ sbw-common-config.el: The first line should be of the form: ";;; package --- Sum
 sbw-common-config.el: The footer should be: (provide 'sbw-common-config)\n;;; sbw-common-config.el ends here
 sbw-common-config.el: You should have a section marked ";;; Code:"
 sbw-common-config.el: You should have a section marked ";;; Commentary:"
-sbw-cosmetics-code-style.el: First line should be capitalized
-sbw-cosmetics-code-style.el: First sentence should end with punctuation
-sbw-cosmetics-code-style.el: First sentence should end with punctuation
 sbw-cosmetics-code-style.el: The first line should be of the form: ";;; package --- Summary"
 sbw-cosmetics-code-style.el: The footer should be: (provide 'sbw-cosmetics-code-style)\n;;; sbw-cosmetics-code-style.el ends here
 sbw-cosmetics-code-style.el: You should have a section marked ";;; Code:"
 sbw-cosmetics-code-style.el: You should have a section marked ";;; Commentary:"
 sbw-cosmetics-code-style.el: the function ‘smartparens-strict-mode’ is not known to be defined.
-sbw-cosmetics.el: Argument ‘orig-fun’ should appear (as ORIG-FUN) in the doc string
 sbw-cosmetics.el: The first line should be of the form: ";;; package --- Summary"
 sbw-cosmetics.el: The footer should be: (provide 'sbw-cosmetics)\n;;; sbw-cosmetics.el ends here
 sbw-cosmetics.el: White space found at end of line
@@ -80,7 +74,6 @@ sbw-cosmetics.el: assignment to free variable ‘ediff-split-window-function’
 sbw-cosmetics.el: assignment to free variable ‘ediff-temp-file-prefix’
 sbw-cosmetics.el: assignment to free variable ‘ediff-window-setup-function’
 sbw-cosmetics.el: assignment to free variable ‘sbw/cosmetics--saved-window-config’
-sbw-countdown.el: Probably "Starts" should be imperative "Start"
 sbw-countdown.el: The footer should be: (provide 'sbw-countdown)\n;;; sbw-countdown.el ends here
 sbw-countdown.el: Unused lexical variable `display'
 sbw-countdown.el: Unused lexical variable `display'
@@ -100,23 +93,16 @@ sbw-hash-tables.el: You should have a section marked ";;; Commentary:"
 sbw-lint.el: The footer should be: (provide 'sbw-lint)\n;;; sbw-lint.el ends here
 sbw-lint.el: You should have a section marked ";;; Code:"
 sbw-lint.el: You should have a section marked ";;; Commentary:"
-sbw-menu.el: Argument ‘b’ should appear (as B) in the doc string
-sbw-menu.el: Probably "Adds" should be imperative "Add"
 sbw-menu.el: The footer should be: (provide 'sbw-menu)\n;;; sbw-menu.el ends here
 sbw-menu.el: You should have a section marked ";;; Code:"
 sbw-menu.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: All interactive functions should have documentation
-sbw-misc.el: Argument ‘file’ should appear (as FILE) in the doc string
-sbw-misc.el: First sentence should end with punctuation
-sbw-misc.el: First sentence should end with punctuation
-sbw-misc.el: Lisp symbol ‘read-only-mode’ should appear in quotes
 sbw-misc.el: The first line should be of the form: ";;; package --- Summary"
 sbw-misc.el: The footer should be: (provide 'sbw-misc)\n;;; sbw-misc.el ends here
 sbw-misc.el: White space found at end of line
 sbw-misc.el: You should have a section marked ";;; Code:"
 sbw-misc.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
-sbw-multimethods.el: First line is not a complete sentence
 sbw-multimethods.el: The first line should be of the form: ";;; package --- Summary"
 sbw-multimethods.el: The footer should be: (provide 'sbw-multimethods)\n;;; sbw-multimethods.el ends here
 sbw-multimethods.el: You should have a section marked ";;; Code:"

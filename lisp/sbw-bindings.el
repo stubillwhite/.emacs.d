@@ -152,7 +152,7 @@ _q_   Quit
 ;; Global key bindings
 ;; -----------------------------------------------------------------------------
 
-(defvar sbw-global-mode-map (make-keymap) "sbw-global-mode keymap.")
+(defvar sbw-global-mode-map (make-keymap) "Keymap for `sbw-global-mode'.")
 
 (define-minor-mode sbw-global-mode
   "A minor mode to give my key binding precedence."
@@ -258,7 +258,7 @@ _q_   Quit
 (add-hook 'org-shiftright-final-hook 'windmove-right)
 
 (define-minor-mode sbw-org-mode-minor-mode
-  "Custom minor mode for org-mode."
+  "Custom minor mode for `org-mode'."
   :group   'sbw-modes
   ;:lighter " [sbw-o]"
   :keymap  sbw-org-mode-minor-mode-keymap

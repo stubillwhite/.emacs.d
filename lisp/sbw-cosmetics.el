@@ -39,7 +39,8 @@
   split-height-threshold 0)
 
 (defun sbw/cosmetics-ensure-vertical-split-advice (orig-fun &rest args)
-  "Ensures that if a window split occurs then it will be vertical."
+  "Ensure that if a window split occurs then it will be vertical.
+ORIG-FUN is the advised function, called with ARGS."
   (let* ( (orig-width  split-width-threshold)
           (orig-height split-height-threshold) )
     (save-some-buffers t)

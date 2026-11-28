@@ -45,8 +45,8 @@
        (sbw/mm--create-multimethod-function ,f-symbol ,dispatch-func))))
 
 (defmacro sbw/mm-defmethod (name dispatch-val sig body)
-  "Define NAME as a multimethod for DISPATCH-VAL with the
-parameter signature SIG and body BODY."
+  "Define the method of multimethod NAME for DISPATCH-VAL.
+SIG is the parameter signature and BODY the method body."
   (let ( (f-symbol (intern (symbol-name name))) )
       `(sbw/mm--register-dispatch-handler (quote ,f-symbol) ,dispatch-val (lambda ,sig ,body))))
 

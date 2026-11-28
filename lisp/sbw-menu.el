@@ -16,7 +16,7 @@
     :function    function))
 
 (defun sbw/-menu-add-action (menu action)
-  "Adds ACTION to MENU."
+  "Add ACTION to MENU."
   (sbw/ht-assoc menu (sbw/ht-get action :key) action))
 
 (defconst sbw/-menu-default-actions
@@ -37,7 +37,7 @@
     (string key)))
 
 (defun sbw/-menu-compare-keys (a b)
-  "A comparator for keys."
+  "Compare keys A and B for sorting."
   (let* ( (cmp (lambda (a b) (s-less? (sbw/-menu-key-to-string a) (sbw/-menu-key-to-string b)))) )
     (cond
       ((and (symbolp a) (symbolp b)) (funcall cmp b a))

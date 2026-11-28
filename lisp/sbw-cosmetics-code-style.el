@@ -37,10 +37,10 @@
                                  (c nil)                      ;; Not in C comments
                                  )
        ))
-  "sbw-java style")
+  "Code style for sbw-java.")
         
 (defun sbw/set-java-style ()
-  "Set code style to sbw-java style"
+  "Set code style to sbw-java style."
   (interactive)
   (setq tab-width 4)
   (electric-pair-mode 0)

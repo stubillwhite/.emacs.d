@@ -25,10 +25,10 @@
 
 ;; Read-only files
 (defvar auto-read-only-patterns `("*?\log$" ,(concat (getenv "HOME")   "/Downloads")) 
-  "File paths matching any pattern in list will be started in read-only-mode")
+  "File paths matching any pattern in list will be started in `read-only-mode'.")
 
 (defun should-be-read-only-p (file) 
-  "Return t if file should be read-only"
+  "Return t if FILE should be read-only."
   (-any? 'identity (mapcar (lambda (x) (string-match-p x file)) auto-read-only-patterns)))
 
 (defun auto-read-only-maybe () 
