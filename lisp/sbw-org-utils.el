@@ -1,4 +1,9 @@
-;;; sbw/org-utils.el --- Navigating and interrogating org-mode headings programatically  -*- lexical-binding: t; -*-
+;;; sbw-org-utils.el --- Navigating and interrogating org-mode headings programatically  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 (require 'org)
 
@@ -92,4 +97,4 @@
   (-map 'sbw/org-utils-heading-summary-at-point (sbw/org-utils-heading-points-for-current-buffer)))
 
 (provide 'sbw-org-utils)
-
+;;; sbw-org-utils.el ends here

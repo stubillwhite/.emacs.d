@@ -1,4 +1,9 @@
-;;; sbw/org-config.el --- Functions for managing my org-mode configuration  -*- lexical-binding: t; -*-
+;;; sbw-org-config.el --- Functions for managing my org-mode configuration  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 (require 's)
 (require 'f)
@@ -438,4 +443,4 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
   (sbw/org-config-default))
 
 (provide 'sbw-org-config)
-
+;;; sbw-org-config.el ends here

@@ -1,4 +1,9 @@
-;;; sbw/org-tech-radar.el --- Generating a technology radar from Org  -*- lexical-binding: t; -*-
+;;; sbw-org-tech-radar.el --- Generating a technology radar from Org  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 
 (require 'magit)
 (require 'markdown-mode)
@@ -98,3 +103,4 @@
   (sbw/org-tech-radar-open))
 
 (provide 'sbw-org-tech-radar)
+;;; sbw-org-tech-radar.el ends here

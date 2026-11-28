@@ -66,31 +66,18 @@ sbw-misc.el: All interactive functions should have documentation
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
 sbw-org-config.el: All interactive functions should have documentation
-sbw-org-config.el: The footer should be: (provide 'sbw-org-config)\n;;; sbw-org-config.el ends here
 sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
-sbw-org-config.el: You should have a section marked ";;; Code:"
-sbw-org-config.el: You should have a section marked ";;; Commentary:"
 sbw-org-config.el: the function ‘helm-build-sync-source’ is not known to be defined.
 sbw-org-config.el: the function ‘helm-marked-candidates’ is not known to be defined.
 sbw-org-config.el: the function ‘helm’ is not known to be defined.
 sbw-org-config.el: the function ‘org-agenda-skip-entry-if’ is not known to be defined.
 sbw-org-config.el: the function ‘sbw/org-get-property’ is not known to be defined.
 sbw-org-config.el: ‘seq-contains’ is an obsolete function (as of 27.1); use ‘seq-contains-p’ instead.
-sbw-org-review.el: The first line should be of the form: ";;; package --- Summary"
-sbw-org-review.el: The footer should be: (provide 'sbw-org-review)\n;;; sbw-org-review.el ends here
-sbw-org-review.el: You should have a section marked ";;; Code:"
-sbw-org-review.el: You should have a section marked ";;; Commentary:"
 sbw-org-review.el: ‘next-line’ is for interactive use only; use ‘forward-line’ instead.
 sbw-org-tech-radar.el: All interactive functions should have documentation
 sbw-org-tech-radar.el: All interactive functions should have documentation
 sbw-org-tech-radar.el: All interactive functions should have documentation
 sbw-org-tech-radar.el: All interactive functions should have documentation
-sbw-org-tech-radar.el: The footer should be: (provide 'sbw-org-tech-radar)\n;;; sbw-org-tech-radar.el ends here
-sbw-org-tech-radar.el: You should have a section marked ";;; Code:"
-sbw-org-tech-radar.el: You should have a section marked ";;; Commentary:"
-sbw-org-utils.el: The footer should be: (provide 'sbw-org-utils)\n;;; sbw-org-utils.el ends here
-sbw-org-utils.el: You should have a section marked ";;; Code:"
-sbw-org-utils.el: You should have a section marked ";;; Commentary:"
 sbw-org-utils.el: ‘end-of-buffer’ is for interactive use only; use ‘(goto-char (point-max))’ instead.
 sbw-org-utils.el: ‘org-bracket-link-regexp’ is an obsolete variable (as of 9.3); use ‘org-link-bracket-re’ instead.
 sbw-org-utils.el: ‘show-all’ is an obsolete function (as of 25.1); use ‘outline-show-all’ instead.

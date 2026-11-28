@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-org-review.el --- Org review reports  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (require 'sbw-org-utils)
 (require 'sbw-org-config)
 (require 'sbw-time)
@@ -422,3 +427,4 @@ TITLE, ORG-FILES, START, END and FILENAME are the report attributes."
   (org-table-align))
 
 (provide 'sbw-org-review)
+;;; sbw-org-review.el ends here
