@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-cosmetics-code-style.el --- Code styles for C-style languages  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 ;; C-style languages
 
 ;; Also check out http://www.emacswiki.org/emacs/IndentingC
@@ -54,3 +59,4 @@
       )
 
 (provide 'sbw-cosmetics-code-style)
+;;; sbw-cosmetics-code-style.el ends here

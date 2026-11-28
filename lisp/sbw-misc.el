@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-misc.el --- Miscellaneous editor settings and helpers  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 ;; Turn off beginner modes
 (dolist (mode '(menu-bar-mode tool-bar-mode scroll-bar-mode))
   (when (fboundp mode) (funcall mode -1)))
@@ -133,3 +138,4 @@
 (add-hook 'focus-out-hook 'sbw/save-all-buffers)
 
 (provide 'sbw-misc)
+;;; sbw-misc.el ends here

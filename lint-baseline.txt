@@ -52,19 +52,7 @@ sbw-bootstrap.el: The footer should be: (provide 'sbw-bootstrap)\n;;; sbw-bootst
 sbw-bootstrap.el: You should have a section marked ";;; Code:"
 sbw-bootstrap.el: You should have a section marked ";;; Commentary:"
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
-sbw-common-config.el: The first line should be of the form: ";;; package --- Summary"
-sbw-common-config.el: The footer should be: (provide 'sbw-common-config)\n;;; sbw-common-config.el ends here
-sbw-common-config.el: You should have a section marked ";;; Code:"
-sbw-common-config.el: You should have a section marked ";;; Commentary:"
-sbw-cosmetics-code-style.el: The first line should be of the form: ";;; package --- Summary"
-sbw-cosmetics-code-style.el: The footer should be: (provide 'sbw-cosmetics-code-style)\n;;; sbw-cosmetics-code-style.el ends here
-sbw-cosmetics-code-style.el: You should have a section marked ";;; Code:"
-sbw-cosmetics-code-style.el: You should have a section marked ";;; Commentary:"
 sbw-cosmetics-code-style.el: the function ‘smartparens-strict-mode’ is not known to be defined.
-sbw-cosmetics.el: The first line should be of the form: ";;; package --- Summary"
-sbw-cosmetics.el: The footer should be: (provide 'sbw-cosmetics)\n;;; sbw-cosmetics.el ends here
-sbw-cosmetics.el: You should have a section marked ";;; Code:"
-sbw-cosmetics.el: You should have a section marked ";;; Commentary:"
 sbw-cosmetics.el: assignment to free variable ‘bookmark-set-fringe-mark’
 sbw-cosmetics.el: assignment to free variable ‘cua-auto-tabify-rectangles’
 sbw-cosmetics.el: assignment to free variable ‘cua-keep-region-after-copy’
@@ -91,10 +79,6 @@ sbw-menu.el: The footer should be: (provide 'sbw-menu)\n;;; sbw-menu.el ends her
 sbw-menu.el: You should have a section marked ";;; Code:"
 sbw-menu.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: All interactive functions should have documentation
-sbw-misc.el: The first line should be of the form: ";;; package --- Summary"
-sbw-misc.el: The footer should be: (provide 'sbw-misc)\n;;; sbw-misc.el ends here
-sbw-misc.el: You should have a section marked ";;; Code:"
-sbw-misc.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
 sbw-org-config.el: All interactive functions should have documentation
@@ -126,10 +110,6 @@ sbw-org-utils.el: You should have a section marked ";;; Commentary:"
 sbw-org-utils.el: ‘end-of-buffer’ is for interactive use only; use ‘(goto-char (point-max))’ instead.
 sbw-org-utils.el: ‘org-bracket-link-regexp’ is an obsolete variable (as of 9.3); use ‘org-link-bracket-re’ instead.
 sbw-org-utils.el: ‘show-all’ is an obsolete function (as of 25.1); use ‘outline-show-all’ instead.
-sbw-package-list.el: The first line should be of the form: ";;; package --- Summary"
-sbw-package-list.el: The footer should be: (provide 'sbw-package-list)\n;;; sbw-package-list.el ends here
-sbw-package-list.el: You should have a section marked ";;; Code:"
-sbw-package-list.el: You should have a section marked ";;; Commentary:"
 sbw-time.el: the function ‘-retain-fields’ is not known to be defined.
 sbw-time.el: the function ‘compose’ is not known to be defined.
 sbw-time.el: the function ‘decompose’ is not known to be defined.

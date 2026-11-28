@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-common-config.el --- Common configuration and platform predicates  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 ;; Common configration
 
 (defun sbw/is-windows? ()
@@ -23,4 +28,4 @@
     (concat dropbox-folder "/" path)))
 
 (provide 'sbw-common-config)
-
+;;; sbw-common-config.el ends here

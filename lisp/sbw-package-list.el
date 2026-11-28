@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-package-list.el --- Package lists for bootstrapping  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (setq sbw/package-list '(
                          ;; Package management
                          (:name use-package) ;; Easy package use
@@ -132,3 +137,4 @@
         sbw-architecture-test))
 
 (provide 'sbw-package-list)
+;;; sbw-package-list.el ends here

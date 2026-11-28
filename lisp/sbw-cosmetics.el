@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-cosmetics.el --- Cosmetic settings  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (require 'sbw-common-config)
 
 ;; Color theme, don't warn about executing code
@@ -130,3 +135,4 @@ ORIG-FUN is the advised function, called with ARGS."
 (put 'mouse-set-point 'CUA 'move)
 
 (provide 'sbw-cosmetics)
+;;; sbw-cosmetics.el ends here
