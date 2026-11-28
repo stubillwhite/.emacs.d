@@ -84,7 +84,6 @@ sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: You should have a section marked ";;; Code:"
 sbw-countdown.el: You should have a section marked ";;; Commentary:"
-sbw-countdown.el: docstring wider than 120 characters
 sbw-hash-tables.el: The first line should be of the form: ";;; package --- Summary"
 sbw-hash-tables.el: The footer should be: (provide 'sbw-hash-tables)\n;;; sbw-hash-tables.el ends here
 sbw-hash-tables.el: You should have a section marked ";;; Code:"
@@ -132,7 +131,6 @@ sbw-org-tech-radar.el: You should have a section marked ";;; Commentary:"
 sbw-org-utils.el: The footer should be: (provide 'sbw-org-utils)\n;;; sbw-org-utils.el ends here
 sbw-org-utils.el: You should have a section marked ";;; Code:"
 sbw-org-utils.el: You should have a section marked ";;; Commentary:"
-sbw-org-utils.el: docstring has wrong usage of unescaped single quotes (use \= or different quoting)
 sbw-org-utils.el: ‘end-of-buffer’ is for interactive use only; use ‘(goto-char (point-max))’ instead.
 sbw-org-utils.el: ‘org-bracket-link-regexp’ is an obsolete variable (as of 9.3); use ‘org-link-bracket-re’ instead.
 sbw-org-utils.el: ‘show-all’ is an obsolete function (as of 25.1); use ‘outline-show-all’ instead.

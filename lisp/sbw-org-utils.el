@@ -29,7 +29,7 @@
     (sbw/org-utils--replace-urls-with-descriptions (substring-no-properties x))))
 
 (defun sbw/org-utils--parse-archived-tags (archived-tags-string)
-  "Parse ARCHIVED-TAGS-STRING like ':tag1:tag2:' into a list of strings like ('tag1' 'tag2')."
+  "Parse ARCHIVED-TAGS-STRING such as :tag1:tag2: into a list of tag strings."
   (when archived-tags-string
     (->> archived-tags-string
          (s-split ":")

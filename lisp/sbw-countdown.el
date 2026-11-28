@@ -82,7 +82,8 @@
   nil)
 
 (defun sbw/countdown-start (seconds &optional on-expire)
-  "Start the countdown timer with starting value SECONDS. When it expires, call ON-EXPIRE (if given) instead of just beeping."
+  "Start the countdown timer with starting value SECONDS.
+When it expires, call ON-EXPIRE (if given) instead of just beeping."
   (sbw/countdown--set-timer :off)
   (plist-put sbw/countdown--state :on-expire on-expire)
   (sbw/countdown--set-end-time (time-add (seconds-to-time seconds) (current-time)))
