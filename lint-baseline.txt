@@ -4,8 +4,19 @@ sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: All interactive functions should have documentation
+sbw-bindings.el: Documentation strings should not start or end with whitespace
+sbw-bindings.el: Documentation strings should not start or end with whitespace
+sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: First line should be capitalized
+sbw-bindings.el: First line should be capitalized
+sbw-bindings.el: First sentence should end with punctuation
+sbw-bindings.el: First sentence should end with punctuation
+sbw-bindings.el: First sentence should end with punctuation
+sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: Lisp symbol ‘org-mode’ should appear in quotes
+sbw-bindings.el: Second line should not have indentation
+sbw-bindings.el: Second line should not have indentation
+sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: The first line should be of the form: ";;; package --- Summary"
 sbw-bindings.el: The footer should be: (provide 'sbw-bindings)\n;;; sbw-bindings.el ends here
 sbw-bindings.el: Use keywords rather than deprecated positional arguments to `define-minor-mode'
@@ -13,115 +24,32 @@ sbw-bindings.el: White space found at end of line
 sbw-bindings.el: You should have a section marked ";;; Code:"
 sbw-bindings.el: You should have a section marked ";;; Commentary:"
 sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
-sbw-bindings.el: reference to free variable ‘amaranth’
-sbw-bindings.el: reference to free variable ‘blue’
-sbw-bindings.el: reference to free variable ‘flyspell-buffer’
-sbw-bindings.el: reference to free variable ‘flyspell-goto-next-error’
-sbw-bindings.el: reference to free variable ‘flyspell-region’
-sbw-bindings.el: reference to free variable ‘helm-dash-activate-docset’
-sbw-bindings.el: reference to free variable ‘helm-dash-deactivate-docset’
-sbw-bindings.el: reference to free variable ‘helm-flyspell-correct’
-sbw-bindings.el: reference to free variable ‘hydra-configure-dash’
-sbw-bindings.el: reference to free variable ‘hydra-menu-dashboard/body’
-sbw-bindings.el: reference to free variable ‘hydra-menu-dashboard’
-sbw-bindings.el: reference to free variable ‘hydra-menu-root’
-sbw-bindings.el: reference to free variable ‘hydra-org’
-sbw-bindings.el: reference to free variable ‘hydra-spelling’
-sbw-bindings.el: reference to free variable ‘hydra-transparency’
-sbw-bindings.el: reference to free variable ‘hydra-zoom’
-sbw-bindings.el: reference to free variable ‘mc/mark-all-in-region-regexp’
-sbw-bindings.el: reference to free variable ‘mc/mark-all-like-this’
-sbw-bindings.el: reference to free variable ‘mc/mark-next-like-this’
-sbw-bindings.el: reference to free variable ‘mc/mark-previous-like-this’
-sbw-bindings.el: reference to free variable ‘mc/skip-to-next-like-this’
-sbw-bindings.el: reference to free variable ‘mc/skip-to-previous-like-this’
-sbw-bindings.el: reference to free variable ‘mc/unmark-next-like-this’
-sbw-bindings.el: reference to free variable ‘mc/unmark-previous-like-this’
-sbw-bindings.el: reference to free variable ‘org-backward-heading-same-level’
-sbw-bindings.el: reference to free variable ‘org-forward-heading-same-level’
-sbw-bindings.el: reference to free variable ‘org-goto’
-sbw-bindings.el: reference to free variable ‘outline-next-visible-heading’
-sbw-bindings.el: reference to free variable ‘outline-previous-visible-heading’
-sbw-bindings.el: reference to free variable ‘outline-up-heading’
-sbw-bindings.el: reference to free variable ‘red’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-dec’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-inc’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--transparency-reset’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-in’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-out’
-sbw-bindings.el: reference to free variable ‘sbw/bindings--zoom-reset’
-sbw-bindings.el: reference to free variable ‘sbw/flyspell-goto-previous-error’
-sbw-bindings.el: reference to free variable ‘sbw/hydra-multiple-cursors’
-sbw-bindings.el: reference to free variable ‘sbw/mc-mark-next-like-this-then-cycle-forward’
-sbw-bindings.el: reference to free variable ‘sbw/mc-mark-previous-like-this-then-cycle-backward’
-sbw-bindings.el: reference to free variable ‘sbw/mc-skip-to-next-like-this-then-cycle-forward’
-sbw-bindings.el: reference to free variable ‘sbw/mc-skip-to-previous-like-this-then-cycle-backward’
 sbw-bindings.el: reference to free variable ‘sbw/menu-common-commands’
-sbw-bindings.el: the function ‘:color’ is not known to be defined.
-sbw-bindings.el: the function ‘defhydra’ is not known to be defined.
 sbw-bindings.el: the function ‘flyspell-goto-next-error’ is not known to be defined.
+sbw-bindings.el: the function ‘helm-dash-activate-docset’ is not known to be defined.
+sbw-bindings.el: the function ‘helm-dash-deactivate-docset’ is not known to be defined.
+sbw-bindings.el: the function ‘helm-flyspell-correct’ is not known to be defined.
 sbw-bindings.el: the function ‘key-chord-define-global’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/mark-all-in-region-regexp’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/mark-all-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/mark-next-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/mark-previous-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/skip-to-next-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/skip-to-previous-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/unmark-next-like-this’ is not known to be defined.
+sbw-bindings.el: the function ‘mc/unmark-previous-like-this’ is not known to be defined.
 sbw-bindings.el: the function ‘powerline-reset’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/cider-refresh-repl’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/cider-reset-repl’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/flyspell-goto-previous-error’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/mc-mark-next-like-this-then-cycle-forward’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/mc-mark-previous-like-this-then-cycle-backward’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/mc-skip-to-next-like-this-then-cycle-forward’ is not known to be defined.
+sbw-bindings.el: the function ‘sbw/mc-skip-to-previous-like-this-then-cycle-backward’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/menu-display’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
-sbw-bindings.el: ‘-’ is a malformed function
-sbw-bindings.el: ‘-’ is a malformed function
-sbw-bindings.el: ‘0’ is a malformed function
-sbw-bindings.el: ‘0’ is a malformed function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘:color’ called as a function
-sbw-bindings.el: ‘=’ is a malformed function
-sbw-bindings.el: ‘=’ is a malformed function
-sbw-bindings.el: ‘M-n’ is a malformed function
-sbw-bindings.el: ‘M-p’ is a malformed function
-sbw-bindings.el: ‘M’ is a malformed function
-sbw-bindings.el: ‘N’ is a malformed function
-sbw-bindings.el: ‘N’ is a malformed function
-sbw-bindings.el: ‘O’ is a malformed function
-sbw-bindings.el: ‘P’ is a malformed function
-sbw-bindings.el: ‘P’ is a malformed function
-sbw-bindings.el: ‘a’ is a malformed function
-sbw-bindings.el: ‘a’ is a malformed function
-sbw-bindings.el: ‘b’ is a malformed function
-sbw-bindings.el: ‘c’ is a malformed function
-sbw-bindings.el: ‘c’ is a malformed function
-sbw-bindings.el: ‘d’ is a malformed function
-sbw-bindings.el: ‘d’ is a malformed function
-sbw-bindings.el: ‘f’ is a malformed function
-sbw-bindings.el: ‘g’ is a malformed function
-sbw-bindings.el: ‘m’ is a malformed function
-sbw-bindings.el: ‘n’ is a malformed function
-sbw-bindings.el: ‘n’ is a malformed function
-sbw-bindings.el: ‘n’ is a malformed function
-sbw-bindings.el: ‘o’ is a malformed function
-sbw-bindings.el: ‘p’ is a malformed function
-sbw-bindings.el: ‘p’ is a malformed function
-sbw-bindings.el: ‘p’ is a malformed function
-sbw-bindings.el: ‘p’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘q’ is a malformed function
-sbw-bindings.el: ‘r’ is a malformed function
-sbw-bindings.el: ‘r’ is a malformed function
-sbw-bindings.el: ‘r’ is a malformed function
-sbw-bindings.el: ‘s’ is a malformed function
-sbw-bindings.el: ‘s’ is a malformed function
-sbw-bindings.el: ‘t’ is a malformed function
-sbw-bindings.el: ‘t’ is a malformed function
-sbw-bindings.el: ‘u’ is a malformed function
-sbw-bindings.el: ‘w’ is a malformed function
 sbw-bootstrap.el: The footer should be: (provide 'sbw-bootstrap)\n;;; sbw-bootstrap.el ends here
 sbw-bootstrap.el: You should have a section marked ";;; Code:"
 sbw-bootstrap.el: You should have a section marked ";;; Commentary:"

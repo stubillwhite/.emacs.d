@@ -1,5 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 (require 'sbw-utils)
+(require 'hydra)
 
 ;; TODO: This all needs reviewing and tweaking
 
