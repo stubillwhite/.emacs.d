@@ -12,7 +12,7 @@
 (set-terminal-coding-system 'utf-8)
 (set-keyboard-coding-system 'utf-8)
 
-(setq 
+(setq
   default-buffer-file-coding-system 'utf-8
   x-select-request-type             '(UTF8_STRING COMPOUND_TEXT TEXT STRING))
 
@@ -24,14 +24,14 @@
 (make-directory temporary-file-directory :no-error-if-exists)
 
 ;; Read-only files
-(defvar auto-read-only-patterns `("*?\log$" ,(concat (getenv "HOME")   "/Downloads")) 
+(defvar auto-read-only-patterns `("*?\log$" ,(concat (getenv "HOME")   "/Downloads"))
   "File paths matching any pattern in list will be started in `read-only-mode'.")
 
-(defun should-be-read-only-p (file) 
+(defun should-be-read-only-p (file)
   "Return t if FILE should be read-only."
   (-any? 'identity (mapcar (lambda (x) (string-match-p x file)) auto-read-only-patterns)))
 
-(defun auto-read-only-maybe () 
+(defun auto-read-only-maybe ()
   (if (should-be-read-only-p buffer-file-name) (read-only-mode t)))
 
 (add-hook 'find-file-hook 'auto-read-only-maybe)
@@ -107,7 +107,7 @@
                    ?\x2026 "...") ))
     (save-excursion
       (-map
-        (lambda (x) 
+        (lambda (x)
           (goto-char (point-min))
           (while (search-forward-regexp (string x) nil t)
             (replace-match (sbw/ht-get chars x) nil nil)))

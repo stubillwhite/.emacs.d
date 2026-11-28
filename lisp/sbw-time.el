@@ -21,7 +21,7 @@ The keys are :second :minute :hour :day :month :year :weekday
       (list :timezone :daylight-saving :weekday :year :month :day :hour :minute :second))))
 
 (defun sbw/time--retain-fields (time fields-to-retain)
-  (-let* ( (epoch-time (seconds-to-time 0)) ) 
+  (-let* ( (epoch-time (seconds-to-time 0)) )
     (compose
       (sbw/ht-merge
         (decompose epoch-time)

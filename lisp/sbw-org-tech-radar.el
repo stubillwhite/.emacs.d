@@ -11,7 +11,7 @@
          (output-buffer    "markdown-fragment")
          (markdown-command (concat "pandoc --from=gfm --to=html --standalone")))
     (with-temp-buffer input-buffer
-      (insert text)                
+      (insert text)
       (markdown output-buffer)
       (with-current-buffer output-buffer
         (->> (buffer-string)

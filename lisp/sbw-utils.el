@@ -32,17 +32,17 @@
         (switch-to-buffer-other-window (buffer-name))
         (switch-to-buffer buf)))))
 
-(defun sbw/pprint-as-json (x)  
+(defun sbw/pprint-as-json (x)
   "Pretty-print object X as JSON in a temporary window."
-  (let* ((tmp-buf-name "*sbw/pprint-as-json*"))    
+  (let* ((tmp-buf-name "*sbw/pprint-as-json*"))
     (sbw/open-and-switch-to-window tmp-buf-name)
-    (with-output-to-temp-buffer tmp-buf-name 
+    (with-output-to-temp-buffer tmp-buf-name
       (->> (json-encode x)
            (replace-regexp-in-string "\\\\\"" "\"")
            (s-chop-prefix "\"")
            (s-chop-suffix "\"")
            (insert))
-      (json-pretty-print-buffer))    
+      (json-pretty-print-buffer))
     (json-mode)
     (use-local-map (copy-keymap json-mode-map))
     (local-set-key "q" 'delete-window)
@@ -56,7 +56,7 @@
 ;; TODO Might be replaced with s.el now?
 (defun sbw/collect-by (f l)
   "Return a hash-table of lists of items, keyed by the result of (F ITEM) for each ITEM in list L."
-  (-reduce-from    
+  (-reduce-from
     (lambda (acc val)
       (let* ( (category (funcall f val))
               (curr-val (gethash category acc (list))) )

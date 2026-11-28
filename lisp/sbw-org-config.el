@@ -7,7 +7,7 @@
 (defvar org-refile-targets)
 
 ;; Functions for managing files within my org-mode file structure, which is of the form:
-;; 
+;;
 ;;     org-directory
 ;;       workflow
 ;;         category
@@ -204,24 +204,24 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
                     ((org-agenda-overriding-header (sbw/org-config--title "Schedule for the day"))
                      (org-agenda-span 1)
                      (org-agenda-files ,files)))
-            
+
             (tags-todo "TAGS={:focus:}"
                        ((org-agenda-overriding-header (sbw/org-config--title "Tags - focus"))
                         (org-agenda-files ,files)
                         (org-agenda-todo-ignore-scheduled t)
-                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))                        
+                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))
                         ))
             (tags-todo "TAGS={:attention:}"
                        ((org-agenda-overriding-header (sbw/org-config--title "Tags - attention"))
                         (org-agenda-files ,files)
                         (org-agenda-todo-ignore-scheduled t)
-                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))                        
+                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))
                         ))
             (tags-todo "TAGS={:today:}-TODO=\"BLOCKED\""
                        ((org-agenda-overriding-header (sbw/org-config--title "Tags - today"))
                         (org-agenda-files ,files)
                         (org-agenda-todo-ignore-scheduled t)
-                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))                        
+                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))
                         ))
             (tags-todo "TAGS={:thisWeek:}-TODO=\"BLOCKED\""
                        ((org-agenda-overriding-header (sbw/org-config--title "Tags - thisWeek"))

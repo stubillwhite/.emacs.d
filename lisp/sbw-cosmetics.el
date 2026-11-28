@@ -34,7 +34,7 @@
 (global-prettify-symbols-mode 1)
 
 ;; Favor horizontal splits over vertical splits
-(setq 
+(setq
   split-width-threshold  nil
   split-height-threshold 0)
 
@@ -45,7 +45,7 @@ ORIG-FUN is the advised function, called with ARGS."
           (orig-height split-height-threshold) )
     (save-some-buffers t)
     (setq split-width-threshold  0
-          split-height-threshold nil)    
+          split-height-threshold nil)
     (apply orig-fun args)
     (setq split-width-threshold  orig-width
           split-height-threshold orig-height)))
@@ -110,10 +110,10 @@ ORIG-FUN is the advised function, called with ARGS."
 ;; Uniquify
 (require 'uniquify)
 
-(setq 
+(setq
  uniquify-buffer-name-style  'forward
  uniquify-separator           "/"
- uniquify-after-kill-buffer-p t 
+ uniquify-after-kill-buffer-p t
  uniquify-ignore-buffers-re   "^\\*")
 
 ;; Bookmarks
@@ -125,7 +125,7 @@ ORIG-FUN is the advised function, called with ARGS."
 (setq cua-auto-tabify-rectangles nil)
 (transient-mark-mode 1)
 (setq cua-keep-region-after-copy nil)
-(define-key global-map (kbd "<S-down-mouse-1>") 'ignore) 
+(define-key global-map (kbd "<S-down-mouse-1>") 'ignore)
 (define-key global-map (kbd "<S-mouse-1>") 'mouse-set-point)
 (put 'mouse-set-point 'CUA 'move)
 

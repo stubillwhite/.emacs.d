@@ -14,7 +14,7 @@
 (defun sbw/org-review-utils--concat-summaries (summary-map f-fmt &optional f-sort)
   (-let* ( (default-sort (lambda (a b) (string< (sbw/ht-get a :heading) (sbw/ht-get b :heading))))
            (f-sort       (or f-sort default-sort)) )
-    (sbw/ht-map-vals 
+    (sbw/ht-map-vals
      (lambda (summaries)
        (-reduce-from
         (lambda (acc s)
@@ -39,7 +39,7 @@
 (defun sbw/org-review-completed-tasks--completed-in-period? (config x)
   (let* ( (start  (sbw/ht-get config :start))
           (end    (sbw/ht-get config :end))
-          (closed (sbw/ht-get x :closed)) ) 
+          (closed (sbw/ht-get x :closed)) )
     (and
      closed
      (time-less-p start closed)
@@ -129,7 +129,7 @@
   (time-less-p sbw/org-review-clocked-time--time-zero (sbw/ht-get summary :clocked-in-period)))
 
 (defun sbw/org-review-clocked-time--collect-by (f l)
-  (-reduce-from    
+  (-reduce-from
    (lambda (acc x)
      (let* ( (k (funcall f x))
              (v (sbw/ht-get acc k (list))) )
@@ -242,7 +242,7 @@
 
 (defun sbw/org-review--heading-summaries (config)
   (let* ( (org-files (sbw/ht-get config :org-files)) )
-    (-mapcat 'sbw/org-utils-heading-summaries-for-file org-files)))  
+    (-mapcat 'sbw/org-utils-heading-summaries-for-file org-files)))
 
 (defun sbw/org-review--write-report (config report)
   (let* ( (filename (sbw/ht-get config :filename))

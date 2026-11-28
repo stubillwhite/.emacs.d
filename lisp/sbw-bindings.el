@@ -27,9 +27,9 @@
   (global-set-key (kbd "<H-right>")     'end-of-line)
   (global-set-key (kbd "<H-up>")        'scroll-down-command)
   (global-set-key (kbd "<H-down>")      'scroll-up-command)
-  
+
   ;; fn as H-, ctrl as C-, alt as M-, cmd as s-
-  (setq  
+  (setq
    mac-function-modifier       'hyper
    mac-control-modifier        'control
    mac-command-modifier        'meta
@@ -37,7 +37,7 @@
    mac-right-control-modifier  'control
    mac-right-command-modifier  'meta
    mac-right-option-modifier   'meta)
-  
+
   (global-set-key (kbd "M-3") #'(lambda () (interactive) (insert "£")))
   )
 
@@ -172,10 +172,10 @@ _q_   Quit
 ;; -----------------------------------------------------------------------------
 
 (defvar sbw/cider-minor-mode-keymap
-  (let ((map (make-sparse-keymap))) 
+  (let ((map (make-sparse-keymap)))
     (define-key map (kbd "C-j r") #'sbw/cider-reset-repl)
     (define-key map (kbd "C-j R") #'sbw/cider-refresh-repl)
-    map) 
+    map)
   "Keymap used when sbw/cider-minor-mode is active.")
 
 (define-minor-mode sbw/cider-minor-mode
@@ -200,11 +200,11 @@ _q_   Quit
   (ispell-word))
 
 (defvar sbw-flyspell-minor-mode-keymap
-  (let ((map (make-sparse-keymap))) 
+  (let ((map (make-sparse-keymap)))
     (define-key map (kbd "C-j f b") #'flyspell-buffer)
     (define-key map (kbd "C-j f n") #'sbw/flyspell-check-next-error)
     (define-key map (kbd "C-j f w") #'ispell-word)
-    map) 
+    map)
   "Keymap used when sbw-flyspell-minor-mode is active.")
 
 (define-minor-mode sbw-flyspell-minor-mode
@@ -225,7 +225,7 @@ _q_   Quit
 ;; -----------------------------------------------------------------------------
 
 (defvar sbw-org-mode-minor-mode-keymap
-  (let ((map (make-sparse-keymap))) 
+  (let ((map (make-sparse-keymap)))
     (define-key map (kbd "C-j a")   #'org-agenda)
     (define-key map (kbd "C-j s m") #'org-set-tags-command)
     (define-key map (kbd "C-j s p") #'org-priority)
@@ -247,7 +247,7 @@ _q_   Quit
     (define-key map (kbd "S-<f12>") #'sbw/summarise-timer-toggle)
     (define-key map (kbd "<f12>")   #'sbw/pomodoro-timer-toggle)
     (define-key map (kbd "C-j m")   #'(lambda () (interactive) (sbw/menu-display sbw/menu-common-commands)))
-    map) 
+    map)
   "Keymap used when sbw-org-mode-minor-mode is active.")
 
 ;; Make windmove work in org-mode
@@ -326,13 +326,13 @@ _q_   Quit
   ("d" hydra-menu-dashboard/body nil)
   ("f" (lambda () (message "Not implemented")) nil)
   ("r" (lambda () (message "Not implemented")) nil)
-  
+
   ("s" (lambda () (message "Not implemented")) nil)
 
   ("t" (lambda () (message "Not implemented")) nil)
 
   ("q" nil))
-   
+
 
 
 

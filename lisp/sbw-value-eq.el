@@ -57,8 +57,8 @@
   (let* ( (stringify-k-and-v (lambda (acc v) (cons (concat (sbw/value-eq--stringify v) (sbw/value-eq--stringify (gethash v a))) acc)))
           (key-value-pairs   (-reduce-from stringify-k-and-v '() (hash-table-keys a))) )
     (concat
-      "{" 
-      (-reduce-from 
+      "{"
+      (-reduce-from
         (lambda (acc v) (concat acc v))
         ""
         (sort key-value-pairs 'string<))

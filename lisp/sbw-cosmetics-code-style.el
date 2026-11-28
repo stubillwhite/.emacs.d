@@ -2,7 +2,7 @@
 ;; C-style languages
 
 ;; Also check out http://www.emacswiki.org/emacs/IndentingC
-    
+
 (defconst sbw/java-style
   `( (c-recognize-knr-p . nil)     ;; No Kernighan and Ritchie declarations
      (c-basic-offset    . 4)       ;; Basic unit of offset
@@ -17,7 +17,7 @@
                                  (access-label nil)          ;; Not after access labels
                                  (member-init-intro nil)     ;; Not after members
                                  (inher-intro nil)))         ;; Not after inherits
-         
+
      ;; Brace behaviour for auto newlines
      (c-hanging-braces-alist . ( (defun-open after)           ;; After opening a function...
                                  (defun-block-intro nil)      ;; ...but not in the first line...
@@ -38,7 +38,7 @@
                                  )
        ))
   "Code style for sbw-java.")
-        
+
 (defun sbw/set-java-style ()
   "Set code style to sbw-java style."
   (interactive)

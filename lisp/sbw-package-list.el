@@ -49,7 +49,7 @@
                          (:name flyspell-correct)      ;; Correcting words with flyspell via custom interface
                          (:name flyspell-correct-helm) ;; Correcting words with flyspell via custom interface
                          (:name flycheck)              ;; Syntax checking
-                         (:name flycheck-projectile)   ;; Project-wide flycheck errors 
+                         (:name flycheck-projectile)   ;; Project-wide flycheck errors
 
                          ;; org-mode
                          (:name org)              ;; Your life in plain text
@@ -57,7 +57,7 @@
                          (:name ob-async)         ;; Asynchronous src_block execution for org-babel
                          (:name orgtbl-aggregate) ;; Aggregation for org-mode tables
                          (:name htmlize)          ;; html org-mode reports
-                         
+
 
                          ;; Git
                          (:name magit) ;; Control Git from Emacs
