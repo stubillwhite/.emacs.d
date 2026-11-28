@@ -78,6 +78,7 @@
        (message)))
 
 (defun sbw/org-tech-radar-generate ()
+  "Generate the tech radar CSV from the Org source."
   (interactive)
   (message "Generating tech radar")
   (->> (sbw/dropbox-subfolder "org/current/work/tech-radar.org")
@@ -85,6 +86,7 @@
        (sbw/org-tech-radar--write-file "~/Dev/my-stuff/tech-radar/tech-radar.csv")))
 
 (defun sbw/org-tech-radar-commit ()
+  "Commit and push the tech radar if it has changed."
   (interactive)
   (when (magit-anything-modified-p)
     (message "Tech radar has changed; committing and pushing changes")
@@ -92,11 +94,13 @@
     (magit-run-git "push")))
 
 (defun sbw/org-tech-radar-open ()
+  "Open the published tech radar in the browser."
   (interactive)
   (message "Opening tech radar")
   (shell-command "open 'https://radar.thoughtworks.com/?documentId=https%3A%2F%2Fraw.githubusercontent.com%2Fstubillwhite%2Ftech-radar%2Fmain%2Ftech-radar.csv'"))
 
 (defun sbw/org-tech-radar-regenerate-and-open ()
+  "Regenerate the tech radar, commit and push it, then open it."
   (interactive)
   (sbw/org-tech-radar-generate)
   (sbw/org-tech-radar-commit)

@@ -66,10 +66,6 @@ sbw-org-config.el: the function ‘org-agenda-skip-entry-if’ is not known to b
 sbw-org-config.el: the function ‘sbw/org-get-property’ is not known to be defined.
 sbw-org-config.el: ‘seq-contains’ is an obsolete function (as of 27.1); use ‘seq-contains-p’ instead.
 sbw-org-review.el: ‘next-line’ is for interactive use only; use ‘forward-line’ instead.
-sbw-org-tech-radar.el: All interactive functions should have documentation
-sbw-org-tech-radar.el: All interactive functions should have documentation
-sbw-org-tech-radar.el: All interactive functions should have documentation
-sbw-org-tech-radar.el: All interactive functions should have documentation
 sbw-org-utils.el: ‘end-of-buffer’ is for interactive use only; use ‘(goto-char (point-max))’ instead.
 sbw-org-utils.el: ‘org-bracket-link-regexp’ is an obsolete variable (as of 9.3); use ‘org-link-bracket-re’ instead.
 sbw-org-utils.el: ‘show-all’ is an obsolete function (as of 25.1); use ‘outline-show-all’ instead.
