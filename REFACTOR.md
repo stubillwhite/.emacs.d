@@ -70,6 +70,7 @@ Pinned bugs and oddities, NOT fixed (each needs a decision; the pinning test mus
 - `sbw/org-config-white-prioritised-tasks` is unused and ignores its files argument (emits a literal `(\, files)`); `black-prioritised-tasks` is also unused.
 - The "All" agenda commands (`cat`, `caa`) reference `sbw/org-config-all-projects`, which is never defined; no key opens them.
 - FIXED: the "Personal tasks" command (`cpt`) used the KD projects (`["current"] ["kd"]`); it now uses `["current"] ["personal"]`. Deliberate behaviour change, agenda commands are not in the snapshot. Note `current/` also has a `personal-old` category that no command uses.
+- `sbw/time-as-date-only` and `sbw/time-as-time-only` call `-retain-fields`, and `sbw/time--retain-fields` calls `compose` and `decompose`; none of the three is defined anywhere, so both public functions signal `void-function`. Nothing calls them; only the two `*-needs-implementing` expected-failure tests mention them. They are 3 of the "not known to be defined" lint findings: do NOT hide them with `declare-function`; fix or delete them deliberately.
 
 Test gotchas: org variables set by code under test (`org-agenda-files`, `org-default-notes-file`, `org-refile-targets`) must be declared special with `(defvar x)` in the test file before being `let`-bound, otherwise the binding is lexical and the global is modified instead. `sbw/ht-create` applies pairs in order, so later duplicates win.
 
