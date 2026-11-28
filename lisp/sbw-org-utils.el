@@ -3,7 +3,7 @@
 (require 'org)
 
 (defun sbw/org-utils-heading-points-for-current-buffer ()
-  "Return all the points of the headings in the current org-mode buffer."
+  "Return all the points of the headings in the current `org-mode' buffer."
   (let ((points nil))
     (save-excursion
       (show-all)
@@ -16,7 +16,7 @@
     (reverse points)))
 
 (defun sbw/org-utils--replace-urls-with-descriptions (s)
-  "Replace org-mode bracket links with their descriptions using built-in org functions."
+  "Replace `org-mode' bracket links in S with their descriptions."
   (let ((str s))
     (while (string-match org-bracket-link-regexp str)
       (let* ((full-match (match-string 0 str))
@@ -29,7 +29,7 @@
     (sbw/org-utils--replace-urls-with-descriptions (substring-no-properties x))))
 
 (defun sbw/org-utils--parse-archived-tags (archived-tags-string)
-  "Parse archived tags string like ':tag1:tag2:' into a list of strings like ('tag1' 'tag2')."
+  "Parse ARCHIVED-TAGS-STRING like ':tag1:tag2:' into a list of strings like ('tag1' 'tag2')."
   (when archived-tags-string
     (->> archived-tags-string
          (s-split ":")
@@ -52,7 +52,7 @@
                       re-datetime
                       re-datetime
                       re-elapsed))
-  "Matches a line of clocked org-mode time.")
+  "Matches a line of clocked `org-mode' time.")
 
 (defun sbw/org-utils--clock-table-entries ()
   (->> (sbw/org-utils--entry-text-at-point (point))
@@ -87,7 +87,7 @@
     summary))
 
 (defun sbw/org-utils-heading-summaries-for-file (fnam)
-  "Return summaries for all the headings in file fnam."
+  "Return summaries for all the headings in file FNAM."
   (set-buffer (find-file-noselect fnam))
   (-map 'sbw/org-utils-heading-summary-at-point (sbw/org-utils-heading-points-for-current-buffer)))
 
