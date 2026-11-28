@@ -165,14 +165,34 @@
 (ert-deftest sbw/org-review-next-sprint-end-date-given-time-more-than-a-day-after-a-sprint-end-then-next-sprint ()
   (should (= 114 (sbw/org-review-test--next-sprint-end-in-days 2))))
 
-(ert-deftest sbw/org-review-next-sprint-end-date-given-time-beyond-twenty-sprints-then-nil ()
+(ert-deftest sbw/org-review-next-sprint-end-date-given-time-before-the-first-sprint-end-then-the-first-sprint-end ()
+  (should (= 100 (sbw/org-review-test--next-sprint-end-in-days -500))))
+
+(ert-deftest sbw/org-review-next-sprint-end-date-given-time-far-in-the-future-then-keeps-counting-sprints-without-limit ()
   (should (= 366 (sbw/org-review-test--next-sprint-end-in-days 258)))
   (should (= 366 (sbw/org-review-test--next-sprint-end-in-days 267)))
-  (should (null (sbw/org-review-test--next-sprint-end-in-days 268)))
-  (should (null (sbw/org-review-test--next-sprint-end-in-days 400))))
+  (should (= 380 (sbw/org-review-test--next-sprint-end-in-days 268)))
+  (should (= 506 (sbw/org-review-test--next-sprint-end-in-days 400)))
+  (should (= 100102 (sbw/org-review-test--next-sprint-end-in-days 100000))))
 
-(ert-deftest sbw/org-review-next-sprint-end-date-with-shipped-config-given-today-then-nil-so-sprint-report-is-currently-broken ()
-  (should (null (sbw/org-review--next-sprint-end-date (days-to-time 20000)))))
+(ert-deftest sbw/org-review-next-sprint-end-date-with-shipped-config-then-a-sprint-end-covering-the-given-time-for-any-date ()
+  (dolist (days (list 19400 20000 25000 40000))
+    (let* ( (time   (days-to-time days))
+            (result (sbw/org-review--next-sprint-end-date time))
+            (end    (/ (time-to-seconds result) 86400))
+            (base   (/ (time-to-seconds sbw/org-review-sprint-end-date) 86400)) )
+      (should (= 0 (mod (- end base) sbw/org-review-sprint-duration-in-days)))
+      (should (>= (+ end 1) days))
+      (should (< (+ end 1 (- sbw/org-review-sprint-duration-in-days)) days)))))
+
+(ert-deftest sbw/org-review-config-for-sprint-report-given-time-long-after-the-base-date-then-a-fortnight-ending-on-the-sprint-end ()
+  (let* ( (time   (days-to-time 25000))
+          (config (sbw/org-review-config-for-sprint-report time))
+          (start  (sbw/ht-get config :start))
+          (end    (sbw/ht-get config :end)) )
+    (should end)
+    (should (equal end (sbw/org-review--next-sprint-end-date time)))
+    (should (= 14 (round (/ (- (time-to-seconds end) (time-to-seconds start)) 86400))))))
 
 ;; build-filename and build-title
 

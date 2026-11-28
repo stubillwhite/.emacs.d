@@ -335,9 +335,9 @@
   "The duration in days of a sprint.")
 
 (defun sbw/org-review--next-sprint-end-date (time)
-  (car (-drop-while
-        (lambda (x) (time-less-p (sbw/time-adjust-by x 1) time))
-        (-iterate (lambda (x) (sbw/time-adjust-by x sbw/org-review-sprint-duration-in-days)) sbw/org-review-sprint-end-date 20))))
+  (let* ( (days-past-first-end (- (time-to-number-of-days time) 1 (time-to-number-of-days sbw/org-review-sprint-end-date)))
+          (sprints-elapsed     (max 0 (ceiling (/ days-past-first-end sbw/org-review-sprint-duration-in-days)))) )
+    (sbw/time-adjust-by sbw/org-review-sprint-end-date (* sprints-elapsed sbw/org-review-sprint-duration-in-days))))
 
 (defun sbw/org-review-config-for-sprint-report (time)
   "Returns the configuration to generate a sprint report."
