@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-time.el --- Time helpers  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (require 'sbw-hash-tables)
 
 (defun sbw/time-decompose (time)
@@ -60,3 +65,4 @@ The keys are :second :minute :hour :day :month :year :weekday
        (apply 'encode-time)))
 
 (provide 'sbw-time)
+;;; sbw-time.el ends here

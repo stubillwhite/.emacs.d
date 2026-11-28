@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-hash-tables.el --- Hash-table helpers modelled on the Clojure API  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 ;; Functions for hash-table manipulation, heavily stolen from Clojure's API
 
 ;; TODO: This should be replaced by ht
@@ -128,3 +133,4 @@ exist then new tables will be created."
 
 
 (provide 'sbw-hash-tables)
+;;; sbw-hash-tables.el ends here

@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-multimethods.el --- Clojure-style multimethods  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (defun sbw/mm--create-hash-table ()
   (make-hash-table :test 'equal)  )
 
@@ -57,3 +62,4 @@ SIG is the parameter signature and BODY the method body."
        (sbw/mm--unregister-multimethod (quote ,f-symbol)))))
 
 (provide 'sbw-multimethods)
+;;; sbw-multimethods.el ends here

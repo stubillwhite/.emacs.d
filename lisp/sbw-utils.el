@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-utils.el --- General utility functions  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (defun sbw/assq-ensure-is-first (key alist)
   "Mutates associative ALIST so that the value for KEY is first."
   (let ((entry (assq key alist)))
@@ -81,3 +86,4 @@
     (fill-region start end nil)))
 
 (provide 'sbw-utils)
+;;; sbw-utils.el ends here

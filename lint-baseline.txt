@@ -84,10 +84,6 @@ sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: You should have a section marked ";;; Code:"
 sbw-countdown.el: You should have a section marked ";;; Commentary:"
-sbw-hash-tables.el: The first line should be of the form: ";;; package --- Summary"
-sbw-hash-tables.el: The footer should be: (provide 'sbw-hash-tables)\n;;; sbw-hash-tables.el ends here
-sbw-hash-tables.el: You should have a section marked ";;; Code:"
-sbw-hash-tables.el: You should have a section marked ";;; Commentary:"
 sbw-lint.el: The footer should be: (provide 'sbw-lint)\n;;; sbw-lint.el ends here
 sbw-lint.el: You should have a section marked ";;; Code:"
 sbw-lint.el: You should have a section marked ";;; Commentary:"
@@ -100,10 +96,6 @@ sbw-misc.el: The footer should be: (provide 'sbw-misc)\n;;; sbw-misc.el ends her
 sbw-misc.el: You should have a section marked ";;; Code:"
 sbw-misc.el: You should have a section marked ";;; Commentary:"
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
-sbw-multimethods.el: The first line should be of the form: ";;; package --- Summary"
-sbw-multimethods.el: The footer should be: (provide 'sbw-multimethods)\n;;; sbw-multimethods.el ends here
-sbw-multimethods.el: You should have a section marked ";;; Code:"
-sbw-multimethods.el: You should have a section marked ";;; Commentary:"
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
 sbw-org-config.el: All interactive functions should have documentation
 sbw-org-config.el: The footer should be: (provide 'sbw-org-config)\n;;; sbw-org-config.el ends here
@@ -138,20 +130,8 @@ sbw-package-list.el: The first line should be of the form: ";;; package --- Summ
 sbw-package-list.el: The footer should be: (provide 'sbw-package-list)\n;;; sbw-package-list.el ends here
 sbw-package-list.el: You should have a section marked ";;; Code:"
 sbw-package-list.el: You should have a section marked ";;; Commentary:"
-sbw-time.el: The first line should be of the form: ";;; package --- Summary"
-sbw-time.el: The footer should be: (provide 'sbw-time)\n;;; sbw-time.el ends here
-sbw-time.el: You should have a section marked ";;; Code:"
-sbw-time.el: You should have a section marked ";;; Commentary:"
 sbw-time.el: the function ‘-retain-fields’ is not known to be defined.
 sbw-time.el: the function ‘compose’ is not known to be defined.
 sbw-time.el: the function ‘decompose’ is not known to be defined.
-sbw-utils.el: The first line should be of the form: ";;; package --- Summary"
-sbw-utils.el: The footer should be: (provide 'sbw-utils)\n;;; sbw-utils.el ends here
-sbw-utils.el: You should have a section marked ";;; Code:"
-sbw-utils.el: You should have a section marked ";;; Commentary:"
 sbw-utils.el: reference to free variable ‘json-mode-map’
 sbw-utils.el: the function ‘json-mode’ is not known to be defined.
-sbw-value-eq.el: The first line should be of the form: ";;; package --- Summary"
-sbw-value-eq.el: The footer should be: (provide 'sbw-value-eq)\n;;; sbw-value-eq.el ends here
-sbw-value-eq.el: You should have a section marked ";;; Code:"
-sbw-value-eq.el: You should have a section marked ";;; Commentary:"

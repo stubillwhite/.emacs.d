@@ -1,4 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;;; sbw-value-eq.el --- Value equality and hashing for hash tables  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;;; Code:
+
 (defun sbw/value-eq--data-type (x &rest _args)
   (cond
     ((eq nil x)       :nil)
@@ -98,3 +103,4 @@
 (define-hash-table-test 'sbw/value-eq-test 'sbw/value-eq 'sbw/value-eq-hashcode)
 
 (provide 'sbw-value-eq)
+;;; sbw-value-eq.el ends here
