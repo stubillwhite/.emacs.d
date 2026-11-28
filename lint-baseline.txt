@@ -123,17 +123,6 @@ sbw-multimethods.el: You should have a section marked ";;; Code:"
 sbw-multimethods.el: You should have a section marked ";;; Commentary:"
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
 sbw-org-config.el: All interactive functions should have documentation
-sbw-org-config.el: Argument ‘workflows’ should appear (as WORKFLOWS) in the doc string
-sbw-org-config.el: First line is not a complete sentence
-sbw-org-config.el: First line is not a complete sentence
-sbw-org-config.el: First sentence should end with punctuation
-sbw-org-config.el: First sentence should end with punctuation
-sbw-org-config.el: First sentence should end with punctuation
-sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-org-config.el: Lisp symbol ‘org-mode’ should appear in quotes
 sbw-org-config.el: The footer should be: (provide 'sbw-org-config)\n;;; sbw-org-config.el ends here
 sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
 sbw-org-config.el: White space found at end of line

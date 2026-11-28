@@ -60,29 +60,29 @@
   sbw/org-config)
 
 (defun sbw/org-config-refresh ()
-  "Refresh the org-mode configuration."
+  "Refresh the `org-mode' configuration."
   (interactive)
   (setq sbw/org-config (sbw/org-config--find-and-index-projects))
   (sbw/org-config--set-org-variables))
 
 (defvar sbw/org-config nil
-   "The org-mode configuration, populated by `sbw/org-config-initialise'.")
+   "The `org-mode' configuration, populated by `sbw/org-config-initialise'.")
 
 (defun sbw/org-config-workflows ()
-  "Return a list of org-mode workflows."
+  "Return a list of `org-mode' workflows."
   (sbw/ht-keys (sbw/ht-get sbw/org-config :index)))
 
 (defun sbw/org-config-categories ()
-  "Return a list of org-mode categories."
+  "Return a list of `org-mode' categories."
   (seq-uniq
     (seq-mapcat
       'sbw/ht-keys
       (sbw/ht-vals (sbw/ht-get sbw/org-config :index)))))
 
 (defun sbw/org-config-projects (workflows categories)
-  "Return the projects filtered by the specified WORKFLOWS and
-CATEGORIES, where WORKFLOWS and CATEGORIES are lists of string
-names, or nil to indicate that all should be included."
+  "Return the projects filtered by WORKFLOWS and CATEGORIES.
+WORKFLOWS and CATEGORIES are lists of string names, or nil to
+indicate that all should be included."
   (let* ( (workflows   (or workflows  (sbw/org-config-workflows)))
           (categories  (or categories (sbw/org-config-categories)))
           (filter-vals (lambda (ht ks) (sbw/ht-vals (sbw/ht-select-keys ht ks)))) )
@@ -103,12 +103,12 @@ names, or nil to indicate that all should be included."
      (helm :buffer "*helm org-config*" :sources categories-source))))
 
 (defun sbw/org-config-projects-by-name (names)
-  "Return a list of projects whose name is present in NAMES"
+  "Return a list of projects whose name is present in NAMES."
   (->> (sbw/org-config-projects nil nil)
        (-filter (lambda (x) (seq-position names (sbw/ht-get (sbw/org-config-project-attributes x) :project))))))
 
 (defun sbw/org-config-projects-with-flag (flag)
-  "Return a list of projects which have the property flag FLAG"
+  "Return a list of projects which have the property flag FLAG."
   (let* ((get-flags (lambda (x) (save-excursion
                              (set-buffer (find-file-noselect x))
                              (goto-char 0)
@@ -117,10 +117,10 @@ names, or nil to indicate that all should be included."
          (-filter (lambda (x) (s-contains? flag (funcall get-flags x))))))  )
 
 (defun sbw/org-config-select (workflows categories)
-  "Select the org-mode files filtered by the specified WORKFLOWS
-and CATEGORIES, where WORKFLOWS and CATEGORIES are lists of
-string names, or nil to indicate that all should be included. If
-called interactively, prompt to select WORKFLOWS and CATEGORIES."
+  "Select the `org-mode' files filtered by WORKFLOWS and CATEGORIES.
+WORKFLOWS and CATEGORIES are lists of string names, or nil to
+indicate that all should be included. If called interactively,
+prompt to select WORKFLOWS and CATEGORIES."
   (interactive (sbw/org-config--select-workflows-and-categories))
   (setq sbw/org-config (-> sbw/org-config
                            (sbw/ht-assoc :selected-workflows workflows)
@@ -134,7 +134,8 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
   (sbw/org-config-select ["current"] (-filter (lambda (x) (not (seq-contains ["non-project"] x))) (sbw/org-config-categories))))
 
 (defmacro sbw/org-config-with-selection (workflows categories &rest body)
-  "Execute BODY with temporary selection of projects."
+  "Execute BODY with temporary selection of projects.
+Select WORKFLOWS and CATEGORIES for the duration of BODY."
   `(let* ( (original-workflows  (sbw/ht-get sbw/org-config :selected-workflows))
            (original-categories (sbw/ht-get sbw/org-config :selected-categories)) )
      (progn
@@ -144,7 +145,7 @@ called interactively, prompt to select WORKFLOWS and CATEGORIES."
        (sbw/org-config-select original-workflows original-categories))))
 
 (defun sbw/org-config-new-file (workflow category project)
-  "Create a new file with prompted WORKFLOW, CATEGORY, and PROJECT"
+  "Create a new file with prompted WORKFLOW, CATEGORY, and PROJECT."
   (interactive
    (let* ((workflow (completing-read "Workflow: " (sbw/org-config-workflows)))
           (category (completing-read "Category: " (sbw/org-config-categories)))
