@@ -1,9 +1,3 @@
-sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: All interactive functions should have documentation
-sbw-bindings.el: All interactive functions should have documentation
 sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: Documentation strings should not start or end with whitespace
 sbw-bindings.el: Documentation strings should not start or end with whitespace

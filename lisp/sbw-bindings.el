@@ -51,14 +51,17 @@
   (powerline-reset))
 
 (defun sbw/bindings--zoom-in ()
+  "Zoom the selected frame in."
   (interactive)
   (sbw/bindings--zoom-and-redraw 'zoom-frm-in))
 
 (defun sbw/bindings--zoom-out ()
+  "Zoom the selected frame out."
   (interactive)
   (sbw/bindings--zoom-and-redraw 'zoom-frm-out))
 
 (defun sbw/bindings--zoom-reset ()
+  "Reset the selected frame to its unzoomed size."
   (interactive)
   (sbw/bindings--zoom-and-redraw 'zoom-frm-unzoom))
 
@@ -77,14 +80,17 @@
     (set-frame-parameter frame param (funcall f curr-val))))
 
 (defun sbw/bindings--transparency-inc ()
+  "Make the selected frame 10 points more transparent."
   (interactive)
   (sbw/bindings--update-frame-parameter (selected-frame) 'alpha (lambda (x) (max 0 (- x 10))) 100))
 
 (defun sbw/bindings--transparency-dec ()
+  "Make the selected frame 10 points more opaque."
   (interactive)
   (sbw/bindings--update-frame-parameter (selected-frame) 'alpha (lambda (x) (min 100 (+ x 10))) 100))
 
 (defun sbw/bindings--transparency-reset ()
+  "Make the selected frame fully opaque."
   (interactive)
   (set-frame-parameter (selected-frame) 'alpha 100))
 
