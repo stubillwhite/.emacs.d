@@ -56,10 +56,8 @@ sbw-countdown.el: Unused lexical variable `end-time'
 sbw-countdown.el: Unused lexical variable `end-time'
 sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: Unused lexical variable `timer'
-sbw-misc.el: All interactive functions should have documentation
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
-sbw-org-config.el: All interactive functions should have documentation
 sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
 sbw-org-config.el: the function ‘helm-build-sync-source’ is not known to be defined.
 sbw-org-config.el: the function ‘helm-marked-candidates’ is not known to be defined.

@@ -133,6 +133,7 @@
 
 ;; Save all buffers when switching away
 (defun sbw/save-all-buffers ()
+  "Save all modified buffers without prompting."
   (interactive)
   (save-some-buffers t))
 (add-hook 'focus-out-hook 'sbw/save-all-buffers)

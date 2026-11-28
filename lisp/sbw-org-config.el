@@ -429,6 +429,9 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
   (browse-url-default-browser url NEW-WINDOW))
 
 (defun sbw/org-config-browse-url (url &optional NEW-WINDOW)
+  "Browse URL with the browser suited to the current project.
+Personal projects and all others use different browsers.
+NEW-WINDOW is passed through to the browser."
   (interactive)
   (let ( (attributes (sbw/org-config-project-attributes (buffer-file-name))) )
     (if (s-equals? (sbw/ht-get attributes :category) "personal")
