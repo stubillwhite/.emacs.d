@@ -17,13 +17,13 @@
       (-partition 2 keyvals))))
 
 (defun sbw/ht-create-with-comparator (comp &rest keyvals)
-  "Return a new hash-table with comparator COMP, and the initial
-content specified by KEYVALS key and value sequence."
+  "Return a new hash-table with comparator COMP.
+The initial content is specified by the KEYVALS key and value sequence."
   (sbw/ht-create--internal comp keyvals))
 
 (defun sbw/ht-create (&rest keyvals)
-  "Return a new hash-table with an equal comparator, and the
-initial content specified by KEYVALS key and value sequence."
+  "Return a new hash-table with an equal comparator.
+The initial content is specified by the KEYVALS key and value sequence."
   (sbw/ht-create--internal 'sbw/value-eq-test keyvals))
 
 (defun sbw/ht-keys (hash-table)
@@ -35,14 +35,14 @@ initial content specified by KEYVALS key and value sequence."
   (hash-table-values hash-table))
 
 (defun sbw/ht-get (hash-table k &optional default)
-  "Return the value associated with key K in HASH-TABLE, nil or
-DEFAULT if no such key exists."
+  "Return the value associated with key K in HASH-TABLE.
+Return nil or DEFAULT if no such key exists."
   (gethash k hash-table default))
 
 (defun sbw/ht-get-in (hash-table ks &optional default)
-  "Return the value from the associative structure at the point
-specified by KS, where KS is a sequence of keys into the
-structure."
+  "Return the value in HASH-TABLE at the path specified by KS.
+KS is a sequence of keys into the structure.
+DEFAULT is the value used for a missing key."
   (seq-reduce
     (lambda (acc x)
       (cond
@@ -60,8 +60,8 @@ structure."
   (copy-hash-table hash-table))
 
 (defun sbw/ht-merge (&rest hash-tables)
-  "Return a new hash-table all the hash-tables merged together.
-If a key occurs in more than one hash-table then the
+  "Return a new hash-table with all of HASH-TABLES merged together.
+If a key occurs in more than one of HASH-TABLES then the
 latter (left-to-right) will be the mapping in the result."
   (-reduce-from
     (lambda (acc ht) (maphash (lambda (k v) (puthash k v acc)) ht) acc)
@@ -79,8 +79,8 @@ latter (left-to-right) will be the mapping in the result."
     copy))
 
 (defun sbw/ht-select-keys (hash-table ks)
-  "Return a copy of HASH-TABLE with only the values associated
-with the specified keys."
+  "Return a copy of HASH-TABLE with only the keys in KS.
+The values are those associated with the specified keys."
   (-reduce-from
     (lambda (acc k)
       (let* ( (v (gethash k hash-table :sbw/key-not-found)) )
@@ -98,23 +98,21 @@ with the specified keys."
     (-partition 2 (-interleave ks vals))))
 
 (defun sbw/ht-map-vals (f hash-table)
-  "Return a copy of HASH-TABLE with f applied to each value."
+  "Return a copy of HASH-TABLE with F applied to each value."
   (-let* ( (keys (sbw/ht-keys hash-table)) )
     (apply 'sbw/ht-create (-interleave keys (-map (lambda (x) (funcall f (sbw/ht-get hash-table x))) keys)))))
 
 (defun sbw/ht-update (hash-table k f)
-  "Return a copy of HASH-TABLE with the value associated with
-key K updated, where f is a function that will take the old value
-and return the new value."
+  "Return a copy of HASH-TABLE with the value for key K updated.
+F is a function that will take the old value and return the new value."
   (let* ( (v (funcall f (sbw/ht-get hash-table k))) )
     (sbw/ht-merge hash-table (sbw/ht-create k v))))
 
 (defun sbw/ht-update-in (hash-table ks f)
-  "Return a nested associative structure with value associated
-at the point specified by KS updated, where KS is a sequence of
-keys to the structure, and F is function that will take the old
-value and return the new value. If any levels do not exist then
-new hash-tables will be created."
+  "Return HASH-TABLE with the value at the path KS updated by F.
+KS is a sequence of keys to the structure, and F is a function that
+will take the old value and return the new value. If any levels do
+not exist then new tables will be created."
   (let* ( (k-seq (seq-into ks 'list))
           (k     (car k-seq))
           (ks    (cdr k-seq)) )
@@ -123,10 +121,9 @@ new hash-tables will be created."
       (sbw/ht-assoc hash-table k (sbw/ht-update-in (sbw/ht-get hash-table k (sbw/ht-create)) ks f)))))
 
 (defun sbw/ht-assoc-in (hash-table ks v)
-  "Return a nested associative structure with value V associated
-at the point specified by KS, where KS is a sequence of keys to
-the structure. If any levels do not exist then new hash-tables
-will be created."
+  "Return HASH-TABLE with the value V associated at the path KS.
+KS is a sequence of keys to the structure. If any levels do not
+exist then new tables will be created."
   (sbw/ht-update-in hash-table ks (lambda (_x) v)))
 
 

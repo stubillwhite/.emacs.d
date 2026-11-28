@@ -93,21 +93,6 @@ sbw-countdown.el: Unused lexical variable `timer'
 sbw-countdown.el: You should have a section marked ";;; Code:"
 sbw-countdown.el: You should have a section marked ";;; Commentary:"
 sbw-countdown.el: docstring wider than 120 characters
-sbw-hash-tables.el: Argument ‘f’ should appear (as F) in the doc string
-sbw-hash-tables.el: Argument ‘f’ should appear (as F) in the doc string
-sbw-hash-tables.el: Argument ‘hash-tables’ should appear (as HASH-TABLES) in the doc string
-sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
-sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
-sbw-hash-tables.el: Argument ‘hash-table’ should appear (as HASH-TABLE) in the doc string
-sbw-hash-tables.el: Argument ‘ks’ should appear (as KS) in the doc string
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
-sbw-hash-tables.el: First line is not a complete sentence
 sbw-hash-tables.el: The first line should be of the form: ";;; package --- Summary"
 sbw-hash-tables.el: The footer should be: (provide 'sbw-hash-tables)\n;;; sbw-hash-tables.el ends here
 sbw-hash-tables.el: You should have a section marked ";;; Code:"
