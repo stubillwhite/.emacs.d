@@ -78,7 +78,7 @@
           (s   "[") )
     (while (< idx (length a))
       (setq s (concat s (sbw/value-eq--stringify (elt a idx))))
-      (setq idx (sbw/inc idx)))
+      (setq idx (1+ idx)))
     (concat s "]")))
 
 (defun sbw/value-eq--stringify (x)
