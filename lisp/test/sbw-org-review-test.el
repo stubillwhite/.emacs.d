@@ -1,4 +1,5 @@
 ;; -*- lexical-binding: t; -*-
+(require 'cl-lib)
 (require 'sbw-org-review)
 
 (let* ( (start     (days-to-time 0))
@@ -196,11 +197,29 @@
 
 ;; build-filename and build-title
 
-(ert-deftest sbw/org-review-build-filename-given-prefix-and-dates-then-report-dir-path-with-iso-dates ()
-  (let* ( (start (encode-time 0 0 12 24 9 2025))
+(ert-deftest sbw/org-review-build-filename-given-prefix-and-dates-then-reports-folder-of-org-directory-with-iso-dates ()
+  (let* ( (org-directory "/some/org")
+          (start (encode-time 0 0 12 24 9 2025))
           (end   (encode-time 0 0 12 1 10 2025)) )
     (should (equal (sbw/org-review--build-filename "weekly-report" start end)
-                   (format "%s/weekly-report-2025-09-24-to-2025-10-01.md" sbw/org-report-dir)))))
+                   "/some/org/reports/weekly-report-2025-09-24-to-2025-10-01.md"))))
+
+(ert-deftest sbw/org-review-build-filename-given-org-directory-changed-after-loading-then-follows-the-new-directory ()
+  (let* ( (start (encode-time 0 0 12 24 9 2025))
+          (end   (encode-time 0 0 12 1 10 2025))
+          (first-dir  (let* ( (org-directory "/first") ) (sbw/org-review--build-filename "r" start end)))
+          (second-dir (let* ( (org-directory "/second") ) (sbw/org-review--build-filename "r" start end))) )
+    (should (string-prefix-p "/first/reports/" first-dir))
+    (should (string-prefix-p "/second/reports/" second-dir))))
+
+(ert-deftest sbw/org-review-write-tasks-per-file-then-writes-the-report-into-the-reports-folder-of-org-directory ()
+  (let* ( (org-directory (make-temp-file "sbw-org-review-test" t)) )
+    (unwind-protect
+        (cl-letf ( ((symbol-function 'message) #'ignore)
+                   ((symbol-function 'find-file) #'ignore) )
+          (sbw/org-review--write-tasks-per-file "the report")
+          (should (equal (f-read-text (concat org-directory "/reports/tasks-per-file.md")) "the report")))
+      (delete-directory org-directory t))))
 
 (ert-deftest sbw/org-review-build-title-given-description-and-dates-then-sentence-with-iso-dates ()
   (let* ( (start (encode-time 0 0 12 24 9 2025))

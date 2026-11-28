@@ -6,7 +6,8 @@
 (require 's)
 (require 'ht)
 
-(setq sbw/org-report-dir (concat org-directory "/reports"))
+(defun sbw/org-review--report-dir ()
+  (concat org-directory "/reports"))
 
 ;; General reporting utilities
 
@@ -295,7 +296,7 @@
 
 (defun sbw/org-review--build-filename (prefix start end)
   (format "%s/%s-%s-to-%s.md"
-          sbw/org-report-dir
+          (sbw/org-review--report-dir)
           prefix
           (sbw/org-review--format-date start)
           (sbw/org-review--format-date end)))
@@ -403,7 +404,7 @@
                     counts)))))
 
 (defun sbw/org-review--write-tasks-per-file (report)
-  (let* ((filename             (s-concat sbw/org-report-dir "/tasks-per-file.md"))
+  (let* ((filename             (s-concat (sbw/org-review--report-dir) "/tasks-per-file.md"))
          (revert-without-query (list filename)))
     (f-mkdir (f-dirname filename))
     (with-temp-file filename (insert report))
