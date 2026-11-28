@@ -12,7 +12,7 @@
     (append alist (list entry))))
 
 (defun sbw/ensure-mode-has-precedence (mode)
-  "Ensure that mode has precedence over other modes."
+  "Ensure that MODE has precedence over other modes."
   (sbw/assq-ensure-is-first mode minor-mode-map-alist))
 
 (defun sbw/truncate-string (s n)
@@ -22,7 +22,7 @@
     s))
 
 (defun sbw/open-and-switch-to-window (buf)
-  "Open the buffer if it not currently open and switch focus to it."
+  "Open buffer BUF if it is not currently open and switch focus to it."
   (when (not (eq (current-buffer) buf))
     (if (get-buffer-window buf)
         (progn
@@ -33,7 +33,7 @@
         (switch-to-buffer buf)))))
 
 (defun sbw/pprint-as-json (x)  
-  "Pretty-print object x as JSON in a temporary window."
+  "Pretty-print object X as JSON in a temporary window."
   (let* ((tmp-buf-name "*sbw/pprint-as-json*"))    
     (sbw/open-and-switch-to-window tmp-buf-name)
     (with-output-to-temp-buffer tmp-buf-name 
@@ -55,7 +55,7 @@
 ;; TODO Test this
 ;; TODO Might be replaced with s.el now?
 (defun sbw/collect-by (f l)
-  "Return a hash-table of lists of items, keyed by the result of (f item) for each item in list l."
+  "Return a hash-table of lists of items, keyed by the result of (F ITEM) for each ITEM in list L."
   (-reduce-from    
     (lambda (acc val)
       (let* ( (category (funcall f val))
@@ -75,7 +75,7 @@
     (fill-paragraph nil)))
 
 (defun sbw/unfill-region (start end)
-  "Convert a multi-line region into a single line."
+  "Convert the multi-line region from START to END into a single line."
   (interactive "r")
   (let* ( (fill-column (point-max)) )
     (fill-region start end nil)))

@@ -2,8 +2,9 @@
 (require 'sbw-hash-tables)
 
 (defun sbw/time-decompose (time)
-  "Return TIME in the form of a hash-table of fields, the keys of which are 
-  :second :minute :hour :day :month :year :weekday :daylight-saving :timezone"
+  "Return TIME in the form of a hash-table of fields.
+The keys are :second :minute :hour :day :month :year :weekday
+:daylight-saving :timezone."
   (apply 'sbw/ht-create
     (apply '-concat
       (-zip-with
@@ -51,7 +52,7 @@
   (seconds-to-time (+ (time-to-seconds t1) (time-to-seconds t2))))
 
 (defun sbw/time-from-org-string (s)
-  "Return the time parse from the org-mode string S."
+  "Return the time parsed from the `org-mode' string S."
   (->> s
        (org-read-date nil nil)
        (parse-time-string)

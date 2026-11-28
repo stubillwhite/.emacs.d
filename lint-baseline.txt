@@ -146,9 +146,6 @@ sbw-package-list.el: The footer should be: (provide 'sbw-package-list)\n;;; sbw-
 sbw-package-list.el: White space found at end of line
 sbw-package-list.el: You should have a section marked ";;; Code:"
 sbw-package-list.el: You should have a section marked ";;; Commentary:"
-sbw-time.el: First line is not a complete sentence
-sbw-time.el: Lisp symbol ‘org-mode’ should appear in quotes
-sbw-time.el: Second line should not have indentation
 sbw-time.el: The first line should be of the form: ";;; package --- Summary"
 sbw-time.el: The footer should be: (provide 'sbw-time)\n;;; sbw-time.el ends here
 sbw-time.el: White space found at end of line
@@ -157,11 +154,6 @@ sbw-time.el: You should have a section marked ";;; Commentary:"
 sbw-time.el: the function ‘-retain-fields’ is not known to be defined.
 sbw-time.el: the function ‘compose’ is not known to be defined.
 sbw-time.el: the function ‘decompose’ is not known to be defined.
-sbw-utils.el: Argument ‘buf’ should appear (as BUF) in the doc string
-sbw-utils.el: Argument ‘f’ should appear (as F) in the doc string
-sbw-utils.el: Argument ‘mode’ should appear (as MODE) in the doc string
-sbw-utils.el: Argument ‘start’ should appear (as START) in the doc string
-sbw-utils.el: Argument ‘x’ should appear (as X) in the doc string
 sbw-utils.el: The first line should be of the form: ";;; package --- Summary"
 sbw-utils.el: The footer should be: (provide 'sbw-utils)\n;;; sbw-utils.el ends here
 sbw-utils.el: White space found at end of line
