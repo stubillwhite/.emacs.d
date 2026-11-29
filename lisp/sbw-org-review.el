@@ -249,14 +249,16 @@
   (let* ( (org-files (sbw/ht-get config :org-files)) )
     (-mapcat 'sbw/org-utils-heading-summaries-for-file org-files)))
 
-(defun sbw/org-review--write-report (config report)
-  (let* ( (filename (sbw/ht-get config :filename))
-          (revert-without-query (list filename)) )
+(defun sbw/org-review--write-file (filename content)
+  (let* ( (revert-without-query (list filename)) )
     (f-mkdir (f-dirname filename))
-    (with-temp-file filename (insert report))
+    (with-temp-file filename (insert content))
     (message (format "Created '%s'" filename))
     (find-file filename)
     nil))
+
+(defun sbw/org-review--write-report (config report)
+  (sbw/org-review--write-file (sbw/ht-get config :filename) report))
 
 (defun sbw/org-review--markdown-header (level s)
   (let* ( (marker (s-repeat level "#")) )
@@ -410,13 +412,7 @@ TITLE, ORG-FILES, START, END and FILENAME are the report attributes."
                     counts)))))
 
 (defun sbw/org-review--write-tasks-per-file (report)
-  (let* ((filename             (s-concat (sbw/org-review--report-dir) "/tasks-per-file.md"))
-         (revert-without-query (list filename)))
-    (f-mkdir (f-dirname filename))
-    (with-temp-file filename (insert report))
-    (message (format "Created '%s'" filename))
-    (find-file filename)
-    nil))
+  (sbw/org-review--write-file (s-concat (sbw/org-review--report-dir) "/tasks-per-file.md") report))
 
 (defun sbw/org-review-tasks-per-file ()
   "Generate a report of tasks per Org file."
