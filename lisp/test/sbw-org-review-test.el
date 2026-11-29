@@ -222,6 +222,18 @@
           (should (equal (f-read-text (concat org-directory "/reports/tasks-per-file.md")) "the report")))
       (delete-directory org-directory t))))
 
+(ert-deftest sbw/org-review-write-report-given-config-filename-then-writes-the-report-there-and-opens-it ()
+  (let* ( (dir (make-temp-file "sbw-org-review-test" t))
+          (filename (concat dir "/reports/r.md"))
+          (opened nil) )
+    (unwind-protect
+        (cl-letf ( ((symbol-function 'message) #'ignore)
+                   ((symbol-function 'find-file) (lambda (f) (setq opened f))) )
+          (should-not (sbw/org-review--write-report (sbw/ht-create :filename filename) "the report"))
+          (should (equal (f-read-text filename) "the report"))
+          (should (equal opened filename)))
+      (delete-directory dir t))))
+
 (ert-deftest sbw/org-review-build-title-given-description-and-dates-then-sentence-with-iso-dates ()
   (let* ( (start (encode-time 0 0 12 24 9 2025))
           (end   (encode-time 0 0 12 1 10 2025)) )
