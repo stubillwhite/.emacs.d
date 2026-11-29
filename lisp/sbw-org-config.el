@@ -118,8 +118,7 @@ indicate that all should be included."
 
 (defun sbw/org-config-projects-with-flag (flag)
   "Return a list of projects which have the property flag FLAG."
-  (let* ((get-flags (lambda (x) (save-excursion
-                             (set-buffer (find-file-noselect x))
+  (let* ((get-flags (lambda (x) (with-current-buffer (find-file-noselect x)
                              (goto-char 0)
                              (or (sbw/org-get-property "FLAGS") "")))))
     (->> (sbw/org-config-projects nil nil)
@@ -140,7 +139,7 @@ prompt to select WORKFLOWS and CATEGORIES."
 (defun sbw/org-config-default ()
   "Select default configuration, which includes all current projects and excludes all non-project files."
   (interactive)
-  (sbw/org-config-select ["current"] (-filter (lambda (x) (not (seq-contains ["non-project"] x))) (sbw/org-config-categories))))
+  (sbw/org-config-select ["current"] (-filter (lambda (x) (not (seq-contains-p ["non-project"] x))) (sbw/org-config-categories))))
 
 (defmacro sbw/org-config-with-selection (workflows categories &rest body)
   "Execute BODY with temporary selection of projects.
