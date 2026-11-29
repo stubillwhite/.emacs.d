@@ -7,6 +7,21 @@
 (require 'sbw-utils)
 (require 'hydra)
 
+(declare-function flyspell-goto-next-error "flyspell")
+(declare-function helm-dash-activate-docset "helm-dash")
+(declare-function helm-dash-deactivate-docset "helm-dash")
+(declare-function helm-flyspell-correct "helm-flyspell")
+(declare-function key-chord-define-global "key-chord")
+(declare-function mc/mark-all-in-region-regexp "mc-mark-more")
+(declare-function mc/mark-all-like-this "mc-mark-more")
+(declare-function mc/mark-next-like-this "mc-mark-more")
+(declare-function mc/mark-previous-like-this "mc-mark-more")
+(declare-function mc/skip-to-next-like-this "mc-mark-more")
+(declare-function mc/skip-to-previous-like-this "mc-mark-more")
+(declare-function mc/unmark-next-like-this "mc-mark-more")
+(declare-function mc/unmark-previous-like-this "mc-mark-more")
+(declare-function powerline-reset "powerline")
+
 ;; TODO: This all needs reviewing and tweaking
 
 ;; -----------------------------------------------------------------------------

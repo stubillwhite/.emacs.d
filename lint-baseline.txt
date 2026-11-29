@@ -13,20 +13,6 @@ sbw-bindings.el: Use keywords rather than deprecated positional arguments to `de
 sbw-bindings.el: White space found at end of line
 sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
 sbw-bindings.el: reference to free variable ‘sbw/menu-common-commands’
-sbw-bindings.el: the function ‘flyspell-goto-next-error’ is not known to be defined.
-sbw-bindings.el: the function ‘helm-dash-activate-docset’ is not known to be defined.
-sbw-bindings.el: the function ‘helm-dash-deactivate-docset’ is not known to be defined.
-sbw-bindings.el: the function ‘helm-flyspell-correct’ is not known to be defined.
-sbw-bindings.el: the function ‘key-chord-define-global’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/mark-all-in-region-regexp’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/mark-all-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/mark-next-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/mark-previous-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/skip-to-next-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/skip-to-previous-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/unmark-next-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘mc/unmark-previous-like-this’ is not known to be defined.
-sbw-bindings.el: the function ‘powerline-reset’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/cider-refresh-repl’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/cider-reset-repl’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/flyspell-goto-previous-error’ is not known to be defined.
@@ -39,7 +25,6 @@ sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be def
 sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
-sbw-cosmetics-code-style.el: the function ‘smartparens-strict-mode’ is not known to be defined.
 sbw-cosmetics.el: assignment to free variable ‘bookmark-set-fringe-mark’
 sbw-cosmetics.el: assignment to free variable ‘cua-auto-tabify-rectangles’
 sbw-cosmetics.el: assignment to free variable ‘cua-keep-region-after-copy’

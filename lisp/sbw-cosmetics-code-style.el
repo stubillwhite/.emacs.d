@@ -4,6 +4,8 @@
 
 ;;; Code:
 
+(declare-function smartparens-strict-mode "smartparens")
+
 ;; C-style languages
 
 ;; Also check out http://www.emacswiki.org/emacs/IndentingC
