@@ -9,8 +9,23 @@
 (require 'magit)
 (require 'markdown-mode)
 (require 'org)
+(require 'sbw-common-config)
 (require 'sbw-org-utils)
 (require 's)
+
+(defgroup sbw-org-tech-radar nil
+  "Generating a technology radar from Org."
+  :group 'tools)
+
+(defcustom sbw/org-tech-radar-source-file (sbw/dropbox-subfolder "org/current/work/tech-radar.org")
+  "Org file the tech radar is generated from."
+  :type 'file
+  :group 'sbw-org-tech-radar)
+
+(defcustom sbw/org-tech-radar-output-file "~/Dev/my-stuff/tech-radar/tech-radar.csv"
+  "CSV file the generated tech radar is written to."
+  :type 'file
+  :group 'sbw-org-tech-radar)
 
 (defun sbw/org-tech-radar--to-markdown (text)
   (let* ((input-buffer     "tmp.md")
@@ -85,9 +100,9 @@
   "Generate the tech radar CSV from the Org source."
   (interactive)
   (message "Generating tech radar")
-  (->> (sbw/dropbox-subfolder "org/current/work/tech-radar.org")
+  (->> sbw/org-tech-radar-source-file
        (sbw/org-tech-radar-generate-tech-radar)
-       (sbw/org-tech-radar--write-file "~/Dev/my-stuff/tech-radar/tech-radar.csv")))
+       (sbw/org-tech-radar--write-file sbw/org-tech-radar-output-file)))
 
 (defun sbw/org-tech-radar-commit ()
   "Commit and push the tech radar if it has changed."

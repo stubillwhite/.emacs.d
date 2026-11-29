@@ -135,6 +135,24 @@
                            "\"b\",\"ADOPT\",\"Engineering\",\"false\",\"<>\"\n"
                            "\"t\",\"TRIAL\",\"Engineering\",\"false\",\"<>\"\n")))))
 
+(ert-deftest sbw/org-tech-radar-output-file-default-is-the-literal-path-the-radar-repo-has-always-used ()
+  (should (equal (eval (car (get 'sbw/org-tech-radar-output-file 'standard-value)))
+                 "~/Dev/my-stuff/tech-radar/tech-radar.csv")))
+
+(ert-deftest sbw/org-tech-radar-source-file-default-is-the-org-file-in-the-dropbox-folder ()
+  (should (equal (eval (car (get 'sbw/org-tech-radar-source-file 'standard-value)))
+                 (sbw/dropbox-subfolder "org/current/work/tech-radar.org"))))
+
+(ert-deftest sbw/org-tech-radar-generate-given-customised-files-then-reads-the-source-and-writes-the-output ()
+  (let* ( (sbw/org-tech-radar-source-file "/in.org")
+          (sbw/org-tech-radar-output-file "/out.csv")
+          (writes nil) )
+    (cl-letf ( ((symbol-function 'sbw/org-tech-radar-generate-tech-radar) (lambda (file) (concat "csv-of:" file)))
+               ((symbol-function 'sbw/org-tech-radar--write-file)         (lambda (file content) (push (list file content) writes)))
+               ((symbol-function 'message)                                #'ignore) )
+      (sbw/org-tech-radar-generate))
+    (should (equal writes (list (list "/out.csv" "csv-of:/in.org"))))))
+
 (defun sbw/org-tech-radar-test--call-with-temp-dir (fn)
   (let* ( (dir (make-temp-file "tech-radar-test" t)) )
     (unwind-protect (funcall fn dir)
