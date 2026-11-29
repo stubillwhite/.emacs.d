@@ -234,6 +234,33 @@
           (should (equal opened filename)))
       (delete-directory dir t))))
 
+(defun sbw/org-review-test--summary (filename level)
+  (sbw/ht-create :filename filename :level level))
+
+(ert-deftest sbw/org-review-tasks-per-file-report-given-summaries-then-table-with-bar-scaled-to-the-busiest-file ()
+  (should (equal (sbw/org-review--tasks-per-file-report
+                  (list (sbw/org-review-test--summary "a.org" 2)
+                        (sbw/org-review-test--summary "a.org" 2)
+                        (sbw/org-review-test--summary "b.org" 2)
+                        (sbw/org-review-test--summary "b.org" 2)
+                        (sbw/org-review-test--summary "b.org" 2)
+                        (sbw/org-review-test--summary "b.org" 2)))
+                 (concat "# Tasks per file #\n\n"
+                         "| File | Task count | Bar |\n"
+                         "|-|-|-|\n"
+                         "| a.org | 2 | " (make-string 20 ?█) " |\n"
+                         "| b.org | 4 | " (make-string 40 ?█) " |\n"))))
+
+(ert-deftest sbw/org-review-tasks-per-file-report-given-headings-below-level-two-then-they-are-not-counted ()
+  (should (equal (sbw/org-review--tasks-per-file-report
+                  (list (sbw/org-review-test--summary "a.org" 1)
+                        (sbw/org-review-test--summary "a.org" 2)
+                        (sbw/org-review-test--summary "a.org" 3)))
+                 (concat "# Tasks per file #\n\n"
+                         "| File | Task count | Bar |\n"
+                         "|-|-|-|\n"
+                         "| a.org | 1 | " (make-string 40 ?█) " |\n"))))
+
 (ert-deftest sbw/org-review-build-title-given-description-and-dates-then-sentence-with-iso-dates ()
   (let* ( (start (encode-time 0 0 12 24 9 2025))
           (end   (encode-time 0 0 12 1 10 2025)) )

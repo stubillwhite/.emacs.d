@@ -389,10 +389,8 @@ TITLE, ORG-FILES, START, END and FILENAME are the report attributes."
 ;; Current numbers of tasks
 ;;
 
-(defun sbw/org-review--get-tasks-per-file ()
-  (let* ((org-files (sbw/ht-get sbw/org-config :all-projects))
-         (config    (sbw/ht-create :org-files org-files))
-         (counts    (->> (sbw/org-review--heading-summaries config)
+(defun sbw/org-review--tasks-per-file-report (summaries)
+  (let* ((counts    (->> summaries
                          (-filter (lambda (x) (= (ht-get x :level) 2)))
                          (sbw/collect-by (lambda (y) (sbw/ht-get y :filename)))
                          (sbw/ht-map-vals (lambda (xs) (length xs)))))
@@ -410,6 +408,11 @@ TITLE, ORG-FILES, START, END and FILENAME are the report attributes."
                                 (number-to-string v)
                                 (make-string bar-len ?█))))
                     counts)))))
+
+(defun sbw/org-review--get-tasks-per-file ()
+  (let* ((org-files (sbw/ht-get sbw/org-config :all-projects))
+         (config    (sbw/ht-create :org-files org-files)))
+    (sbw/org-review--tasks-per-file-report (sbw/org-review--heading-summaries config))))
 
 (defun sbw/org-review--write-tasks-per-file (report)
   (sbw/org-review--write-file (s-concat (sbw/org-review--report-dir) "/tasks-per-file.md") report))
