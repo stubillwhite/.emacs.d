@@ -20,6 +20,7 @@
   `(let* ((timer    (plist-get ,state :timer))
           (display  (plist-get ,state :display))
           (end-time (plist-get ,state :end-time)))
+     (ignore timer display end-time)
      ,@body))
 
 (defun sbw/countdown-running? ()
