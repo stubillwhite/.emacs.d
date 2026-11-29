@@ -119,6 +119,8 @@
 
         sbw-org-tech-radar
         sbw-org-tech-radar-test
+        sbw-org-tech-radar-io
+        sbw-org-tech-radar-io-test
 
         sbw-menu
         sbw-countdown

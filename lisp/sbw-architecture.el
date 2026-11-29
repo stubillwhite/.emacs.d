@@ -17,6 +17,7 @@
     (:org-core      sbw-org-utils)
     (:org-domain    sbw-org-config sbw-org-tech-radar)
     (:org-reporting sbw-org-review)
+    (:org-io        sbw-org-tech-radar-io)
     (:ui            sbw-menu)
     (:bindings      sbw-bindings)
     (:startup       sbw-cosmetics sbw-cosmetics-code-style sbw-bootstrap sbw-package-list)

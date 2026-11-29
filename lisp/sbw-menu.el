@@ -11,7 +11,7 @@
 (require 'sbw-utils)
 (require 'sbw-hash-tables)
 (require 'sbw-org-config)
-(require 'sbw-org-tech-radar)
+(require 'sbw-org-tech-radar-io)
 
 (defun sbw/menu-action (key description function)
   "Return a menu action with the specified KEY binding, DESCRIPTION, and FUNCTION to execute."
