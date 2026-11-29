@@ -9,9 +9,7 @@ sbw-bindings.el: First sentence should end with punctuation
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
 sbw-bindings.el: Second line should not have indentation
-sbw-bindings.el: Use keywords rather than deprecated positional arguments to `define-minor-mode'
 sbw-bindings.el: White space found at end of line
-sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function

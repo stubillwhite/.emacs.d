@@ -176,36 +176,6 @@ _q_   Quit
 (bind-key* "S-<f2>" 'hydra-configure-dash/body)
 
 ;; -----------------------------------------------------------------------------
-;; Old system
-;; -----------------------------------------------------------------------------
-
-;; -----------------------------------------------------------------------------
-;; Common
-;; -----------------------------------------------------------------------------
-
-(defgroup sbw-modes nil
-  "My custom modes.")
-
-;; -----------------------------------------------------------------------------
-;; Global key bindings
-;; -----------------------------------------------------------------------------
-
-(defvar sbw-global-mode-map (make-keymap) "Keymap for `sbw-global-mode'.")
-
-(define-minor-mode sbw-global-mode
-  "A minor mode to give my key binding precedence."
-  t nil 'sbw-global-mode-map)
-
-(sbw-global-mode 1)
-
-;; Ensure that bindings are done last
-(defun sbw/keys-mode-has-precedence-after-load (&rest _)
-  "Ensure that my keybindings have precedence."
-  (sbw/ensure-mode-has-precedence 'sbw-global-mode))
-
-(advice-add 'load :after #'sbw/keys-mode-has-precedence-after-load)
-
-;; -----------------------------------------------------------------------------
 ;; Cider mode bindings
 ;; -----------------------------------------------------------------------------
 
@@ -218,7 +188,6 @@ _q_   Quit
 
 (define-minor-mode sbw/cider-minor-mode
   "Custom minor mode for cider."
-  :group   'sbw-modes
   ;:lighter " [sbw-c]"
   :keymap  sbw/cider-minor-mode-keymap
   (if sbw/cider-minor-mode
@@ -247,7 +216,6 @@ _q_   Quit
 
 (define-minor-mode sbw-flyspell-minor-mode
   "Custom minor mode for flyspell."
-  :group   'sbw-modes
   ;:lighter " [sbw-f]"
   :keymap  sbw-flyspell-minor-mode-keymap
   (if sbw-flyspell-minor-mode
@@ -297,7 +265,6 @@ _q_   Quit
 
 (define-minor-mode sbw-org-mode-minor-mode
   "Custom minor mode for `org-mode'."
-  :group   'sbw-modes
   ;:lighter " [sbw-o]"
   :keymap  sbw-org-mode-minor-mode-keymap
   (if sbw-org-mode-minor-mode

@@ -8970,7 +8970,6 @@ mouse-wheel-mode
 override-global-mode
 prettify-symbols-mode
 projectile-mode
-sbw-global-mode
 shell-dirtrack-mode
 show-paren-mode
 show-smartparens-global-mode
