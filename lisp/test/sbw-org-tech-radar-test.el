@@ -103,4 +103,69 @@
                    (sbw/org-tech-radar-test--summary "ADOPT" "A" "b"))
                   :type 'wrong-type-argument)))
 
+(defun sbw/org-tech-radar-test--call-with-temp-dir (fn)
+  (let* ( (dir (make-temp-file "tech-radar-test" t)) )
+    (unwind-protect (funcall fn dir)
+      (delete-directory dir t))))
+
+(defun sbw/org-tech-radar-test--quietly (fn)
+  (cl-letf ( ((symbol-function 'find-file) #'ignore)
+             ((symbol-function 'message)   #'ignore) )
+    (funcall fn)))
+
+;; end to end
+
+(ert-deftest sbw/org-tech-radar-generate-given-percent-in-heading-then-single-percent-in-the-csv-passed-on-to-be-written ()
+  (sbw/org-tech-radar-test--call-with-temp-dir
+   (lambda (dir)
+     (let* ( (source (concat dir "/source.org")) )
+       (f-write-text (concat "#+SEQ_TODO: ADOPT TRIAL\n* radar\n** Engineering\n:PROPERTIES:\n:CATEGORY: Engineering\n:END:\n*** ADOPT 100% done\n") 'utf-8 source)
+       (should (equal (sbw/org-tech-radar-generate-tech-radar source)
+                      "\"100% done\",\"ADOPT\",\"Engineering\",\"false\",\"\"\n"))))))
+
+;; write-file
+
+(ert-deftest sbw/org-tech-radar-write-file-given-content-then-file-is-header-row-then-content ()
+  (sbw/org-tech-radar-test--call-with-temp-dir
+   (lambda (dir)
+     (let* ( (filename (concat dir "/radar.csv")) )
+       (sbw/org-tech-radar-test--quietly
+        (lambda () (sbw/org-tech-radar--write-file filename "a,b\n")))
+       (should (equal (f-read-text filename 'utf-8)
+                      "name,ring,quadrant,isNew,description\na,b\n"))))))
+
+(ert-deftest sbw/org-tech-radar-write-file-given-one-missing-directory-level-then-creates-it ()
+  (sbw/org-tech-radar-test--call-with-temp-dir
+   (lambda (dir)
+     (let* ( (filename (concat dir "/nested/radar.csv")) )
+       (sbw/org-tech-radar-test--quietly
+        (lambda () (sbw/org-tech-radar--write-file filename "x")))
+       (should (f-exists? filename))))))
+
+(ert-deftest sbw/org-tech-radar-write-file-given-two-missing-directory-levels-then-signals-file-missing-because-f-mkdir-makes-one-level ()
+  (sbw/org-tech-radar-test--call-with-temp-dir
+   (lambda (dir)
+     (should-error (sbw/org-tech-radar-test--quietly
+                    (lambda () (sbw/org-tech-radar--write-file (concat dir "/nested/deeper/radar.csv") "x")))
+                   :type 'file-missing))))
+
+;; commit
+
+(defun sbw/org-tech-radar-test--git-calls (modified dir)
+  (let* ( (calls nil) )
+    (cl-letf ( ((symbol-function 'magit-anything-modified-p) (lambda (&rest _) modified))
+               ((symbol-function 'magit-run-git)            (lambda (&rest args) (push (cons default-directory args) calls)))
+               ((symbol-function 'message)                  #'ignore) )
+      (let* ( (default-directory dir) )
+        (sbw/org-tech-radar-commit)))
+    (reverse calls)))
+
+(ert-deftest sbw/org-tech-radar-commit-given-nothing-modified-then-runs-no-git-commands ()
+  (should (null (sbw/org-tech-radar-test--git-calls nil "/tmp/somewhere/"))))
+
+(ert-deftest sbw/org-tech-radar-commit-given-changes-then-commits-then-pushes-in-the-current-directory ()
+  (should (equal (sbw/org-tech-radar-test--git-calls t "/tmp/somewhere/")
+                 (list (list "/tmp/somewhere/" "commit" "-am" "Update tech radar")
+                       (list "/tmp/somewhere/" "push")))))
+
 (provide 'sbw-org-tech-radar-test)
