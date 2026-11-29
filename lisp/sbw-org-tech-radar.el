@@ -43,7 +43,6 @@
           (description (sbw/org-tech-radar--extract-description raw-text :render-markdown render-markdown)))
     (->> (list heading state category is-new description)
          (-map (lambda (s) (s-replace-all `(("\"" . "\"\"")) s)))
-         (-map (lambda (s) (s-replace-all `(("%" . "%%")) s)))
          (s-join "\",\"")
          (s-append "\"")
          (s-prepend "\""))))
@@ -78,9 +77,9 @@
        (s-append "\n")))
 
 (defun sbw/org-tech-radar-generate-tech-radar (filename)
-  (message (sbw/org-tech-radar-summaries->csv
-            (sbw/org-utils-heading-summaries-for-file filename)
-            :render-markdown #'sbw/org-tech-radar--to-markdown)))
+  (sbw/org-tech-radar-summaries->csv
+   (sbw/org-utils-heading-summaries-for-file filename)
+   :render-markdown #'sbw/org-tech-radar--to-markdown))
 
 (defun sbw/org-tech-radar-generate ()
   "Generate the tech radar CSV from the Org source."

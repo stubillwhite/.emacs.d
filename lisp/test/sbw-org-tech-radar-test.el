@@ -55,9 +55,9 @@
   (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "say \"hi\"") :render-markdown #'identity)
                  "\"say \"\"hi\"\"\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
-(ert-deftest sbw/org-tech-radar-to-csv-given-percent-in-any-field-then-doubled-because-the-csv-passes-through-message ()
+(ert-deftest sbw/org-tech-radar-to-csv-given-percent-in-any-field-then-left-as-is ()
   (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "100%") :render-markdown #'identity)
-                 "\"100%%\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
+                 "\"100%\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-comma-in-heading-then-kept-inside-the-quotes ()
   (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "a,b") :render-markdown #'identity)
