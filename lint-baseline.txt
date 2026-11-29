@@ -20,7 +20,6 @@ sbw-bindings.el: the function ‘sbw/mc-mark-next-like-this-then-cycle-forward�
 sbw-bindings.el: the function ‘sbw/mc-mark-previous-like-this-then-cycle-backward’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/mc-skip-to-next-like-this-then-cycle-forward’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/mc-skip-to-previous-like-this-then-cycle-backward’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/menu-display’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.

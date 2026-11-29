@@ -21,6 +21,7 @@
 (declare-function mc/unmark-next-like-this "mc-mark-more")
 (declare-function mc/unmark-previous-like-this "mc-mark-more")
 (declare-function powerline-reset "powerline")
+(declare-function sbw/menu-display "sbw-menu")
 
 ;; TODO: This all needs reviewing and tweaking
 
