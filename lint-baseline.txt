@@ -17,7 +17,6 @@ sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specif
 sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-focus-change-function
 sbw-org-config.el: the function ‘helm-build-sync-source’ is not known to be defined.
 sbw-org-config.el: the function ‘sbw/org-get-property’ is not known to be defined.
-sbw-org-review.el: ‘next-line’ is for interactive use only; use ‘forward-line’ instead.
 sbw-time.el: the function ‘-retain-fields’ is not known to be defined.
 sbw-time.el: the function ‘compose’ is not known to be defined.
 sbw-time.el: the function ‘decompose’ is not known to be defined.

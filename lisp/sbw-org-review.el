@@ -422,7 +422,7 @@ TITLE, ORG-FILES, START, END and FILENAME are the report attributes."
   (interactive)
   (sbw/org-review--write-tasks-per-file (sbw/org-review--get-tasks-per-file))
   (goto-char 0)
-  (next-line 2)
+  (forward-line 2)
   (org-table-align))
 
 (provide 'sbw-org-review)

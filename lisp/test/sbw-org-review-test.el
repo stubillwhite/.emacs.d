@@ -261,6 +261,17 @@
                          "|-|-|-|\n"
                          "| a.org | 1 | " (make-string 40 ?█) " |\n"))))
 
+(ert-deftest sbw/org-review-tasks-per-file-given-report-written-then-point-at-the-table-and-the-table-aligned ()
+  (with-temp-buffer
+    (org-mode)
+    (cl-letf ( ((symbol-function 'sbw/org-review--get-tasks-per-file) (lambda () "report"))
+               ((symbol-function 'sbw/org-review--write-tasks-per-file)
+                (lambda (_) (insert "# Title #\n\n| File | Count |\n|-|-|\n| a.org | 10 |\n"))) )
+      (sbw/org-review-tasks-per-file)
+      (should (equal (line-number-at-pos) 3))
+      (should (equal (buffer-substring (point) (point-max))
+                     "| File  | Count |\n|-------+-------|\n| a.org |    10 |\n")))))
+
 (ert-deftest sbw/org-review-build-title-given-description-and-dates-then-sentence-with-iso-dates ()
   (let* ( (start (encode-time 0 0 12 24 9 2025))
           (end   (encode-time 0 0 12 1 10 2025)) )
