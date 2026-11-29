@@ -21,7 +21,16 @@
 (declare-function mc/unmark-next-like-this "mc-mark-more")
 (declare-function mc/unmark-previous-like-this "mc-mark-more")
 (declare-function powerline-reset "powerline")
+(declare-function sbw/cider-refresh-repl "sbw-configure-cider")
+(declare-function sbw/cider-reset-repl "sbw-configure-cider")
+(declare-function sbw/flyspell-goto-previous-error "sbw-configure-flyspell")
 (declare-function sbw/menu-display "sbw-menu")
+(declare-function sbw/mc-mark-next-like-this-then-cycle-forward "sbw-configure-multiple-cursors")
+(declare-function sbw/mc-mark-previous-like-this-then-cycle-backward "sbw-configure-multiple-cursors")
+(declare-function sbw/mc-skip-to-next-like-this-then-cycle-forward "sbw-configure-multiple-cursors")
+(declare-function sbw/mc-skip-to-previous-like-this-then-cycle-backward "sbw-configure-multiple-cursors")
+(declare-function sbw/org-mode-reformat "sbw-configure-org")
+(declare-function sbw/org-sort-subtree "sbw-configure-org")
 
 ;; TODO: This all needs reviewing and tweaking
 

@@ -13,15 +13,6 @@ sbw-bindings.el: Use keywords rather than deprecated positional arguments to `de
 sbw-bindings.el: White space found at end of line
 sbw-bindings.el: defgroup for ‘sbw-modes’ fails to specify containing group
 sbw-bindings.el: reference to free variable ‘sbw/menu-common-commands’
-sbw-bindings.el: the function ‘sbw/cider-refresh-repl’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/cider-reset-repl’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/flyspell-goto-previous-error’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/mc-mark-next-like-this-then-cycle-forward’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/mc-mark-previous-like-this-then-cycle-backward’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/mc-skip-to-next-like-this-then-cycle-forward’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/mc-skip-to-previous-like-this-then-cycle-backward’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/org-mode-reformat’ is not known to be defined.
-sbw-bindings.el: the function ‘sbw/org-sort-subtree’ is not known to be defined.
 sbw-bindings.el: the function ‘sbw/right-align-tags’ is not known to be defined.
 sbw-bootstrap.el: defcustom for ‘sbw/bootstrap--buffer-name’ fails to specify containing group
 sbw-cosmetics.el: assignment to free variable ‘bookmark-set-fringe-mark’
