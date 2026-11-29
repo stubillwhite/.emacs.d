@@ -72,13 +72,14 @@
      ((and (= a-state-idx b-state-idx) (string< a-category b-category)) t)
      ((and (= a-state-idx b-state-idx) (string= a-category b-category) (string< a-heading b-heading)) t))))
 
+(defun sbw/org-tech-radar--csv-document (content)
+  (concat (s-join "," '("name" "ring" "quadrant" "isNew" "description")) "\n" content))
+
 (defun sbw/org-tech-radar--write-file (filename content)
   (let* ((revert-without-query (list filename)))
     (f-mkdir (f-dirname filename))
     (with-temp-file filename
-      (insert (s-join "," '("name" "ring" "quadrant" "isNew" "description")))
-      (insert "\n")
-      (insert content))
+      (insert (sbw/org-tech-radar--csv-document content)))
     (message (format "Created '%s'" filename))
     (find-file filename)
     nil))
@@ -107,10 +108,11 @@
 (defun sbw/org-tech-radar-commit ()
   "Commit and push the tech radar if it has changed."
   (interactive)
-  (when (magit-anything-modified-p)
-    (message "Tech radar has changed; committing and pushing changes")
-    (magit-run-git "commit" "-am" "Update tech radar")
-    (magit-run-git "push")))
+  (let* ((default-directory (file-name-directory (expand-file-name sbw/org-tech-radar-output-file))))
+    (when (magit-anything-modified-p)
+      (message "Tech radar has changed; committing and pushing changes")
+      (magit-run-git "commit" "-am" "Update tech radar")
+      (magit-run-git "push"))))
 
 (defun sbw/org-tech-radar-open ()
   "Open the published tech radar in the browser."

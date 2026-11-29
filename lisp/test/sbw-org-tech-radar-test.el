@@ -213,9 +213,23 @@
 (ert-deftest sbw/org-tech-radar-commit-given-nothing-modified-then-runs-no-git-commands ()
   (should (null (sbw/org-tech-radar-test--git-calls nil "/tmp/somewhere/"))))
 
-(ert-deftest sbw/org-tech-radar-commit-given-changes-then-commits-then-pushes-in-the-current-directory ()
-  (should (equal (sbw/org-tech-radar-test--git-calls t "/tmp/somewhere/")
-                 (list (list "/tmp/somewhere/" "commit" "-am" "Update tech radar")
-                       (list "/tmp/somewhere/" "push")))))
+(ert-deftest sbw/org-tech-radar-commit-given-changes-then-commits-then-pushes-in-the-output-files-directory-whatever-the-current-one ()
+  (let* ( (sbw/org-tech-radar-output-file "/tmp/radar-repo/radar.csv") )
+    (should (equal (sbw/org-tech-radar-test--git-calls t "/tmp/somewhere-else/")
+                   (list (list "/tmp/radar-repo/" "commit" "-am" "Update tech radar")
+                         (list "/tmp/radar-repo/" "push"))))))
+
+(ert-deftest sbw/org-tech-radar-commit-given-nothing-modified-then-asks-magit-in-the-output-files-directory ()
+  (let* ( (sbw/org-tech-radar-output-file "/tmp/radar-repo/radar.csv")
+          (asked-in nil) )
+    (cl-letf ( ((symbol-function 'magit-anything-modified-p) (lambda (&rest _) (setq asked-in default-directory) nil))
+               ((symbol-function 'message) #'ignore) )
+      (let* ( (default-directory "/tmp/somewhere-else/") )
+        (sbw/org-tech-radar-commit)))
+    (should (equal asked-in "/tmp/radar-repo/"))))
+
+(ert-deftest sbw/org-tech-radar-csv-document-given-content-then-header-row-then-content ()
+  (should (equal (sbw/org-tech-radar--csv-document "a,b\n")
+                 "name,ring,quadrant,isNew,description\na,b\n")))
 
 (provide 'sbw-org-tech-radar-test)
