@@ -5,6 +5,7 @@
 ;;; Code:
 
 
+(require 'cl-lib)
 (require 'magit)
 (require 'markdown-mode)
 (require 'org)
@@ -27,19 +28,19 @@
              (-map 's-trim)
              (s-join " "))))))
 
-(defun sbw/org-tech-radar--extract-description (raw-text)
+(cl-defun sbw/org-tech-radar--extract-description (raw-text &key render-markdown)
   (->> raw-text
        (s-split "\n")
        (-drop-while (lambda (x) (not (s-match "#\\+begin_src markdown" x))))
        (-drop 1)
        (-take-while (lambda (x) (not (s-match "#\\+end_src" x))))
        (s-join "\n")
-       (sbw/org-tech-radar--to-markdown)))
+       (funcall render-markdown)))
 
-(defun sbw/org-tech-radar--to-csv (org-heading)
+(cl-defun sbw/org-tech-radar--to-csv (org-heading &key render-markdown)
   (-let* (((&hash :category category :state state :heading heading :raw-text raw-text) org-heading)
           (is-new      "false")
-          (description (sbw/org-tech-radar--extract-description raw-text)))
+          (description (sbw/org-tech-radar--extract-description raw-text :render-markdown render-markdown)))
     (->> (list heading state category is-new description)
          (-map (lambda (s) (s-replace-all `(("\"" . "\"\"")) s)))
          (-map (lambda (s) (s-replace-all `(("%" . "%%")) s)))
@@ -68,14 +69,18 @@
     (find-file filename)
     nil))
 
-(defun sbw/org-tech-radar-generate-tech-radar (filename)
-  (->> (sbw/org-utils-heading-summaries-for-file filename)
+(cl-defun sbw/org-tech-radar-summaries->csv (summaries &key render-markdown)
+  (->> summaries
        (-filter (lambda (x) (sbw/ht-get x :state)))
        (-sort 'sbw/org-tech-radar--summary-comparator)
-       (-map 'sbw/org-tech-radar--to-csv)
+       (-map (lambda (x) (sbw/org-tech-radar--to-csv x :render-markdown render-markdown)))
        (s-join "\n")
-       (s-append "\n")
-       (message)))
+       (s-append "\n")))
+
+(defun sbw/org-tech-radar-generate-tech-radar (filename)
+  (message (sbw/org-tech-radar-summaries->csv
+            (sbw/org-utils-heading-summaries-for-file filename)
+            :render-markdown #'sbw/org-tech-radar--to-markdown)))
 
 (defun sbw/org-tech-radar-generate ()
   "Generate the tech radar CSV from the Org source."

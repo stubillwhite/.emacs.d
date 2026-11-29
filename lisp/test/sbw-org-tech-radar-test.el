@@ -25,19 +25,21 @@
 
 (ert-deftest sbw/org-tech-radar-extract-description-given-markdown-src-block-then-only-the-block-contents-rendered ()
   (should (equal (sbw/org-tech-radar--extract-description
-                  "before\n#+begin_src markdown\nhello\n#+end_src\nafter")
-                 "<p>hello</p>")))
+                  "before\n#+begin_src markdown\nhello\n#+end_src\nafter"
+                  :render-markdown #'identity)
+                 "hello")))
 
 (ert-deftest sbw/org-tech-radar-extract-description-given-no-src-block-then-empty-string ()
-  (should (equal (sbw/org-tech-radar--extract-description "just some notes") "")))
+  (should (equal (sbw/org-tech-radar--extract-description "just some notes" :render-markdown #'identity) "")))
 
 (ert-deftest sbw/org-tech-radar-extract-description-given-unterminated-block-then-takes-everything-after-the-start ()
-  (should (equal (sbw/org-tech-radar--extract-description "#+begin_src markdown\nhello") "<p>hello</p>")))
+  (should (equal (sbw/org-tech-radar--extract-description "#+begin_src markdown\nhello" :render-markdown #'identity) "hello")))
 
 (ert-deftest sbw/org-tech-radar-extract-description-given-several-blocks-then-only-the-first-is-used ()
   (should (equal (sbw/org-tech-radar--extract-description
-                  "#+begin_src markdown\nfirst\n#+end_src\n#+begin_src markdown\nsecond\n#+end_src")
-                 "<p>first</p>")))
+                  "#+begin_src markdown\nfirst\n#+end_src\n#+begin_src markdown\nsecond\n#+end_src"
+                  :render-markdown #'identity)
+                 "first")))
 
 ;; to-csv
 
@@ -46,25 +48,26 @@
          (append (list :category "Engineering" :state "ADOPT" :heading "engineering-adopt" :raw-text "") overrides)))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-heading-then-name-ring-quadrant-isnew-description-all-quoted ()
-  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading))
+  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading) :render-markdown #'identity)
                  "\"engineering-adopt\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-double-quote-in-any-field-then-doubled ()
-  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "say \"hi\""))
+  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "say \"hi\"") :render-markdown #'identity)
                  "\"say \"\"hi\"\"\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-percent-in-any-field-then-doubled-because-the-csv-passes-through-message ()
-  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "100%"))
+  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "100%") :render-markdown #'identity)
                  "\"100%%\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-comma-in-heading-then-kept-inside-the-quotes ()
-  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "a,b"))
+  (should (equal (sbw/org-tech-radar--to-csv (sbw/org-tech-radar-test--heading :heading "a,b") :render-markdown #'identity)
                  "\"a,b\",\"ADOPT\",\"Engineering\",\"false\",\"\"")))
 
 (ert-deftest sbw/org-tech-radar-to-csv-given-description-block-then-includes-rendered-description ()
   (should (equal (sbw/org-tech-radar--to-csv
-                  (sbw/org-tech-radar-test--heading :raw-text "#+begin_src markdown\nhello\n#+end_src"))
-                 "\"engineering-adopt\",\"ADOPT\",\"Engineering\",\"false\",\"<p>hello</p>\"")))
+                  (sbw/org-tech-radar-test--heading :raw-text "#+begin_src markdown\nhello\n#+end_src")
+                  :render-markdown #'identity)
+                 "\"engineering-adopt\",\"ADOPT\",\"Engineering\",\"false\",\"hello\"")))
 
 ;; summary-comparator
 
@@ -102,6 +105,35 @@
                    (sbw/org-tech-radar-test--summary "BOGUS" "A" "a")
                    (sbw/org-tech-radar-test--summary "ADOPT" "A" "b"))
                   :type 'wrong-type-argument)))
+
+(defun sbw/org-tech-radar-test--shout (text)
+  (concat "<" (s-trim text) ">"))
+
+(ert-deftest sbw/org-tech-radar-summaries->csv-given-fake-renderer-then-description-is-whatever-the-renderer-returns ()
+  (let* ( (org-todo-keywords-1 (list "ADOPT" "TRIAL")) )
+    (should (equal (sbw/org-tech-radar-summaries->csv
+                    (list (sbw/org-tech-radar-test--heading :raw-text "#+begin_src markdown\nhello\n#+end_src"))
+                    :render-markdown #'sbw/org-tech-radar-test--shout)
+                   "\"engineering-adopt\",\"ADOPT\",\"Engineering\",\"false\",\"<hello>\"\n"))))
+
+(ert-deftest sbw/org-tech-radar-summaries->csv-given-headings-without-a-state-then-they-are-left-out ()
+  (let* ( (org-todo-keywords-1 (list "ADOPT")) )
+    (should (equal (sbw/org-tech-radar-summaries->csv
+                    (list (sbw/org-tech-radar-test--heading :state nil :heading "just-a-heading")
+                          (sbw/org-tech-radar-test--heading :heading "kept"))
+                    :render-markdown #'sbw/org-tech-radar-test--shout)
+                   "\"kept\",\"ADOPT\",\"Engineering\",\"false\",\"<>\"\n"))))
+
+(ert-deftest sbw/org-tech-radar-summaries->csv-given-unordered-headings-then-sorted-by-state-then-category-then-heading ()
+  (let* ( (org-todo-keywords-1 (list "ADOPT" "TRIAL")) )
+    (should (equal (sbw/org-tech-radar-summaries->csv
+                    (list (sbw/org-tech-radar-test--heading :state "TRIAL" :heading "t")
+                          (sbw/org-tech-radar-test--heading :heading "b")
+                          (sbw/org-tech-radar-test--heading :heading "a"))
+                    :render-markdown #'sbw/org-tech-radar-test--shout)
+                   (concat "\"a\",\"ADOPT\",\"Engineering\",\"false\",\"<>\"\n"
+                           "\"b\",\"ADOPT\",\"Engineering\",\"false\",\"<>\"\n"
+                           "\"t\",\"TRIAL\",\"Engineering\",\"false\",\"<>\"\n")))))
 
 (defun sbw/org-tech-radar-test--call-with-temp-dir (fn)
   (let* ( (dir (make-temp-file "tech-radar-test" t)) )
