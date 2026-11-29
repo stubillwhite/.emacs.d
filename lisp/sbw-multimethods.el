@@ -4,6 +4,8 @@
 
 ;;; Code:
 
+(defvar *sbw/mm--registry*)
+
 (defun sbw/mm--create-hash-table ()
   (make-hash-table :test 'equal)  )
 

@@ -7,6 +7,8 @@
 (require 'sbw-utils)
 (require 'hydra)
 
+(defvar sbw/menu-common-commands)
+
 (declare-function flyspell-goto-next-error "flyspell")
 (declare-function helm-dash-activate-docset "helm-dash")
 (declare-function helm-dash-deactivate-docset "helm-dash")

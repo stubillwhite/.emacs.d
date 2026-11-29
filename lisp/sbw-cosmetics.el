@@ -6,6 +6,15 @@
 
 (require 'sbw-common-config)
 
+(defvar bookmark-set-fringe-mark)
+(defvar cua-auto-tabify-rectangles)
+(defvar cua-keep-region-after-copy)
+(defvar ediff-highlight-all-diffs)
+(defvar ediff-split-window-function)
+(defvar ediff-temp-file-prefix)
+(defvar ediff-window-setup-function)
+(defvar sbw/cosmetics--saved-window-config)
+
 ;; Color theme, don't warn about executing code
 (load-theme 'sbw-dark-muted t)
 
