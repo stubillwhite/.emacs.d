@@ -11,8 +11,8 @@
   "Return all the points of the headings in the current `org-mode' buffer."
   (let ((points nil))
     (save-excursion
-      (show-all)
-      (end-of-buffer)
+      (outline-show-all)
+      (goto-char (point-max))
       (setq points
             (-unfold
              (lambda (x) (when (outline-previous-heading) (cons (point) x)))
@@ -23,7 +23,7 @@
 (defun sbw/org-utils--replace-urls-with-descriptions (s)
   "Replace `org-mode' bracket links in S with their descriptions."
   (let ((str s))
-    (while (string-match org-bracket-link-regexp str)
+    (while (string-match org-link-bracket-re str)
       (let* ((full-match (match-string 0 str))
              (replacement (org-link-display-format full-match)))
         (setq str (replace-match replacement nil t str))))
