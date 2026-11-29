@@ -45,9 +45,6 @@ sbw-misc.el: ‘focus-out-hook’ is an obsolete variable (as of 27.1); after-fo
 sbw-multimethods.el: assignment to free variable ‘*sbw/mm--registry*’
 sbw-org-config.el: Use ‘with-current-buffer’ rather than save-excursion+set-buffer
 sbw-org-config.el: the function ‘helm-build-sync-source’ is not known to be defined.
-sbw-org-config.el: the function ‘helm-marked-candidates’ is not known to be defined.
-sbw-org-config.el: the function ‘helm’ is not known to be defined.
-sbw-org-config.el: the function ‘org-agenda-skip-entry-if’ is not known to be defined.
 sbw-org-config.el: the function ‘sbw/org-get-property’ is not known to be defined.
 sbw-org-config.el: ‘seq-contains’ is an obsolete function (as of 27.1); use ‘seq-contains-p’ instead.
 sbw-org-review.el: ‘next-line’ is for interactive use only; use ‘forward-line’ instead.

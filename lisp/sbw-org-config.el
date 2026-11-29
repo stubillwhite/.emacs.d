@@ -11,6 +11,10 @@
 
 (defvar org-refile-targets)
 
+(declare-function helm "helm-core")
+(declare-function helm-marked-candidates "helm-core")
+(declare-function org-agenda-skip-entry-if "org-agenda")
+
 ;; Functions for managing files within my org-mode file structure, which is of the form:
 ;;
 ;;     org-directory
