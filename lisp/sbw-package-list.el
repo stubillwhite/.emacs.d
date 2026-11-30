@@ -129,6 +129,8 @@
         sbw-time
         sbw-time-test
 
+        sbw-bootstrap-test
+
         sbw-lint
         sbw-lint-test
 
