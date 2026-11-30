@@ -6,9 +6,10 @@
 
 (defun sbw/truncate-string (s n)
   "Return S truncated to N characters with ellipsis if truncation occurred."
-  (if (> (length s) n)
-    (concat (substring s 0 (- n 1)) "\u2026")
-    s))
+  (cond
+    ((<= (length s) n) s)
+    ((<= n 0)          "")
+    (t                 (concat (substring s 0 (- n 1)) "\u2026"))))
 
 (defun sbw/open-and-switch-to-window (buf)
   "Open buffer BUF if it is not currently open and switch focus to it."

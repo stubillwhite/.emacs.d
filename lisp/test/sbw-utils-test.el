@@ -4,8 +4,14 @@
 
 ;; sbw/truncate-string
 
-(ert-deftest sbw/truncate-string-given-zero-width-then-drops-only-last-char-and-adds-ellipsis ()
-  (should (equal (sbw/truncate-string "abc" 0) (concat "ab" "…"))))
+(ert-deftest sbw/truncate-string-given-zero-width-then-returns-empty-string-so-result-never-exceeds-width ()
+  (should (equal (sbw/truncate-string "abc" 0) "")))
+
+(ert-deftest sbw/truncate-string-given-negative-width-then-returns-empty-string ()
+  (should (equal (sbw/truncate-string "abc" -3) "")))
+
+(ert-deftest sbw/truncate-string-given-width-one-then-returns-just-the-ellipsis ()
+  (should (equal (sbw/truncate-string "abc" 1) "\u2026")))
 
 (ert-deftest sbw/truncate-string-given-empty-string-then-returns-empty-string ()
   (should (equal (sbw/truncate-string "" 0) "")))
