@@ -189,9 +189,7 @@ _q_   Quit
 (define-minor-mode sbw/cider-minor-mode
   "Custom minor mode for cider."
   ;:lighter " [sbw-c]"
-  :keymap  sbw/cider-minor-mode-keymap
-  (if sbw/cider-minor-mode
-    (sbw/ensure-mode-has-precedence 'sbw/cider-minor-mode-keymap)))
+  :keymap  sbw/cider-minor-mode-keymap)
 
 (dolist (hook '(cider-mode-hook))
       (add-hook hook #'sbw/cider-minor-mode))
@@ -217,9 +215,7 @@ _q_   Quit
 (define-minor-mode sbw-flyspell-minor-mode
   "Custom minor mode for flyspell."
   ;:lighter " [sbw-f]"
-  :keymap  sbw-flyspell-minor-mode-keymap
-  (if sbw-flyspell-minor-mode
-    (sbw/ensure-mode-has-precedence 'sbw-flyspell-minor-mode-keymap)))
+  :keymap  sbw-flyspell-minor-mode-keymap)
 
 ;; TODO: There is duplication here between sbw-setup-flyspell and the key
 ;; bindings. Join them up.
@@ -266,9 +262,7 @@ _q_   Quit
 (define-minor-mode sbw-org-mode-minor-mode
   "Custom minor mode for `org-mode'."
   ;:lighter " [sbw-o]"
-  :keymap  sbw-org-mode-minor-mode-keymap
-  (if sbw-org-mode-minor-mode
-    (sbw/ensure-mode-has-precedence 'sbw-org-mode-minor-mode-keymap)))
+  :keymap  sbw-org-mode-minor-mode-keymap)
 
 (add-hook 'org-mode-hook #'sbw-org-mode-minor-mode)
 

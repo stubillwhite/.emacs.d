@@ -4,22 +4,6 @@
 
 ;;; Code:
 
-(defun sbw/assq-ensure-is-first (key alist)
-  "Mutates associative ALIST so that the value for KEY is first."
-  (let ((entry (assq key alist)))
-    (setq alist (assq-delete-all key alist))
-    (cons entry alist)))
-
-(defun sbw/assq-ensure-is-last (key alist)
-  "Mutates associative ALIST so that the value for KEY is last."
-  (let ((entry (assq key alist)))
-    (setq alist (assq-delete-all key alist))
-    (append alist (list entry))))
-
-(defun sbw/ensure-mode-has-precedence (mode)
-  "Ensure that MODE has precedence over other modes."
-  (sbw/assq-ensure-is-first mode minor-mode-map-alist))
-
 (defun sbw/truncate-string (s n)
   "Return S truncated to N characters with ellipsis if truncation occurred."
   (if (> (length s) n)
