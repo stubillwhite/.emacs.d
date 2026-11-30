@@ -99,7 +99,11 @@ Phase 4 checkpoint 2 (tag `refactor-phase-4-checkpoint-2`)
 - Not done, needs a decision: org-config agenda macros, bindings/misc UI glue, `focus-out-hook`, and the pinned bugs above. Not exercised against real data: `sbw/org-tech-radar-regenerate-and-open` (stubs and temp dirs only).
 
 Phase 5, bootstrap
-- [ ] Replace `eval` forms and the cider special case in `sbw-bootstrap.el`; update straight bootstrap snippet; use built-in `use-package`; keep `straight/versions` pinned; headless smoke test of `init.el`
+- [x] Characterization tests for `sbw-bootstrap` (10 tests, effects stubbed with `cl-letf`)
+- [x] `eval` forms replaced by direct calls (`straight-use-package` now declared)
+- [x] Cider special case and `sbw/bootstrap--alternate-installation-flow` removed. Deliberate snapshot change, manually verified (jack-in, REPL, bindings): `cider-repl-mode-hook` is now `sbw/hide-dos-eol company-mode smartparens-strict-mode` (smartparens last), and the `\.boot\'` `auto-mode-alist` entry moved position.
+- Decided NOT to do: update the straight bootstrap snippet (no behaviour changes wanted), swap to built-in `use-package` (every config file uses it; load-order risk), fix the two unpinned-install errors (Org 10, which-key vs helm-descbinds).
+- Headless smoke test of `init.el` is already covered by `make snapshot-check` in `make verify`.
 
 ## Survey findings (for reference)
 

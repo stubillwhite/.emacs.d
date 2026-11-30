@@ -85,20 +85,20 @@
     (should (equal (sbw-bootstrap-test--events)
                    '((:install alpha) (:install beta) (:configure alpha) (:require beta))))))
 
-(ert-deftest sbw/bootstrap-packages-given-cider-with-config-file-then-its-config-loads-before-the-later-packages-are-installed-and-not-again ()
+(ert-deftest sbw/bootstrap-packages-given-cider-with-config-file-then-it-is-installed-and-configured-like-any-other-package ()
   (sbw-bootstrap-test--with-fixture '(cider)
     (sbw/bootstrap-packages (list (sbw-bootstrap-test--package 'alpha)
                                   (sbw-bootstrap-test--package 'cider)
                                   (sbw-bootstrap-test--package 'beta)))
     (should (equal (sbw-bootstrap-test--events)
-                   '((:install alpha) (:configure cider) (:install beta) (:require alpha) (:require beta))))))
+                   '((:install alpha) (:install cider) (:install beta) (:require alpha) (:configure cider) (:require beta))))))
 
-(ert-deftest sbw/bootstrap-packages-given-cider-without-config-file-then-installs-and-requires-it-in-the-install-pass ()
+(ert-deftest sbw/bootstrap-packages-given-cider-without-config-file-then-it-is-installed-then-required-like-any-other-package ()
   (sbw-bootstrap-test--with-fixture nil
     (sbw/bootstrap-packages (list (sbw-bootstrap-test--package 'cider)
                                   (sbw-bootstrap-test--package 'alpha)))
     (should (equal (sbw-bootstrap-test--events)
-                   '((:install cider) (:require cider) (:install alpha) (:require alpha))))))
+                   '((:install cider) (:install alpha) (:require cider) (:require alpha))))))
 
 (ert-deftest sbw/bootstrap-packages-given-config-only-package-then-configures-it-without-installing ()
   (sbw-bootstrap-test--with-fixture '(alpha)

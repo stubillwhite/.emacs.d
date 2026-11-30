@@ -8572,7 +8572,7 @@ calendar-mode-hook: org--setup-calendar-bindings
 change-major-mode-hook: show-smartparens-global-mode-cmhh smartparens-global-mode-cmhh yas-global-mode-cmhh global-company-mode-cmhh global-dash-fontify-mode-cmhh global-prettify-symbols-mode-cmhh global-eldoc-mode-cmhh
 cider-connected-hook: cljr--init-middleware cider--maybe-inspire-on-connect
 cider-mode-hook: sbw/cider-minor-mode turn-on-eldoc-mode company-mode
-cider-repl-mode-hook: smartparens-strict-mode sbw/hide-dos-eol company-mode
+cider-repl-mode-hook: sbw/hide-dos-eol company-mode smartparens-strict-mode
 cider-repl-preoutput-hook: ansi-color-apply cider-repl-highlight-current-project cider-repl-highlight-spec-keywords cider-repl-add-locref-help-echo
 clojure-mode-hook: <anonymous> clj-refactor-mode <anonymous> clojure--check-wrong-major-mode smartparens-strict-mode
 company-mode-hook: company-mode-set-explicitly
@@ -8985,9 +8985,9 @@ yas-minor-mode
 == auto-mode-alist ==
 \.db2\' -> sql-mode
 \.yml\' -> yaml-mode
+\.boot\' -> clojure-mode
 \.\(e?ya?\|ra\)ml\' -> yaml-mode
 \.\(?:md\|markdown\|mkd\|mdown\|mkdn\|mdwn\)\' -> markdown-mode
-\.boot\' -> clojure-mode
 \(?:build\|profile\)\.boot\' -> clojure-mode
 \.cljs\' -> clojurescript-mode
 \.cljc\' -> clojurec-mode
