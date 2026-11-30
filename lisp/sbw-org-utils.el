@@ -96,5 +96,37 @@
   (set-buffer (find-file-noselect fnam))
   (-map 'sbw/org-utils-heading-summary-at-point (sbw/org-utils-heading-points-for-current-buffer)))
 
+(declare-function org-agenda-check-no-diary "org-agenda")
+(declare-function org-agenda-error "org-agenda")
+(defvar org-agenda-undo-list)
+(defvar org-agenda-allow-remote-undo)
+
+(defun sbw/org-agenda-apply-to-headline (f)
+  "Apply F to the current headline in an agenda buffer."
+  ;; Based on org-agenda-set-property
+  (org-agenda-check-no-diary)
+  (let* ((ret-val  nil)
+         (hdmarker (or (org-get-at-bol 'org-hd-marker)
+                       (org-agenda-error)))
+         (buffer (marker-buffer hdmarker))
+         (pos (marker-position hdmarker))
+         (inhibit-read-only t))
+    (org-with-remote-undo buffer
+      (setq ret-val
+            (with-current-buffer buffer
+              (widen)
+              (goto-char pos)
+              (org-fold-show-context 'agenda)
+              (funcall f))))
+    ret-val))
+
+(defun sbw/org-get-property (prop)
+  "Return the value of property PROP on the current headline.
+Works whether or not the agenda is active."
+  (interactive)
+  (if (eq major-mode 'org-agenda-mode)
+      (sbw/org-agenda-apply-to-headline (lambda () (org-entry-get (point) prop)))
+    (org-entry-get (point) prop)))
+
 (provide 'sbw-org-utils)
 ;;; sbw-org-utils.el ends here

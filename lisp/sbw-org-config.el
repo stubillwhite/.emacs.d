@@ -8,6 +8,7 @@
 (require 's)
 (require 'f)
 (require 'dash)
+(require 'sbw-org-utils)
 
 (defvar org-refile-targets)
 

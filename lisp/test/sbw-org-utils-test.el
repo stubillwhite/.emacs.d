@@ -1,4 +1,5 @@
 ;; -*- lexical-binding: t; -*-
+(require 'cl-lib)
 (require 'sbw-org-utils)
 
 (let* ( (start    (days-to-time 0))
@@ -70,5 +71,38 @@
   "sbw/org-utils--replace-urls-with-descriptions given link with backslash literals in description then retains backslashes"
   (should (equal "pretext link \\\\ description"
                  (sbw/org-utils--replace-urls-with-descriptions "pretext [[https://another/url][link \\\\ description]]"))))
+
+;; sbw/org-get-property
+
+(defmacro sbw-org-utils-test--with-org-buffer (content &rest body)
+  (declare (indent 1))
+  `(with-temp-buffer
+     (org-mode)
+     (insert ,content)
+     (goto-char (point-min))
+     ,@body))
+
+(ert-deftest sbw/org-get-property-given-org-buffer-then-returns-the-property-of-the-heading-at-point ()
+  (sbw-org-utils-test--with-org-buffer "* Heading\n:PROPERTIES:\n:FLAGS: domain\n:END:\n"
+    (should (equal (sbw/org-get-property "FLAGS") "domain"))))
+
+(ert-deftest sbw/org-get-property-given-missing-property-then-nil ()
+  (sbw-org-utils-test--with-org-buffer "* Heading\n"
+    (should (null (sbw/org-get-property "FLAGS")))))
+
+(ert-deftest sbw/org-get-property-given-agenda-buffer-then-reads-the-property-of-the-headline-the-agenda-line-points-at ()
+  (let* ( (headline-buffer (generate-new-buffer " headline")) )
+    (unwind-protect
+        (progn
+          (with-current-buffer headline-buffer
+            (org-mode)
+            (insert "* Heading\n:PROPERTIES:\n:FLAGS: management\n:END:\n")
+            (goto-char (point-min)))
+          (with-temp-buffer
+            (let* ( (major-mode 'org-agenda-mode) )
+              (cl-letf ( ((symbol-function 'sbw/org-agenda-apply-to-headline)
+                          (lambda (f) (with-current-buffer headline-buffer (funcall f)))) )
+                (should (equal (sbw/org-get-property "FLAGS") "management"))))))
+      (kill-buffer headline-buffer))))
 
 (provide 'sbw-org-utils-test)
