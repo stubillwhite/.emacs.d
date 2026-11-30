@@ -21,22 +21,6 @@
         (switch-to-buffer-other-window (buffer-name))
         (switch-to-buffer buf)))))
 
-(defun sbw/pprint-as-json (x)
-  "Pretty-print object X as JSON in a temporary window."
-  (let* ((tmp-buf-name "*sbw/pprint-as-json*"))
-    (sbw/open-and-switch-to-window tmp-buf-name)
-    (with-output-to-temp-buffer tmp-buf-name
-      (->> (json-encode x)
-           (replace-regexp-in-string "\\\\\"" "\"")
-           (s-chop-prefix "\"")
-           (s-chop-suffix "\"")
-           (insert))
-      (json-pretty-print-buffer))
-    (json-mode)
-    (use-local-map (copy-keymap json-mode-map))
-    (local-set-key "q" 'delete-window)
-    (message "Press 'q' to quit")))
-
 (defun sbw/current-script-dir ()
   "Return the directory containing the script invoking this function."
   (if load-file-name (file-name-directory load-file-name) default-directory))
