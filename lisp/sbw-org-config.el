@@ -329,10 +329,6 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
 (add-to-list 'org-agenda-custom-commands '("cm" . "Management"))
 (add-to-list 'org-agenda-custom-commands (sbw/org-config-prioritised-tasks "cmt" "Management tasks" (sbw/org-config-projects-with-flag "management")))
 
-(add-to-list 'org-agenda-custom-commands '("ca" . "All"))
-(add-to-list 'org-agenda-custom-commands (sbw/org-config-prioritised-tasks "cat" "All tasks" sbw/org-config-all-projects))
-(add-to-list 'org-agenda-custom-commands (sbw/org-config-agenda            "caa" "All agenda" 7 sbw/org-config-all-projects))
-
 (defun sbw/org-config--open-agenda (agenda)
   (org-agenda nil agenda)
   (delete-other-windows))

@@ -294,9 +294,6 @@
   (should (equal (sort (-map #'sbw-org-config-test--summarise-command org-agenda-custom-commands)
                        (lambda (a b) (string< (car a) (car b))))
                  '(("c" . "Custom agenda")
-                   ("ca" . "All")
-                   ("caa" "All agenda" 1 sbw/org-config-all-projects)
-                   ("cat" "All tasks" 16 sbw/org-config-all-projects)
                    ("cd" . "Domain")
                    ("cdt" "Domain tasks" 16 (sbw/org-config-projects-with-flag "domain"))
                    ("cf" . "Focus area")
@@ -314,9 +311,6 @@
                    ("cwt" "Work tasks" 16 (sbw/org-config-projects ["current"] ["work"]))
                    ("iw" . "Incubating")
                    ("iwt" "Work tasks" 16 (sbw/org-config-projects ["incubating"] ["work"]))))))
-
-(ert-deftest sbw/org-config-agenda-custom-commands-then-all-projects-commands-reference-a-variable-that-is-never-defined ()
-  (should-not (boundp 'sbw/org-config-all-projects)))
 
 (ert-deftest sbw/org-config-agenda-custom-commands-then-every-section-of-a-tasks-command-uses-the-same-files-source ()
   (dolist (entry org-agenda-custom-commands)
