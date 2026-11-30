@@ -29,7 +29,7 @@
 (make-directory temporary-file-directory :no-error-if-exists)
 
 ;; Read-only files
-(defvar auto-read-only-patterns `("*?\log$" ,(concat (getenv "HOME")   "/Downloads"))
+(defvar auto-read-only-patterns `("\\.log\\'" ,(concat (getenv "HOME")   "/Downloads"))
   "File paths matching any pattern in list will be started in `read-only-mode'.")
 
 (defun should-be-read-only-p (file)

@@ -6,8 +6,11 @@
 (ert-deftest should-be-read-only-p-given-log-file-then-true ()
   (should (should-be-read-only-p "/var/app/server.log")))
 
-(ert-deftest should-be-read-only-p-given-path-ending-in-log-without-dot-then-true ()
-  (should (should-be-read-only-p "/usr/share/catalog")))
+(ert-deftest should-be-read-only-p-given-path-ending-in-log-without-dot-then-false ()
+  (should-not (should-be-read-only-p "/usr/share/catalog")))
+
+(ert-deftest should-be-read-only-p-given-dot-log-in-the-middle-of-the-name-then-false ()
+  (should-not (should-be-read-only-p "/var/app/server.log.txt")))
 
 (ert-deftest should-be-read-only-p-given-file-in-downloads-then-true ()
   (should (should-be-read-only-p (concat (getenv "HOME") "/Downloads/report.txt"))))
