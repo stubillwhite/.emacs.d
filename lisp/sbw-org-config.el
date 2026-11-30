@@ -173,26 +173,12 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
 (defun sbw/org-config--title (title)
   (concat "\n" title "\n" (make-string (length title) ?-) "\n"))
 
-(defmacro sbw/org-config-black-prioritised-tasks (binding title files)
-  `(quote (,binding
-           ,title
-           ((tags-todo "TAGS=\":today:\""
-                       ((org-agenda-overriding-header (sbw/org-config--title "Tags - today"))
-                        (org-agenda-files ,files)
-                        (org-agenda-todo-ignore-scheduled t)
-                        (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))))))))
-
 (defmacro sbw/org-config--agenda-section (title pattern files)
   `(quote (tags-todo ,pattern
                      ((org-agenda-overriding-header (sbw/org-config--title ,title))
                       (org-agenda-files ,files)
                       (org-agenda-todo-ignore-scheduled t)
                       (org-agenda-sorting-strategy '(todo-state-down priority-down category-up alpha-up))))))
-
-(defmacro sbw/org-config-white-prioritised-tasks (binding title _files)
-  `(quote (,binding
-           ,title
-           (,(sbw/org-config--agenda-section "New priorities for today" "PRIORITY=\"A\"" ,files)))))
 
 (defun sbw/org-config--heading-tags ()
   (org-no-properties (org-entry-get (point) "TAGS")))

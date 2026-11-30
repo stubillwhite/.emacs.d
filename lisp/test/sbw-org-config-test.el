@@ -267,14 +267,6 @@
 (defun sbw-org-config-test--expected-expansion (name)
   (cadr (assq name (sbw-org-config-test--expected-expansions))))
 
-(ert-deftest sbw/org-config-black-prioritised-tasks-then-expands-to-expected-agenda-command ()
-  (should (equal (macroexpand '(sbw/org-config-black-prioritised-tasks "binding" "Title" (my-files)))
-                 (sbw-org-config-test--expected-expansion 'black-prioritised-tasks))))
-
-(ert-deftest sbw/org-config-white-prioritised-tasks-then-ignores-its-files-argument-and-emits-an-unevaluated-comma-form ()
-  (should (equal (macroexpand '(sbw/org-config-white-prioritised-tasks "binding" "Title" (my-files)))
-                 (sbw-org-config-test--expected-expansion 'white-prioritised-tasks))))
-
 (ert-deftest sbw/org-config-agenda-then-expands-to-expected-agenda-command ()
   (should (equal (macroexpand '(sbw/org-config-agenda "binding" "Title" 7 (my-files)))
                  (sbw-org-config-test--expected-expansion 'agenda))))

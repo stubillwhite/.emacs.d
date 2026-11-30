@@ -1,26 +1,4 @@
 (
-(black-prioritised-tasks
- '("binding" "Title"
-   ((tags-todo "TAGS=\":today:\""
-               ((org-agenda-overriding-header
-                 (sbw/org-config--title "Tags - today"))
-                (org-agenda-files
-                 (my-files))
-                (org-agenda-todo-ignore-scheduled t)
-                (org-agenda-sorting-strategy
-                 '(todo-state-down priority-down category-up alpha-up)))))))
-
-(white-prioritised-tasks
- '("binding" "Title"
-   ((tags-todo "PRIORITY=\"A\""
-               ((org-agenda-overriding-header
-                 (sbw/org-config--title "New priorities for today"))
-                (org-agenda-files
-                 (\, files))
-                (org-agenda-todo-ignore-scheduled t)
-                (org-agenda-sorting-strategy
-                 '(todo-state-down priority-down category-up alpha-up)))))))
-
 (agenda
  '("binding" "Title"
    ((agenda ""
