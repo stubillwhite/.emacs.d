@@ -146,10 +146,8 @@ prompt to select WORKFLOWS and CATEGORIES."
 Select WORKFLOWS and CATEGORIES for the duration of BODY."
   `(let* ( (original-workflows  (sbw/ht-get sbw/org-config :selected-workflows))
            (original-categories (sbw/ht-get sbw/org-config :selected-categories)) )
-     (progn
-       (sbw/org-config-select ,workflows ,categories))
-     ,@body
-     (progn
+     (sbw/org-config-select ,workflows ,categories)
+     (prog1 (progn ,@body)
        (sbw/org-config-select original-workflows original-categories))))
 
 (defun sbw/org-config-new-file (workflow category project)

@@ -203,9 +203,9 @@
      (should (equal (sbw-org-config-test--sorted org-agenda-files)
                     (sbw-org-config-test--paths "current/work/alpha.org" "current/work/beta.org"))))))
 
-(ert-deftest sbw/org-config-with-selection-then-returns-the-config-not-the-value-of-the-body ()
+(ert-deftest sbw/org-config-with-selection-then-returns-the-value-of-the-body ()
   (sbw-org-config-test--with-tree
-   (should (eq (sbw/org-config-with-selection (list "archive") nil 'body-value) sbw/org-config))))
+   (should (eq (sbw/org-config-with-selection (list "archive") nil 'body-value) 'body-value))))
 
 ;; new-file
 
