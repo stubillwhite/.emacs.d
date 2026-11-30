@@ -79,12 +79,20 @@
           (x (sbw/org-tech-radar-test--summary "ADOPT" "A" "same")) )
     (should-not (sbw/org-tech-radar--summary-comparator x x))))
 
-(ert-deftest sbw/org-tech-radar-summary-comparator-given-state-not-in-todo-keywords-then-signals-error ()
+(ert-deftest sbw/org-tech-radar-summary-comparator-given-state-not-in-todo-keywords-then-sorts-after-every-known-state ()
   (let* ( (org-todo-keywords-1 (list "ADOPT")) )
-    (should-error (sbw/org-tech-radar--summary-comparator
-                   (sbw/org-tech-radar-test--summary "BOGUS" "A" "a")
-                   (sbw/org-tech-radar-test--summary "ADOPT" "A" "b"))
-                  :type 'wrong-type-argument)))
+    (should (sbw/org-tech-radar--summary-comparator
+             (sbw/org-tech-radar-test--summary "ADOPT" "Z" "z")
+             (sbw/org-tech-radar-test--summary "BOGUS" "A" "a")))
+    (should-not (sbw/org-tech-radar--summary-comparator
+                 (sbw/org-tech-radar-test--summary "BOGUS" "A" "a")
+                 (sbw/org-tech-radar-test--summary "ADOPT" "Z" "z")))))
+
+(ert-deftest sbw/org-tech-radar-summary-comparator-given-two-unknown-states-then-orders-by-category-then-heading ()
+  (let* ( (org-todo-keywords-1 (list "ADOPT")) )
+    (should (sbw/org-tech-radar--summary-comparator
+             (sbw/org-tech-radar-test--summary "BOGUS" "A" "a")
+             (sbw/org-tech-radar-test--summary "OTHER" "A" "b")))))
 
 (defun sbw/org-tech-radar-test--shout (text)
   (concat "<" (s-trim text) ">"))

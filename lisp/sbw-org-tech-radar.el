@@ -31,11 +31,15 @@
          (s-append "\"")
          (s-prepend "\""))))
 
+(defun sbw/org-tech-radar--state-index (state)
+  (or (-elem-index state org-todo-keywords-1)
+      (length org-todo-keywords-1)))
+
 (defun sbw/org-tech-radar--summary-comparator (a b)
   (-let* (((&hash :category a-category :state a-state :heading a-heading) a)
           ((&hash :category b-category :state b-state :heading b-heading) b)
-          (a-state-idx (-elem-index a-state org-todo-keywords-1))
-          (b-state-idx (-elem-index b-state org-todo-keywords-1)))
+          (a-state-idx (sbw/org-tech-radar--state-index a-state))
+          (b-state-idx (sbw/org-tech-radar--state-index b-state)))
     (cond
      ((< a-state-idx b-state-idx) t)
      ((and (= a-state-idx b-state-idx) (string< a-category b-category)) t)
