@@ -25,21 +25,6 @@ The keys are :second :minute :hour :day :month :year :weekday
       '()
       (list :timezone :daylight-saving :weekday :year :month :day :hour :minute :second))))
 
-(defun sbw/time--retain-fields (time fields-to-retain)
-  (-let* ( (epoch-time (seconds-to-time 0)) )
-    (compose
-      (sbw/ht-merge
-        (decompose epoch-time)
-        (sbw/ht-select-keys (decompose time) fields-to-retain)))))
-
-(defun sbw/time-as-date-only (time)
-  "Return TIME with just the date set and the time zeroed out."
-  (-retain-fields time (list :day :month :year :weekday :daylight-saving :timezone)))
-
-(defun sbw/time-as-time-only (time)
-  "Return TIME with just the time set and the date zeroed out."
-  (-retain-fields time (list :second :minute :hour :timezone)))
-
 (defun sbw/time-adjust-by (time days)
   "Return TIME adjusted by DAYS."
   (days-to-time (+ (time-to-number-of-days time) days)))

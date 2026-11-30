@@ -21,20 +21,6 @@
     "sbw/time-compose then returns composed time."
     (should (equal (sbw/time-compose epoch-decomposed) epoch-time)))
 
-  ;; sbw/time-as-date-only
-
-  (ert-deftest sbw/time-as-date-only-needs-implementing ()
-    :expected-result :failed
-    "TODO description"
-    (should (equal t nil)))
-
-  ;; sbw/time-as-time-only
-
-  (ert-deftest sbw/time-as-time-only-needs-implementing ()
-    :expected-result :failed
-    "TODO description"
-    (should (equal t nil)))
-
   ;; sbw/time-adjust-by
 
   (ert-deftest sbw/time-adjust-by-needs-implementing ()
