@@ -46,7 +46,7 @@
 
 (defun sbw/org-tech-radar--write-file (filename content)
   (let* ((revert-without-query (list filename)))
-    (f-mkdir (f-dirname filename))
+    (make-directory (f-dirname filename) t)
     (with-temp-file filename
       (insert (sbw/org-tech-radar--csv-document content)))
     (message (format "Created '%s'" filename))

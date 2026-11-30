@@ -78,12 +78,13 @@
         (lambda () (sbw/org-tech-radar--write-file filename "x")))
        (should (f-exists? filename))))))
 
-(ert-deftest sbw/org-tech-radar-write-file-given-two-missing-directory-levels-then-signals-file-missing-because-f-mkdir-makes-one-level ()
+(ert-deftest sbw/org-tech-radar-write-file-given-two-missing-directory-levels-then-creates-both ()
   (sbw/org-tech-radar-test--call-with-temp-dir
    (lambda (dir)
-     (should-error (sbw/org-tech-radar-test--quietly
-                    (lambda () (sbw/org-tech-radar--write-file (concat dir "/nested/deeper/radar.csv") "x")))
-                   :type 'file-missing))))
+     (let* ( (filename (concat dir "/nested/deeper/radar.csv")) )
+       (sbw/org-tech-radar-test--quietly
+        (lambda () (sbw/org-tech-radar--write-file filename "x")))
+       (should (f-exists? filename))))))
 
 ;; commit
 
