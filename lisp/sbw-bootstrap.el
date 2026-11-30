@@ -7,6 +7,7 @@
 
 (require 'cl-lib)
 
+(declare-function straight-use-package "straight")
 (defvar sbw/lisp-path)
 
 (defcustom sbw/bootstrap--buffer-name "*bootstrap-process*"
@@ -73,7 +74,7 @@
          (action (sbw/bootstrap--pkg-action pkg)))
     (when (not (eq action :config-only))
       (message (concat "Installing " (symbol-name name)))
-      (eval `(straight-use-package (quote ,name))))))
+      (straight-use-package name))))
 
 (defun sbw/bootstrap--configure-if-required (pkg)
   (let* ((name        (sbw/bootstrap--pkg-name pkg))
@@ -91,8 +92,8 @@
          (fnam        (concat config-dir "/" config-fnam)))
     (if (file-exists-p fnam)
         (load-file fnam)
-      (eval `(straight-use-package (quote ,name)))
-      (eval `(require (quote ,name))))))
+      (straight-use-package name)
+      (require name))))
 
 (defun sbw/bootstrap-packages (pkgs)
   "Bootstrap the packages PKGS and then either configure or require the package."
@@ -123,7 +124,7 @@
   (cl-loop for pkg in pkgs
         do (progn
              (message (concat "Requiring package " (symbol-name pkg)))
-             (eval `(require (quote, pkg))))))
+             (require pkg))))
 
 (provide 'sbw-bootstrap)
 ;;; sbw-bootstrap.el ends here
