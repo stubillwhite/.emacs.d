@@ -13,7 +13,7 @@
 (defconst sbw/architecture-layers
   '((:foundation    sbw-common-config sbw-value-eq)
     (:data          sbw-hash-tables)
-    (:utilities     sbw-utils sbw-time sbw-multimethods sbw-misc sbw-countdown)
+    (:utilities     sbw-utils sbw-time sbw-misc sbw-countdown)
     (:org-core      sbw-org-utils)
     (:org-domain    sbw-org-config sbw-org-tech-radar)
     (:org-reporting sbw-org-review)

@@ -41,7 +41,7 @@ For each package in `sbw/package-list`, the bootstrap loads `lisp/package-config
 Org files live in a 3-tier tree under `org-directory`: `workflow/category/project.org` (e.g. `current/work/foo.org`). `sbw-org-config` indexes projects from that path structure; `sbw-org-utils` extracts heading summaries (hash tables); `sbw-org-review` builds reports (completed tasks, clocked time, project status, tagged tasks) from those summaries; `sbw-org-tech-radar` generates a tech radar. `sbw-menu`, `sbw-bindings` and `sbw-countdown` are the UI entry points.
 
 ### Small data/utility libraries
-`sbw-hash-tables` (`sbw/ht-*` helpers), `sbw-multimethods`, `sbw-value-eq`, `sbw-time`, `sbw-utils`. Code leans on `dash`, `s`, `f`, `ht`; `lexical-let` and `cl` are used in places.
+`sbw-hash-tables` (`sbw/ht-*` helpers), `sbw-value-eq`, `sbw-time`, `sbw-utils`. Code leans on `dash`, `s`, `f`, `ht`; `lexical-let` and `cl` are used in places.
 
 ### Tests
 `lisp/test/sbw-<module>-test.el`. Report tests are golden-file based: fixtures live in `lisp/test/<module>-test/` as `*-input.org` and `*-expected.txt`, located via `sbw/lisp-path`.

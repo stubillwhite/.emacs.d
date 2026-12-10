@@ -96,9 +96,6 @@
         sbw-hash-tables
         sbw-hash-tables-test
 
-        sbw-multimethods
-        sbw-multimethods-test
-
         sbw-value-eq
         sbw-value-eq-test
 
