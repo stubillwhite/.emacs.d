@@ -342,8 +342,9 @@
     (defun sbw/org-format-tags ()
       "Format tags in the buffer"
       (interactive)
-      (sbw/org-right-align-tags-in-buffer)
-      (sbw/org-sort-tags-in-buffer))
+      (when (derived-mode-p 'org-mode)
+        (sbw/org-right-align-tags-in-buffer)
+        (sbw/org-sort-tags-in-buffer)))
     
     (add-function :after after-focus-change-function #'sbw/org-format-tags)
 

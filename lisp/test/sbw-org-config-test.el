@@ -328,7 +328,7 @@
                      (sbw/org-config-agenda-work-tasks             . "cwt")
                      (sbw/org-config-agenda-kd-tasks               . "ckt")
                      (sbw/org-config-agenda-personal-tasks         . "cpt")
-                     (sbw/org-config-agenda-focus-area-tasks       . "cft")
+                     (sbw/org-config-agenda-focus-area-tasks       . "ckt")
                      (sbw/org-config-agenda-domain-tasks           . "cdt")
                      (sbw/org-config-agenda-management-tasks       . "cmt")
                      (sbw/org-config-agenda-incubating-work-tasks  . "iwt"))) )
@@ -340,5 +340,14 @@
     (should (= cleared (length keys)))
     (dolist (key keys)
       (should (consp (cdr (assoc (cdr key) org-agenda-custom-commands)))))))
+
+(ert-deftest sbw/org-config-test-focus-area-tasks-filters-agenda-by-focus-tag ()
+  "The focus command must hand org-agenda a dynamically bound tag filter.
+A lexically bound preset (org-agenda not yet loaded) is silently ignored."
+  (let ((seen :unset))
+    (cl-letf (((symbol-function 'sbw/org-config--open-agenda)
+               (lambda (_agenda) (setq seen (symbol-value 'org-agenda-tag-filter-preset)))))
+      (sbw/org-config-agenda-focus-area-tasks))
+    (should (equal seen '("+focus")))))
 
 (provide 'sbw-org-config-test)

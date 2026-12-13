@@ -328,6 +328,9 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
 (add-to-list 'org-agenda-custom-commands '("cm" . "Management"))
 (add-to-list 'org-agenda-custom-commands (sbw/org-config-prioritised-tasks "cmt" "Management tasks" (sbw/org-config-projects-with-flag "management")))
 
+;; org-agenda may not be loaded yet; without this the `let' in the focus command binds lexically and is ignored.
+(defvar org-agenda-tag-filter-preset)
+
 (defun sbw/org-config--open-agenda (agenda)
   (org-agenda nil agenda)
   (delete-other-windows))
@@ -338,7 +341,7 @@ Select WORKFLOWS and CATEGORIES for the duration of BODY."
 (defun sbw/org-config-agenda-work-tasks        () (interactive) (sbw/org-config--open-agenda "cwt"))
 (defun sbw/org-config-agenda-kd-tasks          () (interactive) (sbw/org-config--open-agenda "ckt"))
 (defun sbw/org-config-agenda-personal-tasks    () (interactive) (sbw/org-config--open-agenda "cpt"))
-(defun sbw/org-config-agenda-focus-area-tasks  () (interactive) (sbw/org-config--open-agenda "cft"))
+(defun sbw/org-config-agenda-focus-area-tasks  () (interactive) (let ((org-agenda-tag-filter-preset '("+focus"))) (sbw/org-config--open-agenda "ckt")))
 (defun sbw/org-config-agenda-domain-tasks      () (interactive) (sbw/org-config--open-agenda "cdt"))
 (defun sbw/org-config-agenda-management-tasks  () (interactive) (sbw/org-config--open-agenda "cmt"))
 

@@ -29,6 +29,7 @@
         org-end-of-line
         org-fill-paragraph
         org-force-self-insert
+        org-insert-todo-heading
         org-kill-line
         org-metaleft
         org-metaright
